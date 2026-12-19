@@ -257,12 +257,6 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-sheet-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .q-sheet-b button{padding:12px 6px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .q-sheet-b button svg{width:20px;height:20px}
-.q-home-last{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EAF3FA,#F7FBFE);border:1px solid var(--border);text-align:left}
-.q-home-last:active{transform:scale(.99)}
-.q-home-last .ic{width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.q-home-last .ic svg{width:21px;height:21px}
-.q-home-last .k{font-size:11.5px;color:var(--muted);font-weight:700}
-.q-home-last .v{font-size:14.5px;font-weight:800;color:var(--text);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
@@ -652,17 +646,26 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 /* ══════════════════════════════════════════
    HEADER GAYA REFERENSI — jam besar + tanggal + deret salat
    ══════════════════════════════════════════ */
-.ik-hdr{background:linear-gradient(150deg,#2A80B9 0%,#1A6A9F 55%,#155A88 100%);padding:calc(14px + env(safe-area-inset-top,0px)) 18px 16px;position:relative;border-radius:0 0 26px 26px;overflow:hidden}
+.ik-hdr{background:linear-gradient(150deg,#2A80B9 0%,#1A6A9F 55%,#155A88 100%);padding:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),14px) + 14px) 18px 16px;position:relative;border-radius:0 0 26px 26px;overflow:hidden}
 .ik-hdr .ornament-bg{opacity:.06}
 .ik-hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
-.ik-hdr-clock{font-size:34px;font-weight:800;color:var(--onp);line-height:1;letter-spacing:-1px}
+.ik-hdr-greet{font-size:21px;font-weight:800;color:var(--onp);line-height:1.2;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-next{display:flex;align-items:center;gap:11px;margin-top:14px;padding:11px 13px 14px;border-radius:16px;background:rgba(255,255,255,.16);position:relative;z-index:1;overflow:hidden}
+.ik-next-ic{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ik-next-ic svg{width:19px;height:19px}
+.ik-next-h{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.85)}
+.ik-next-n{font-size:17px;font-weight:800;color:var(--onp);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-next-az{font-size:12px;font-weight:800;color:var(--acc);background:#fff;border-radius:9px;padding:5px 9px;flex-shrink:0}
+.ik-next-az:empty{display:none}
+.ik-next-bar{position:absolute;left:13px;right:13px;bottom:6px;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}
+.ik-next-bar .ik-bar-fill{background:#fff}
 .ik-hdr-date{font-size:12px;color:rgba(255,255,255,.82);font-weight:600;margin-top:5px}
 .ik-hdr-btn{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
 .ik-hdr-btn:active{background:rgba(255,255,255,.3)}
 .ik-hdr-loc{display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:rgba(255,255,255,.9);font-weight:600;position:relative;z-index:1}
 .ik-hdr-loc svg{width:13px;height:13px;stroke:rgba(255,255,255,.9);stroke-width:2;flex-shrink:0}
 .ik-hdr-locbtn{margin-top:8px;background:#fff;color:var(--acc);border-radius:10px;padding:7px 14px;font-size:12.5px;font-weight:700}
-.ik-hdr-strip{display:flex;gap:6px;margin-top:16px;position:relative;z-index:1}
+.ik-hdr-strip{display:flex;gap:6px;margin-top:12px;position:relative;z-index:1}
 .ik-hs{flex:1;text-align:center;padding:9px 2px 8px;border-radius:13px;background:rgba(255,255,255,.14);transition:background .25s,transform .25s}
 .ik-hs.on{background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .ik-hs .ik-hs-ic{width:22px;height:22px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center}
@@ -681,17 +684,8 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 #detail-hero svg,#admin-hero svg,.streak-card svg,.gamif-header svg{stroke:var(--onp)!important}
 #detail-hero .tag{background:rgba(255,255,255,.22)}
 
-/* Kartu countdown */
-.ik-count{background:var(--card);border-radius:22px;padding:20px 20px 18px;box-shadow:var(--shadow);border:1px solid var(--border2)}
-.ik-count-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ik-count-h{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
-.ik-count-n{font-size:44px;font-weight:800;line-height:1;color:var(--acc);letter-spacing:-1.5px;margin:9px 0 0;font-variant-numeric:tabular-nums}
-.ik-count-sub{font-size:13.5px;color:var(--text);margin-top:9px}
-.ik-count-sub b{font-weight:800}
-.ik-count-sub span{color:var(--muted)}
-.ik-bar{position:relative;height:10px;border-radius:6px;background:var(--pl);margin-top:15px}
+/* Bar progres salat (dipakai di pil hero) */
 .ik-bar-fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#9CC7E4,#1A6A9F);transition:width .6s linear}
-.ik-bar-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--acc);transform:translate(-50%,-50%);transition:left .6s linear;box-shadow:0 2px 8px rgba(20,40,58,.18)}
 
 /* Layar Masjid Terdekat */
 .ik-mosque-hint{font-size:12.5px;color:var(--muted);font-weight:600;margin-bottom:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
@@ -707,29 +701,41 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 .ik-mqcard-nav svg{width:16px;height:16px;stroke:var(--acc)}
 .ik-mqcard-nav:active{transform:scale(.94)}
 
-/* Last Read */
-.ik-lastread{display:flex;align-items:center;gap:13px;background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow);border:1px solid var(--border2);margin-top:12px;cursor:pointer;transition:transform .15s}
-.ik-lastread:active{transform:scale(.985)}
-.ik-lr-ic{width:44px;height:44px;border-radius:14px;background:var(--pl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.ik-lr-ic svg{width:21px;height:21px;stroke:var(--acc);stroke-width:2}
-.ik-lr-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.ik-lr-t{font-size:14.5px;font-weight:800;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ik-lr-s{font-size:11.5px;color:var(--muted);margin-top:1px}
-.ik-lr-btn{background:var(--p);color:var(--onp);font-size:12px;font-weight:700;border-radius:10px;padding:8px 14px;flex-shrink:0}
+/* Baris "Lanjutkan" (geser ke samping) */
+.ik-cont{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:0 16px 4px;scrollbar-width:none}
+.ik-cont::-webkit-scrollbar{display:none}
+.ik-cont>div:empty{display:none}
+.ik-cont>div{flex:0 0 calc(100% - 52px);scroll-snap-align:start;scroll-margin-left:16px;min-width:0}
+.ik-cont>div:only-child,.ik-cont.one>div{flex-basis:100%}
+.ik-cc{display:flex;align-items:center;gap:12px;width:100%;height:100%;padding:13px 14px;border-radius:18px;background:var(--card);border:1px solid var(--border2);box-shadow:var(--shadow);text-align:left;cursor:pointer;transition:transform .15s}
+.ik-cc:active{transform:scale(.985)}
+.ik-cc .ic{width:42px;height:42px;border-radius:13px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ik-cc .ic svg{width:21px;height:21px}
+.ik-cc.kj .ic{background:var(--pl);color:var(--acc)}
+.ik-cc .k{font-size:10.5px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.ik-cc .v{font-size:14.5px;font-weight:800;color:var(--text);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ik-cc .s{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Utility 2 tombol */
-.ik-util{display:flex;gap:10px;margin-top:12px}
-.ik-util-i{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:13px 8px;box-shadow:var(--shadow);font-size:12.5px;font-weight:700;color:var(--text);transition:transform .15s}
-.ik-util-i:active{transform:scale(.97)}
-.ik-util-i svg{width:17px;height:17px;stroke:var(--acc);stroke-width:2;flex-shrink:0}
+/* Kolom cari tunggal + panel filter */
+.hs-bar{display:flex;gap:8px;align-items:stretch}
+.hs-field{flex:1;position:relative;display:flex;align-items:center;gap:9px;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);min-width:0}
+.hs-field:focus-within{border-color:var(--acc)}
+.hs-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14.5px;color:var(--text);padding:13px 0;font-family:var(--font);-webkit-appearance:none;appearance:none}
+.hs-field input::-webkit-search-cancel-button{display:none}
+.hs-fbtn{width:48px;flex-shrink:0;border-radius:14px;background:var(--card);border:1.5px solid var(--border);box-shadow:var(--shadow);color:var(--acc);display:flex;align-items:center;justify-content:center;position:relative}
+.hs-fbtn svg{width:20px;height:20px}
+.hs-fbtn.on{background:var(--p);border-color:var(--p);color:#fff}
+.hs-fdot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#E5484D;border:2px solid var(--card)}
+.hs-panel{margin-top:8px;animation:hsIn .18s ease-out}
+@keyframes hsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 /* Pintasan bulat */
-.ik-short{display:flex;gap:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px}
-.ik-short-i{flex:0 0 auto;width:64px;text-align:center;cursor:pointer}
-.ik-short-c{width:58px;height:58px;border-radius:50%;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;background:var(--pl);border:1.5px solid var(--border);color:var(--acc);transition:transform .15s,box-shadow .15s}
+.ik-short{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:2px 0 2px}
+.ik-short-i{min-width:0;text-align:center;cursor:pointer}
+.ik-short-c{width:50px;height:50px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:var(--pl);border:1.5px solid var(--border);color:var(--acc);transition:transform .15s,box-shadow .15s}
 .ik-short-i:active .ik-short-c{transform:scale(.94);box-shadow:var(--shadow2)}
-.ik-short-c svg{width:24px;height:24px;stroke-width:1.9}
-.ik-short-l{font-size:11px;font-weight:700;color:var(--sub)}
+.ik-short-c svg{width:22px;height:22px;stroke-width:1.9}
+.ik-short-l{font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Tombol back melayang (layar tanpa header) */
 .scr-back-float{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:38px;height:38px;border-radius:11px;background:var(--pl);color:var(--acc);display:none;align-items:center;justify-content:center;z-index:95;box-shadow:var(--shadow);border:1px solid var(--border)}
@@ -1103,7 +1109,7 @@ function showBanner() {
         <div class="ornament-bg" style="opacity:.06"></div>
         <div class="ik-hdr-top">
           <div style="min-width:0">
-            <div id="ik-clock" class="ik-hdr-clock">--:--</div>
+            <div id="home-greet" class="ik-hdr-greet">Assalamualaikum</div>
             <div id="ik-hdate" class="ik-hdr-date">Memuat tanggal...</div>
           </div>
           <button id="home-notif-btn" class="ik-hdr-btn" onclick="goNotif()" aria-label="Notifikasi" title="Notifikasi">
@@ -1118,11 +1124,33 @@ function showBanner() {
         <div id="home-loc-btn-wrap" style="display:none">
           <button onclick="getLocation()" class="ik-hdr-locbtn">Aktifkan lokasi</button>
         </div>
+        <!-- Salat berikutnya: sisa waktu dalam format "4 jam 30 menit lagi" -->
+        <div class="ik-next" id="home-prayer-hero">
+          <div class="ik-next-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="ik-next-h" id="ik-count-h">Menuju salat berikutnya</div>
+            <div class="ik-next-n" id="ik-count-n">Memuat...</div>
+          </div>
+          <div class="ik-next-az" id="ik-azan"></div>
+          <div class="ik-next-bar"><div class="ik-bar-fill" id="ik-bar-fill" style="width:0%"></div><div id="ik-bar-dot" style="display:none"></div></div>
+        </div>
         <div class="ik-hdr-strip" id="ik-hdr-strip"></div>
       </div>
-      <!-- Search -->
+      <!-- Search: satu kolom + filter (lokasi, tanggal) yang muncul saat diketuk -->
       <div id="home-search-wrap" style="padding:14px 16px 0">
-        <div class="search-box">
+        <div class="hs-bar">
+          <div class="hs-field">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.2" style="width:18px;height:18px;flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="home-q" type="search" enterkeyhint="search" placeholder="Cari kajian, ustadz, atau masjid..." autocomplete="off" aria-label="Cari kajian"
+              oninput="onSearchSuggest('home')" onfocus="onSearchSuggest('home')" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();closeSearchAC('home');doHomeSearch()}"/>
+            <div id="home-q-ac" class="ac-list" style="position:absolute;top:100%;left:0;right:0;z-index:200"></div>
+          </div>
+          <button id="home-filter-btn" class="hs-fbtn" onclick="ikToggleFilters()" aria-label="Filter lokasi dan tanggal" aria-expanded="false" title="Filter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h4"/><path d="M12 12h8"/><circle cx="10" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg>
+            <span id="home-filter-dot" class="hs-fdot" style="display:none"></span>
+          </button>
+        </div>
+        <div id="home-filters" class="search-box hs-panel" style="display:none">
           <div style="position:relative">
             <div class="search-row" style="cursor:text">
               <svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px;flex-shrink:0"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1130,9 +1158,9 @@ function showBanner() {
                 <div class="search-row-label">Lokasi</div>
                 <input id="home-loc-inp" placeholder="Kota atau kecamatan..." autocomplete="off"
                   style="font-size:14px;color:var(--text);width:100%;background:transparent;border:none;outline:none;padding:0;font-family:var(--font)"
-                  oninput="onLocInput()" onfocus="onLocInput()"/>
+                  oninput="onLocInput();ikFilterDot()" onfocus="onLocInput()"/>
               </div>
-              <button id="home-loc-clear" onclick="clearLocFilter()" style="display:none;color:var(--muted);padding:4px;flex-shrink:0">
+              <button id="home-loc-clear" onclick="clearLocFilter()" aria-label="Hapus lokasi" style="display:none;color:var(--muted);padding:4px;flex-shrink:0">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
               </button>
             </div>
@@ -1142,20 +1170,11 @@ function showBanner() {
           <div class="search-row" id="home-date-row" onclick="openDatePicker()">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             <div style="flex:1"><div class="search-row-label">Tanggal</div><div id="home-date-val" class="search-row-val empty">Pilih tanggal</div></div>
-            <button id="home-date-clear" onclick="event.stopPropagation();clearSearchDate()" style="color:var(--muted);display:none;padding:4px">
+            <button id="home-date-clear" onclick="event.stopPropagation();clearSearchDate()" aria-label="Hapus tanggal" style="color:var(--muted);display:none;padding:4px">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
           </div>
-          <div class="search-sep"></div>
-          <div style="position:relative;display:flex;gap:8px;padding:6px 6px 6px">
-            <div style="flex:1;position:relative">
-              <input id="home-q" class="inp" style="width:100%;border-radius:10px;padding:10px 14px;font-size:14px" placeholder="Cari ustadz atau judul..." autocomplete="off" oninput="onSearchSuggest('home')" onfocus="onSearchSuggest('home')"/>
-              <div id="home-q-ac" class="ac-list" style="position:absolute;top:100%;left:0;right:0;z-index:200"></div>
-            </div>
-            <button class="btn btn-p btn-sm" onclick="closeSearchAC('home');doHomeSearch()" style="padding:10px 18px;border-radius:10px;flex-shrink:0">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:17px;height:17px"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            </button>
-          </div>
+          <div style="padding:6px 8px 8px"><button class="btn btn-p btn-sm" onclick="closeSearchAC('home');doHomeSearch()" style="width:100%;justify-content:center;border-radius:11px;padding:11px">Cari</button></div>
         </div>
       </div>
       <!-- Search Results inline -->
@@ -1166,42 +1185,19 @@ function showBanner() {
         </div>
         <div id="home-results-list"></div>
       </div>
-      <!-- ═══ Kartu countdown salat (per detik) ═══ -->
-      <div id="home-prayer-hero" style="padding:16px 16px 0">
-        <div class="ik-count">
-          <div class="ik-count-top">
-            <span class="ik-count-h" id="ik-count-h">Menuju Ashar</span>
-          </div>
-          <div class="ik-count-n" id="ik-count-n">--:--:--</div>
-          <div class="ik-count-sub"><b id="ik-azan">Azan --:--</b><span id="ik-note"></span></div>
-          <div class="ik-bar"><div class="ik-bar-fill" id="ik-bar-fill" style="width:0%"></div><div class="ik-bar-dot" id="ik-bar-dot" style="left:0%"></div></div>
-        </div>
-        <!-- Last Read -->
-        <div class="ik-lastread" id="ik-lastread" onclick="goScreen('kajian')">
-          <div class="ik-lr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-          <div style="flex:1;min-width:0">
-            <div class="ik-lr-lbl">Kajian Terakhir Dibaca</div>
-            <div class="ik-lr-t" id="ik-lr-t">Belum ada kajian dibaca</div>
-            <div class="ik-lr-s" id="ik-lr-s">Jelajahi kajian terdekat</div>
-          </div>
-          <span class="ik-lr-btn">Lanjut</span>
-        </div>
-        <!-- Utility -->
-        <div class="ik-util">
-          <button class="ik-util-i" onclick="goScreen('qibla')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            <span>Arah Kiblat</span>
-          </button>
-          <button class="ik-util-i" onclick="goScreen('mosques')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Masjid Terdekat</span>
-          </button>
-        </div>
-      </div>
-      <!-- ═══ RESTYLE: Pintasan bulat ═══ -->
+      <!-- Pintasan: satu baris ikon bulat -->
       <div id="home-shortcut" style="padding:16px 16px 0">
         <div class="ik-short" id="ik-short"></div>
-        <div id="home-qlast"></div>
+      </div>
+      <!-- Lanjutkan: Al-Qur'an & kajian terakhir, geser ke samping -->
+      <div id="home-continue-wrap">
+        <div id="home-continue" style="display:none;padding:18px 0 0">
+          <div class="section-title" style="padding:0 16px;margin-bottom:10px">Lanjutkan</div>
+          <div class="ik-cont">
+            <div id="home-qlast"></div>
+            <div id="ik-lastread"></div>
+          </div>
+        </div>
       </div>
       <!-- Nearby -->
       <div style="padding:20px 16px 0">
@@ -2762,12 +2758,27 @@ function selLocFilter(v) {
   const clr = document.getElementById('home-loc-clear'); if(clr) clr.style.display = 'flex';
   const ac = document.getElementById('loc-ac'); if(ac) ac.classList.remove('open');
   state.searchLoc = v;
+  ikFilterDot();
+}
+function ikToggleFilters(force) {
+  const p = document.getElementById('home-filters'), b = document.getElementById('home-filter-btn'); if(!p) return;
+  const open = typeof force === 'boolean' ? force : p.style.display === 'none';
+  p.style.display = open ? '' : 'none';
+  if(b){ b.classList.toggle('on', open); b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  if(!open){ const ac=document.getElementById('loc-ac'); if(ac) ac.classList.remove('open'); }
+  ikFilterDot();
+}
+function ikFilterDot() {
+  const inp = document.getElementById('home-loc-inp');
+  const on = !!((inp && inp.value.trim()) || state.searchDate);
+  const d = document.getElementById('home-filter-dot'); if(d) d.style.display = on ? '' : 'none';
 }
 function clearLocFilter() {
   const inp = document.getElementById('home-loc-inp'); if(inp) inp.value = '';
   const clr = document.getElementById('home-loc-clear'); if(clr) clr.style.display = 'none';
   const ac = document.getElementById('loc-ac'); if(ac) ac.classList.remove('open');
   state.searchLoc = '';
+  ikFilterDot();
 }
 
 // ══════════════════════════════════════════
@@ -3073,6 +3084,13 @@ function ikTimesReady(){ return !!ikTimesKey() && IK_TIMES_KEY===ikTimesKey() &&
 function ikMin(t){ const q=String(t||'').substring(0,5).split(':'); const h=parseInt(q[0],10), m=parseInt(q[1],10); return (isNaN(h)||isNaN(m))?0:h*60+m; }
 function ikFmt(m){ m=((Math.round(m)%1440)+1440)%1440; const h=Math.floor(m/60), mi=m%60; return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi; }
 function ik2(n){ return (n<10?'0':'')+n; }
+// Sisa waktu dalam kata-kata ("4 jam 30 menit lagi"), agar tidak terbaca seperti jam.
+function ikSisa(sec){
+  const mins=Math.ceil(Math.max(0,sec)/60);
+  if(mins<=1) return 'Kurang dari 1 menit lagi';
+  const h=Math.floor(mins/60), m=mins%60;
+  return (h?h+' jam'+(m?' ':''):'')+(m?m+' menit':'')+' lagi';
+}
 
 // Penanda salat selesai per hari (localStorage)
 function ikDoneKey(){ return 'ik_done_' + today(); }
@@ -3093,17 +3111,15 @@ function ikTick(){
   const now=new Date();
   const nm=now.getHours()*60+now.getMinutes();
 
-  // jam besar + tanggal
-  const c=document.getElementById('ik-clock');
-  if(c) c.textContent = ik2(now.getHours())+':'+ik2(now.getMinutes());
+  // tanggal (jam sudah ada di status bar ponsel)
   const hd=document.getElementById('ik-hdate');
   if(hd) hd.textContent = fmtDateLong(today()) + ' · ' + fmtHijri(today());
 
   if(!ikTimesReady()){
     const put=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
-    put('ik-count-h',state.location?'Jadwal belum tersedia':'Aktifkan lokasi');
-    put('ik-count-n','--:--:--');
-    put('ik-azan','Lihat menu Sholat untuk jadwal');
+    put('ik-count-h','Salat berikutnya');
+    put('ik-count-n',state.location?'Jadwal belum tersedia':'Aktifkan lokasi dulu');
+    put('ik-azan','');
     const strip=document.getElementById('ik-hdr-strip');
     if(strip) strip.innerHTML=IK_NAMES.map(n=>'<div class="ik-hs"><div class="ik-hs-nm">'+n+'</div><div class="ik-hs-tm">--:--</div></div>').join('');
     const fill=document.getElementById('ik-bar-fill'),dot=document.getElementById('ik-bar-dot');
@@ -3119,13 +3135,9 @@ function ikTick(){
   const hEl=g('ik-count-h'), nEl=g('ik-count-n'),
         azEl=g('ik-azan'), fEl=g('ik-bar-fill'), bdEl=g('ik-bar-dot');
 
-  if(hEl) hEl.textContent='Menuju '+nx.name;
-  if(nEl){
-    const hh=Math.floor(sisaSec/3600), mm=Math.floor((sisaSec%3600)/60), ss=sisaSec%60;
-    nEl.textContent = ik2(hh)+':'+ik2(mm)+':'+ik2(ss);
-  }
-
-  if(azEl) azEl.textContent='Azan '+ikFmt(nextMin);
+  if(hEl) hEl.textContent=nx.name+(nx.wrap?' besok':'')+(nx.name==='Terbit'?' (matahari terbit)':'');
+  if(nEl) nEl.textContent=ikSisa(sisaSec);
+  if(azEl) azEl.textContent=ikFmt(nextMin);
 
   // progress bar
   const prevIdx=(nextIdx-1+IK_TIMES.length)%IK_TIMES.length;
@@ -3171,43 +3183,48 @@ function ikFetchTimes(){
 
 function ikRenderShortcut(){
   const el=document.getElementById('ik-short'); if(!el) return;
-  // Sengaja TIDAK mengulang yang sudah ada di bottom nav (Beranda/Kajian/Sholat/
-  // Notif/Profil) maupun tombol utilitas (Arah Kiblat / Masjid Terdekat).
+  // Satu baris ikon bulat. Peringkat & Badge tetap ada di menu Profil.
   const items=[
+    {l:'Kiblat',     s:'qibla',       p:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'},
+    {l:'Masjid',     s:'mosques',     p:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'},
     {l:'Tersimpan',  s:'saved',       p:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'},
     {l:'Jurnal',     s:'notes',       p:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>'},
     {l:'Pengingat',  s:'reminders',   p:'<circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.5"/><path d="M5 3 2.5 5.5"/><path d="M19 3l2.5 2.5"/>'},
     {l:'Kehadiran',  s:'attendance',  p:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/>'},
-    {l:'Peringkat',  s:'leaderboard', p:'<path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h2.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7 5H4.5a2.5 2.5 0 0 0 0 5H7"/>'},
-    {l:'Badge',      s:'badges',      p:'<circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 8 5-2.5 5 2.5-1.5-8"/>'}
   ];
   el.innerHTML=items.map(function(it){
-    return '<div class="ik-short-i" onclick="goScreen(\''+it.s+'\')">'
+    return '<div class="ik-short-i" role="button" tabindex="0" aria-label="'+it.l+'" onclick="goScreen(\''+it.s+'\')">'
       + '<div class="ik-short-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+it.p+'</svg></div>'
       + '<div class="ik-short-l">'+it.l+'</div></div>';
   }).join('');
 }
 
-// Kartu "Kajian Terakhir Dibaca" — pakai bookmark/riwayat nyata
+// Kartu kajian di baris "Lanjutkan" — pakai kajian terakhir dibuka / bookmark terakhir
 function ikLastRead(){
-  const tEl=document.getElementById('ik-lr-t'), sEl=document.getElementById('ik-lr-s');
-  if(!tEl||!sEl) return;
+  const el=document.getElementById('ik-lastread'); if(!el) return;
   let k=null;
   if(state.currentKajianId && DB.kajian) k=DB.kajian.find(function(x){ return x.id===state.currentKajianId; });
   if(!k && state.bookmarks && state.bookmarks.length && DB.kajian)
     k=DB.kajian.find(function(x){ return x.id===state.bookmarks[state.bookmarks.length-1]; });
   if(k){
     const mq=(typeof getMosque==='function')?getMosque(k.mosque_id):null;
-    tEl.textContent=k.title||'Kajian';
-    sEl.textContent=(mq&&mq.name?mq.name:'')+(k.date?((mq&&mq.name?' · ':'')+fmtDateShort(k.date)):'');
-  } else {
-    tEl.textContent='Belum ada kajian dibaca';
-    sEl.textContent='Jelajahi kajian terdekat';
-  }
+    const sub=(mq&&mq.name?mq.name:'')+(k.date?((mq&&mq.name?' · ':'')+fmtDateShort(k.date)):'');
+    el.innerHTML='<button class="ik-cc kj" onclick="openKajian(\''+String(k.id).replace(/[^\w-]/g,'')+'\')"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>'
+      +'<div style="min-width:0;flex:1"><div class="k">Kajian terakhir</div><div class="v">'+ikEsc(k.title||'Kajian')+'</div><div class="s">'+ikEsc(sub||'Lihat detail kajian')+'</div></div></button>';
+  } else el.innerHTML='';
+  ikContVis();
+}
+// Tampilkan baris "Lanjutkan" hanya bila ada isinya
+function ikContVis(){
+  const w=document.getElementById('home-continue'); if(!w) return;
+  const a=document.getElementById('home-qlast'), b=document.getElementById('ik-lastread');
+  const has=[a,b].filter(function(e){ return e && e.innerHTML.trim(); }).length;
+  w.style.display=has?'':'none';
+  const row=w.querySelector('.ik-cont'); if(row) row.classList.toggle('one',has<2);
 }
 
 function ikSetHomeSections(show){
-  ['home-prayer-hero','home-shortcut'].forEach(function(id){
+  ['home-shortcut','home-continue-wrap'].forEach(function(id){
     var e=document.getElementById(id);
     if(e) e.style.display = show ? '' : 'none';
   });
@@ -3303,7 +3320,7 @@ function renderHome() {
   updateLocUI();
   // Greet
   const greet = document.getElementById('home-greet');
-  if (greet) greet.textContent = state.user ? 'Assalamualaikum, ' + (state.user.name||state.user.email||'').split(' ')[0] + '.' : 'Assalamualaikum';
+  if (greet) greet.textContent = state.user ? 'Assalamualaikum, ' + (state.user.name||String(state.user.email||'').split('@')[0]||'').split(' ')[0] : 'Assalamualaikum';
   // Prayer mini cards
   renderHomePrayerMini();
   // Notif badge
@@ -3388,6 +3405,7 @@ function clearSearchDate() {
   document.getElementById('home-date-val').textContent = 'Pilih tanggal';
   document.getElementById('home-date-val').classList.add('empty');
   document.getElementById('home-date-clear').style.display = 'none';
+  ikFilterDot();
 }
 function clearModalDate() {
   if(state.datePurpose==='home') clearSearchDate();
@@ -3401,6 +3419,7 @@ function confirmModalDate() {
     const el = document.getElementById('home-date-val');
     if(val){ el.textContent=fmtDateShort(val); el.classList.remove('empty'); document.getElementById('home-date-clear').style.display='flex'; }
     else { el.textContent='Pilih tanggal'; el.classList.add('empty'); document.getElementById('home-date-clear').style.display='none'; }
+    ikFilterDot();
   } else {
     state.kajianDate = val;
     const btn = document.getElementById('kajian-date-btn');
@@ -3498,6 +3517,7 @@ function doHomeSearch() {
     return;
   }
   wrap.style.display='block';
+  ikToggleFilters(false);
   if(prayerMini) prayerMini.style.display='none';
   if(typeof ikSetHomeSections==='function') ikSetHomeSections(false);
   if(nearbyWrap) nearbyWrap.style.display='none';
@@ -4989,10 +5009,10 @@ function ikQRenderBmTab() {
 function ikQRenderHomeLast() {
   var el = document.getElementById('home-qlast'); if (!el) return;
   var l = ikQLast();
-  if (!l) { el.innerHTML = ''; return; }
-  el.innerHTML = '<button class="q-home-last" onclick="openSurah(' + (l.s | 0) + ',' + (l.a | 0) + ')"><div class="ic">' + IK_Q_RIB.replace('stroke="currentColor"', 'stroke="#fff"') + '</div>'
-    + '<div style="min-width:0;flex:1"><div class="k">Lanjut baca Al-Qur\'an</div><div class="v">' + ikEsc(l.name || ('Surat ' + l.s)) + ' · Ayat ' + (l.a | 0) + '</div></div>'
-    + '<svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.5" style="width:18px;height:18px;flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg></button>';
+  if (!l) { el.innerHTML = ''; if (typeof ikContVis === 'function') ikContVis(); return; }
+  el.innerHTML = '<button class="ik-cc q-home-last" onclick="openSurah(' + (l.s | 0) + ',' + (l.a | 0) + ')"><div class="ic">' + IK_Q_RIB.replace('stroke="currentColor"', 'stroke="#fff"') + '</div>'
+    + '<div style="min-width:0;flex:1"><div class="k">Al-Qur\'an</div><div class="v">' + ikEsc(l.name || ('Surat ' + l.s)) + ' · Ayat ' + (l.a | 0) + '</div><div class="s">Lanjut membaca</div></div></button>';
+  if (typeof ikContVis === 'function') ikContVis();
 }
 function ikQRenderList() {
   ikQRenderBmTab();
