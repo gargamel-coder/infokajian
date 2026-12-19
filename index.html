@@ -648,6 +648,17 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
    ══════════════════════════════════════════ */
 .ik-hdr{background:linear-gradient(150deg,#2A80B9 0%,#1A6A9F 55%,#155A88 100%);padding:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),14px) + 14px) 18px 16px;position:relative;border-radius:0 0 26px 26px;overflow:hidden}
 .ik-hdr .ornament-bg{opacity:.06}
+/* Latar foto masjid yang mengikuti waktu salat (malam, subuh, pagi, siang, sore, maghrib) */
+.ik-hdr[data-waktu]{background-color:#155A88;background-size:cover;background-position:center 62%;background-image:linear-gradient(180deg,rgba(8,22,40,var(--ov1,.45)) 0%,rgba(8,22,40,var(--ov2,.18)) 45%,rgba(8,22,40,var(--ov3,.5)) 100%),var(--wbg)}
+.ik-hdr[data-waktu] .ornament-bg{display:none}
+.ik-hdr[data-waktu="malam"]{--wbg:url(/img/waktu/malam.webp);--ov1:.25;--ov2:.05;--ov3:.4}
+.ik-hdr[data-waktu="subuh"]{--wbg:url(/img/waktu/subuh.webp);--ov1:.3;--ov2:.08;--ov3:.45}
+.ik-hdr[data-waktu="pagi"]{--wbg:url(/img/waktu/pagi.webp);--ov1:.5;--ov2:.25;--ov3:.55}
+.ik-hdr[data-waktu="siang"]{--wbg:url(/img/waktu/siang.webp);--ov1:.5;--ov2:.25;--ov3:.55}
+.ik-hdr[data-waktu="sore"]{--wbg:url(/img/waktu/sore.webp);--ov1:.45;--ov2:.2;--ov3:.55}
+.ik-hdr[data-waktu="maghrib"]{--wbg:url(/img/waktu/maghrib.webp);--ov1:.3;--ov2:.1;--ov3:.45}
+.ik-hdr[data-waktu] .ik-hdr-greet,.ik-hdr[data-waktu] .ik-hdr-date,.ik-hdr[data-waktu] .ik-hdr-loc{text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ik-hdr[data-waktu] .ik-next,.ik-hdr[data-waktu] .ik-hs:not(.on){background:rgba(10,28,48,.26);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .ik-hdr-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
 .ik-hdr-greet{font-size:21px;font-weight:800;color:var(--onp);line-height:1.2;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ik-next{display:flex;align-items:center;gap:11px;margin-top:14px;padding:11px 13px 14px;border-radius:16px;background:rgba(255,255,255,.16);position:relative;z-index:1;overflow:hidden}
@@ -3107,9 +3118,22 @@ function ikNext(){
   return {idx:idx, wrap:wrap, name:IK_NAMES[idx]};
 }
 
+// Nama latar header menurut waktu: Isya→Subuh malam, Subuh→Terbit subuh, Terbit→Dzuhur pagi,
+// Dzuhur→Ashar siang, Ashar→Maghrib sore, Maghrib→Isya maghrib. Tanpa jadwal: perkiraan jam.
+function ikWaktu(nm){
+  if(ikTimesReady()){
+    const t=IK_TIMES.map(ikMin), names=['subuh','pagi','siang','sore','maghrib','malam'];
+    for(let i=t.length-1;i>=0;i--){ if(nm>=t[i]) return names[i]; }
+    return 'malam';
+  }
+  const h=Math.floor(nm/60);
+  return h<4?'malam':h<6?'subuh':h<11?'pagi':h<15?'siang':h<18?'sore':h<19?'maghrib':'malam';
+}
 function ikTick(){
   const now=new Date();
   const nm=now.getHours()*60+now.getMinutes();
+  const hero=document.getElementById('home-hero');
+  if(hero){ const w=ikWaktu(nm); if(hero.getAttribute('data-waktu')!==w) hero.setAttribute('data-waktu',w); }
 
   // tanggal (jam sudah ada di status bar ponsel)
   const hd=document.getElementById('ik-hdate');
