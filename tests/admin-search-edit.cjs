@@ -19,7 +19,7 @@ const DB={kajian:[
   mosques:[{id:'m1',name:'Masjid Al Fattah',city:'Jakarta Timur',lat:-6.19,lng:106.92,verified:true},
            {id:'m2',name:'Masjid Hijau Nurul Iman Cilangkap',city:'Jakarta Timur',verified:false}],
   users:[{id:'u1',name:'Andi',email:'andi@mail.test',role:'user'},
-         {id:'u2',name:'Budi Santoso',email:'budi@mail.test',role:'contributor'}]};
+         {id:'u2',name:'Budi Santoso',email:'budi@mail.test',role:'user'}]};
 const state={user:{id:'adm',role:'admin'},adminTab:'kajian',kajianStatus:'all'};
 const STATUS={pending:{label:'Pending',cls:'tag-y'},approved:{label:'Approved',cls:'tag-g'}};
 const ctx={document,DB,state,STATUS,saved,toasts,

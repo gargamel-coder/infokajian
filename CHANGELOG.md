@@ -2,6 +2,23 @@
 
 ---
 
+## v1.4.0 — Menu Bawah Lebih Mulus & Peran Disederhanakan
+> Diperbarui dari v1.3.0 (Desember 2026)
+
+### ✨ Menu bawah lebih mulus
+- Menu bawah dibangun sekali saja; sebelumnya dibangun ulang dari nol di 17 tempat setiap layar digambar ulang, sehingga pil biru meloncat dan animasinya terulang.
+- Pil biru dan tombol kini bergeser dengan `transform` (diproses GPU), label memudar silang tanpa tumpang-tindih.
+- Respons ketukan langsung (±10 ms, diuji dengan CPU diperlambat 4x): pil bergerak dulu, isi layar digambar di frame berikutnya.
+- Pergantian layar memakai animasi masuk ringan (memudar + naik 10px). Ketuk tab yang sedang aktif untuk menggulir ke atas.
+- Menghormati pengaturan "kurangi gerakan" di perangkat.
+
+### 👥 Peran disederhanakan: hanya Admin & Pengguna
+- Peran Kontributor dihapus: dashboard kontributor, formulir "Jadi Kontributor", kartu ajakan di profil, peringkat "Top Kontributor", lencana kontributor, dan bagian kontributor di Langganan.
+- Menambah, mengedit, dan menghapus kajian kini khusus admin (aplikasi dan aturan Firestore). Kajian lama kiriman kontributor tetap tampil.
+- Akun kontributor yang ada dipindahkan menjadi pengguna biasa.
+
+---
+
 ## v1.3.0 — Logo Baru, Tema Biru & Nav Melayang
 > Diperbarui dari v1.2.0 (Desember 2026)
 
