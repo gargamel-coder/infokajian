@@ -37,6 +37,26 @@ setLogLevel('silent');
     await check('other personal read denied',()=>assertFails(getDoc(doc(db,'userData/bob'))));
     await check('own note allowed',()=>assertSucceeds(setDoc(doc(db,'userData/alice/notes/n'),{html:'test'})));
     await check('other note denied',()=>assertFails(getDoc(doc(db,'userData/bob/notes/n'))));
+    // Email pengguna tidak boleh terbaca publik.
+    await check('guest cannot read users',()=>assertFails(getDoc(doc(guest,'users/bob'))));
+    await check('guest cannot list users',()=>assertFails(getDocs(collection(guest,'users'))));
+    await check('user cannot read other users doc',()=>assertFails(getDoc(doc(db,'users/bob'))));
+    await check('user reads own users doc',()=>assertSucceeds(getDoc(doc(db,'users/alice'))));
+    await check('admin lists users',()=>assertSucceeds(getDocs(collection(admin,'users'))));
+    // Profil publik.
+    await check('own public profile',()=>assertSucceeds(setDoc(doc(db,'profiles/alice'),{id:'alice',name:'A',role:'user',photo:''})));
+    await check('guest lists profiles',()=>assertSucceeds(getDocs(collection(guest,'profiles'))));
+    await check('profile role escalation denied',()=>assertFails(setDoc(doc(db,'profiles/alice'),{role:'admin'},{merge:true})));
+    await check('profile extra field denied',()=>assertFails(setDoc(doc(db,'profiles/alice'),{email:'a@x.test'},{merge:true})));
+    await check('other profile write denied',()=>assertFails(setDoc(doc(db,'profiles/bob'),{id:'bob',name:'X',role:'user'})));
+    await check('admin writes any profile',()=>assertSucceeds(setDoc(doc(admin,'profiles/bob'),{id:'bob',name:'Bob',role:'contributor'})));
+    // Pemilik kajian boleh edit/hapus miliknya, tanpa ganti status/pemilik.
+    await check('owner edits own kajian',()=>assertSucceeds(updateDoc(doc(db,'kajian/pending'),{title:'Baru'})));
+    await check('owner cannot change owner',()=>assertFails(updateDoc(doc(db,'kajian/pending'),{submitted_by:'bob'})));
+    await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'kajian/bobs'),{status:'approved',submitted_by:'bob'}));
+    await check('cannot edit others kajian',()=>assertFails(updateDoc(doc(db,'kajian/bobs'),{title:'X'})));
+    await check('cannot delete others kajian',()=>assertFails(deleteDoc(doc(db,'kajian/bobs'))));
+    await check('owner deletes own kajian',()=>assertSucceeds(deleteDoc(doc(db,'kajian/pending'))));
   } finally {await env.cleanup();}
   console.log(JSON.stringify({passed,failed})); if(failed) process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});
