@@ -2,6 +2,18 @@
 
 ---
 
+## v1.7.0 — Beranda Baru yang Lebih Ringkas
+> Diperbarui dari v1.6.1 (Desember 2026)
+
+- Jam besar di header diganti sapaan "Assalamualaikum, {nama}" (jam sudah ada di status bar ponsel).
+- Hitung mundur salat pindah ke header biru dengan format kata: "Subuh · 4 jam 30 menit lagi" + jam azan, tidak lagi "04:30:22" yang mirip jam. Kartu hitung mundur terpisah dihapus.
+- Form pencarian jadi satu kolom. Lokasi dan tanggal pindah ke panel Filter (tombol di sebelah kolom cari, ada titik merah bila filter aktif). Enter langsung mencari.
+- Pintasan digabung jadi satu baris ikon bulat: Kiblat, Masjid, Tersimpan, Jurnal, Pengingat, Kehadiran. Peringkat & Badge tetap ada di menu Profil.
+- Kartu "lanjut baca" Al-Qur'an dan kajian terakhir digabung ke satu baris "Lanjutkan" yang bisa digeser; disembunyikan bila kosong.
+- Daftar kajian terdekat kini sudah terlihat di layar pertama.
+
+---
+
 ## v1.6.1 — Lanjut Otomatis & Ikon Kajian Baru
 > Diperbarui dari v1.6.0 (Desember 2026)
 
