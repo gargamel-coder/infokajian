@@ -1304,10 +1304,6 @@ function showBanner() {
       <div id="detail-alert"></div>
       <div id="detail-actions" style="display:none;margin-bottom:14px">
         <div style="display:flex;gap:10px;margin-bottom:10px">
-          <button id="btn-bm" onclick="toggleBookmark()" style="flex:1;padding:12px;border-radius:12px;border:2px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="width:20px;height:20px"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-            <span style="font-size:11px;font-weight:700;color:var(--muted)">Simpan</span>
-          </button>
           <button id="btn-rem" onclick="toggleReminder()" style="flex:1;padding:12px;border-radius:12px;border:2px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer">
             <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="width:20px;height:20px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span style="font-size:11px;font-weight:700;color:var(--muted)">Pengingat</span>
@@ -1390,14 +1386,6 @@ function showBanner() {
     </div>
   </div>
 
-  <!-- ════ SCREEN: SAVED ════ -->
-  <div id="scr-saved" class="screen">
-    <div class="hdr">
-      <button class="hdr-back" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="hdr-title">Tersimpan</div>
-    </div>
-    <div class="screen-content" style="padding:16px"><div id="saved-list"></div></div>
-  </div>
 
   <!-- ════ SCREEN: REMINDERS ════ -->
   <div id="scr-reminders" class="screen">
@@ -2511,12 +2499,12 @@ const iconSVG = (name,color='currentColor',size=16) => {
 // TOAST
 // ══════════════════════════════════════════
 let toastTimer;
-function showToast(msg, type='s') {
+function showToast(msg, type='s', ms) {
   const el = document.getElementById('toast');
   el.textContent = msg;
   el.className = `show t-${type[0]}`;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{ el.className=''; }, 3200);
+  toastTimer = setTimeout(()=>{ el.className=''; }, ms || 3200);
 }
 
 // ══════════════════════════════════════════
@@ -2609,7 +2597,6 @@ function onScreenEnter(name) {
   if (name==='qibla') renderQibla();
   if (name==='mosques') renderMosques();
   if (name==='profile') renderProfile();
-  if (name==='saved') renderSaved();
   if (name==='reminders') renderReminders();
   if (name==='attendance') renderAttendance();
   if (name==='notif') renderNotifs();
@@ -2923,7 +2910,6 @@ function updateLocUI() {
 function kajianCardHTML(k, dist=null, showBm=true) {
   const spk = getSpeaker(k.speaker_id);
   const msq = getMosque(k.mosque_id);
-  const isBm = state.bookmarks.includes(k.id);
   const sc = STATUS[k.status]||STATUS.pending;
   return `<div class="kcard fi" onclick="openKajian('${k.id}')">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
@@ -2934,10 +2920,7 @@ function kajianCardHTML(k, dist=null, showBm=true) {
         </div>
         <p style="font-weight:700;font-size:15px;line-height:1.35">${k.title}</p>
       </div>
-      ${showBm?`<button onclick="event.stopPropagation();toggleBmFromCard('${k.id}')" style="padding:4px 4px 4px 8px;color:${isBm?'var(--gold)':'var(--muted)'}">
-        <svg viewBox="0 0 24 24" fill="${isBm?'var(--gold)':'none'}" stroke="${isBm?'var(--gold)':'var(--muted)'}" stroke-width="2" style="width:20px;height:20px"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      </button>
-      <button onclick="event.stopPropagation();ntOpenFromKajian('${k.id}')" class="nt-card-btn ${ntHasNote(k.id)?'has':''}" aria-label="Catatan kajian" title="Catatan kajian">
+      ${showBm?`<button onclick="event.stopPropagation();ntOpenFromKajian('${k.id}')" class="nt-card-btn ${ntHasNote(k.id)?'has':''}" aria-label="Catatan kajian" title="Catatan kajian">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         ${ntHasNote(k.id)?'<span class="nt-dot"></span>':''}
       </button>`:''}
@@ -2969,15 +2952,6 @@ function openKajian(id) {
   tryOpen();
 }
 
-function toggleBmFromCard(id) {
-  if (!state.user) { showToast('Login untuk menyimpan kajian','i'); return; }
-  toggleBookmarkById(id);
-  // Re-render current screen
-  const cur = screenHistory[screenHistory.length-1];
-  if (cur==='home') renderHome();
-  if (cur==='kajian') renderKajianList();
-  if (cur==='saved') renderSaved();
-}
 
 // ══════════════════════════════════════════
 // HOME SCREEN
@@ -3211,9 +3185,9 @@ function ikRenderShortcut(){
   const items=[
     {l:'Kiblat',     s:'qibla',       p:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'},
     {l:'Masjid',     s:'mosques',     p:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'},
-    {l:'Tersimpan',  s:'saved',       p:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'},
     {l:'Jurnal',     s:'notes',       p:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>'},
     {l:'Pengingat',  s:'reminders',   p:'<circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.5"/><path d="M5 3 2.5 5.5"/><path d="M19 3l2.5 2.5"/>'},
+    {l:'Langganan',  s:'subs',        p:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'},
     {l:'Kehadiran',  s:'attendance',  p:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/>'},
   ];
   el.innerHTML=items.map(function(it){
@@ -3223,13 +3197,11 @@ function ikRenderShortcut(){
   }).join('');
 }
 
-// Kartu kajian di baris "Lanjutkan" — pakai kajian terakhir dibuka / bookmark terakhir
+// Kartu kajian di baris "Lanjutkan" — pakai kajian terakhir dibuka
 function ikLastRead(){
   const el=document.getElementById('ik-lastread'); if(!el) return;
   let k=null;
   if(state.currentKajianId && DB.kajian) k=DB.kajian.find(function(x){ return x.id===state.currentKajianId; });
-  if(!k && state.bookmarks && state.bookmarks.length && DB.kajian)
-    k=DB.kajian.find(function(x){ return x.id===state.bookmarks[state.bookmarks.length-1]; });
   if(k){
     const mq=(typeof getMosque==='function')?getMosque(k.mosque_id):null;
     const sub=(mq&&mq.name?mq.name:'')+(k.date?((mq&&mq.name?' · ':'')+fmtDateShort(k.date)):'');
@@ -3675,13 +3647,8 @@ function renderDetail(id) {
 function updateDetailActions() {
   const id = state.currentKajianId;
   if(!id) return;
-  const isBm = state.bookmarks.includes(id), isRem = state.reminders.includes(id);
-  const bmBtn = document.getElementById('btn-bm'), remBtn = document.getElementById('btn-rem');
-  if(bmBtn) {
-    bmBtn.style.borderColor = isBm?'var(--gold)':'var(--border)';
-    bmBtn.style.background = isBm?'#FFF8E1':'#fff';
-    bmBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${isBm?'var(--gold)':'none'}" stroke="${isBm?'var(--gold)':'var(--muted)'}" stroke-width="2" style="width:20px;height:20px"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span style="font-size:11px;font-weight:700;color:${isBm?'var(--gold)':'var(--muted)'}">Simpan</span>`;
-  }
+  const isRem = state.reminders.includes(id);
+  const remBtn = document.getElementById('btn-rem');
   if(remBtn) {
     remBtn.style.borderColor = isRem?'var(--acc)':'var(--border)';
     remBtn.style.background = isRem?'var(--pl)':'#fff';
@@ -3709,7 +3676,6 @@ function renderAttendButton(k, distToMq) {
   }
 }
 
-function toggleBookmark() { if(!state.user){showToast('Login untuk menyimpan kajian','i');return;} toggleBookmarkById(state.currentKajianId); updateDetailActions(); }
 function toggleReminder() { if(!state.user){showToast('Login untuk pengingat','i');return;} toggleReminderById(state.currentKajianId); updateDetailActions(); }
 /* ══════════════════════════════════════════════════════════════════════
    POSTER KAJIAN — generate poster minimalis modern (1080x1350) sesuai
@@ -4523,14 +4489,8 @@ function confirmAttend(id) {
 }
 
 // ══════════════════════════════════════════
-// BOOKMARK / REMINDER
+// REMINDER
 // ══════════════════════════════════════════
-function toggleBookmarkById(id) {
-  const i = state.bookmarks.indexOf(id);
-  if(i>-1) { state.bookmarks.splice(i,1); showToast('Dihapus dari simpanan','i'); }
-  else { state.bookmarks.push(id); showToast('Kajian disimpan ✓','s'); try{ if(window.IKAnalytics)IKAnalytics.track('bookmark','k-'+String(id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50)); }catch(e){} }
-  fsSaveUserData();
-}
 function toggleReminderById(id) {
   const i = state.reminders.indexOf(id);
   if(i>-1) { state.reminders.splice(i,1); showToast('Pengingat dinonaktifkan','i'); }
@@ -4669,16 +4629,13 @@ function startQiblaCompass(bearing) {
 }
 
 // ══════════════════════════════════════════
-// SAVED / REMINDERS / ATTENDANCE
+// REMINDERS / ATTENDANCE
 // ══════════════════════════════════════════
-function renderSaved() {
-  const items = DB.kajian.filter(k=>state.bookmarks.includes(k.id));
-  document.getElementById('saved-list').innerHTML = items.length>0
-    ? items.map(k=>kajianCardHTML(k)).join('')
-    : emptyStateHTML('book','Belum ada kajian tersimpan','Simpan kajian yang menarik untuk ditampilkan di sini','Jelajahi Kajian',"goScreen('kajian')");
-}
 function renderReminders() {
-  const items = DB.kajian.filter(k=>state.reminders.includes(k.id));
+  // Terbaru dulu: pengingat yang paling akhir diaktifkan tampil paling atas.
+  const items = state.reminders.slice().reverse()
+    .map(function(id){ return DB.kajian.find(function(k){ return k.id===id; }); })
+    .filter(Boolean);
   document.getElementById('reminders-list').innerHTML = items.length>0
     ? items.map(k=>`<div class="kcard" style="display:flex;gap:12px;align-items:center">
         <div style="flex:1;cursor:pointer" onclick="openKajian('${k.id}')">
@@ -5578,9 +5535,25 @@ function requestNotifPermission() {
   });
 }
 
-function sendBrowserNotif(title, body) {
+// Tampilkan notifikasi sistem. Android Chrome & PWA iOS TIDAK mendukung
+// `new Notification()` — wajib lewat registration.showNotification().
+function sendBrowserNotif(title, body, opts) {
   if (!('Notification' in window) || Notification.permission !== 'granted') return;
-  try { new Notification(title, { body, icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23AFE1AF"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>' }); } catch(e) {}
+  opts = opts || {};
+  var o = {
+    body: body,
+    icon: '/icons/icon-192.png',
+    badge: '/icons/badge-72.png',
+    tag: opts.tag || ('notif-' + Date.now()),
+    data: { kajianId: opts.kajianId || '', type: opts.type || '' }
+  };
+  function fallback() { try { new Notification(title, o); } catch (e) {} }
+  if (!('serviceWorker' in navigator)) return fallback();
+  var reg = (typeof _swRegistration !== 'undefined' && _swRegistration) ? Promise.resolve(_swRegistration) : navigator.serviceWorker.getRegistration('/');
+  reg.then(function (r) {
+    if (r && r.showNotification) return r.showNotification(title, o);
+    fallback();
+  }).catch(fallback);
 }
 
 function notifySubscribers(kajian) {
@@ -6070,7 +6043,7 @@ function renderProfile() {
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative">
       <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">${state.attendances.length}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">HADIR</p></div>
-      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">${state.bookmarks.length}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">SIMPAN</p></div>
+      <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">${state.reminders.length}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">PENGINGAT</p></div>
       <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">🔥${myStreak}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">STREAK</p></div>
       <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">${myBadges}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">BADGE</p></div>
     </div>
@@ -6082,10 +6055,6 @@ function renderProfile() {
   </button>`:'';
   const extras = u.role==='admin'?[{l:'Tambah Kajian',s:'submit',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'}]:[];
   menuEl.innerHTML=`<div class="menu-list" style="margin-bottom:12px">
-    <button class="menu-item" onclick="requireLogin(()=>goScreen('saved'))">
-      <div class="menu-icon" style="background:linear-gradient(135deg,#FFF8E1,#FFE082)"><svg viewBox="0 0 24 24" fill="#C98A4B" style="width:18px;height:18px"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
-      <span class="menu-label">Kajian Tersimpan</span><span class="menu-badge">${state.bookmarks.length}</span>${iconSVG('chevron','var(--muted)',16)}
-    </button>
     <button class="menu-item" onclick="requireLogin(()=>goScreen('notes'))">
       <div class="menu-icon" style="background:linear-gradient(135deg,#EDE7F6,#B39DDB)"><svg viewBox="0 0 24 24" fill="none" stroke="#5E35B1" stroke-width="2" style="width:18px;height:18px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
       <span class="menu-label">Jurnal Kajian</span><span class="menu-badge">${ntCountAll()}</span>${iconSVG('chevron','var(--muted)',16)}
@@ -6525,8 +6494,13 @@ async function getFCMTokenAndSave() {
 
 // ── Request permission + init FCM ──
 async function requestNotifPermissionFCM() {
-  if (!('Notification' in window)) { showToast('Browser tidak mendukung notifikasi', 'e'); return; }
-  if (Notification.permission === 'denied') { showToast('Notifikasi diblokir. Aktifkan di pengaturan browser.', 'e'); return; }
+  if (!('Notification' in window)) {
+    // iPhone/iPad: notifikasi web hanya ada di aplikasi yang sudah dipasang ke Layar Utama (iOS 16.4+)
+    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    showToast(ios ? 'Di iPhone, pasang dulu Info Kajian ke Layar Utama (Bagikan → Tambah ke Layar Utama) agar notifikasi bisa aktif.' : 'Browser ini tidak mendukung notifikasi', 'e', 6000);
+    return;
+  }
+  if (Notification.permission === 'denied') { showToast('Notifikasi diblokir. Aktifkan di pengaturan browser/HP.', 'e'); return; }
   var perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
   state.notifPermission = perm;
   if (perm === 'granted') {
@@ -6542,43 +6516,56 @@ async function requestNotifPermissionFCM() {
 // ── Override requestNotifPermission agar pakai FCM ──
 requestNotifPermission = requestNotifPermissionFCM;
 
-// ── Client-side reminder check (fallback jika app terbuka) ──
-// Reminder sesungguhnya dikirim Cloud Function walau app tertutup
+// ── Client-side reminder check (cadangan saat app terbuka) ──
+// Pengingat utama dikirim server (GitHub Actions → scripts/kirim-pengingat.cjs)
+// walau app tertutup. ID notif SAMA dengan server (rem_<id>_<tgl>_1h) supaya
+// inbox tidak dobel saat keduanya jalan.
+function ikRemNotifId(k) { return 'rem_' + k.id + '_' + k.date + '_1h'; }
+function ikKajianStartMs(k) {
+  var m = String(k.time || '').match(/(\d{1,2})[:.](\d{2})/);
+  if (!k.date || !m) return NaN;
+  // Jam kajian = WIB (semua masjid di Jabodetabek/Bandung/Yogyakarta)
+  return Date.parse(k.date + 'T' + ('0' + m[1]).slice(-2) + ':' + m[2] + ':00+07:00');
+}
 function startReminderCheck() {
   if (_reminderCheckInterval) clearInterval(_reminderCheckInterval);
   function checkReminders() {
     if (!state.user || !state.reminders.length) return;
-    var now = new Date(), nowMs = now.getTime();
-    var oneHour = 60 * 60 * 1000, fiveMin = 5 * 60 * 1000;
+    var nowMs = Date.now(), win = 65 * 60 * 1000;
     state.reminders.forEach(function(kajianId) {
       var k = DB.kajian.find(function(x) { return x.id === kajianId; });
       if (!k || k.status === 'cancelled') return;
-      var kajianMs = new Date(k.date + 'T' + (k.time || '00:00') + ':00').getTime();
-      var diff = kajianMs - nowMs;
-      if (diff > (oneHour - fiveMin) && diff <= (oneHour + fiveMin)) {
-        var key = 'fcm_reminded_' + kajianId + '_1h';
-        try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch(e) {}
-        var spk  = getSpeaker(k.speaker_id);
-        var msq  = getMosque(k.mosque_id);
-        var title = '⏰ Pengingat Kajian - 1 Jam Lagi!';
-        var body  = '"' + k.title + '"' + (spk ? ' oleh ' + spk.full_name : '') + (msq ? ' di ' + msq.name : '') + ' pukul ' + k.time;
-        state.notifications.unshift({ id: ikNewNotifId(), message: title + ' ' + body, read: false, timestamp: new Date().toISOString(), type: 'reminder', kajianId: kajianId });
-        injectNavs();
-        if (state.user && fbReady) fsSaveUserData();
-        sendBrowserNotif(title, body);
-      }
+      var diff = ikKajianStartMs(k) - nowMs;
+      if (!(diff > 0 && diff <= win)) return;
+      var nid = ikRemNotifId(k);
+      var key = 'ik_reminded_' + nid;
+      try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch(e) {}
+      if (state.notifications.some(function(x){ return _notifId(x) === nid; })) return; // server sudah kirim
+      var spk  = getSpeaker(k.speaker_id);
+      var msq  = getMosque(k.mosque_id);
+      var mins = Math.max(1, Math.round(diff / 60000));
+      var title = '⏰ Kajian mulai ' + (mins >= 55 ? '1 jam' : mins + ' menit') + ' lagi';
+      var body  = '"' + k.title + '"' + (spk ? ' oleh ' + spk.full_name : '') + (msq ? ' di ' + msq.name : '') + ' pukul ' + k.time;
+      state.notifications.unshift({ id: nid, title: title, body: body, message: title + ': ' + body, read: false, timestamp: new Date().toISOString(), type: 'reminder', kajianId: kajianId });
+      injectNavs();
+      try { if (typeof ikSaveNotifCache === 'function') ikSaveNotifCache(state.user.id); } catch(e) {}
+      // Perangkat dengan token push akan menerima push dari server; di sini cukup toast.
+      if (_fcmToken) showToast('🔔 ' + title, 's', 5000);
+      else sendBrowserNotif(title, body, { tag: 'notif-' + nid, kajianId: kajianId, type: 'reminder' });
     });
   }
   checkReminders();
-  _reminderCheckInterval = setInterval(checkReminders, 5 * 60 * 1000);
+  _reminderCheckInterval = setInterval(checkReminders, 60 * 1000);
 }
 
 // ── Patch toggleReminderById: minta permission saat aktifkan reminder ──
 var _origToggleReminderById = toggleReminderById;
 toggleReminderById = function(id) {
   _origToggleReminderById(id);
+  // Dipanggil LANGSUNG (bukan setTimeout): iOS hanya mengizinkan
+  // requestPermission di dalam gesture ketukan pengguna.
   if (state.reminders.indexOf(id) > -1 && state.notifPermission !== 'granted') {
-    setTimeout(requestNotifPermissionFCM, 400);
+    requestNotifPermissionFCM();
   } else if (state.reminders.indexOf(id) > -1 && !_fcmToken) {
     getFCMTokenAndSave();
   }
@@ -6589,8 +6576,10 @@ var _origToggleSub = toggleSub;
 toggleSub = function(type, id) {
   _origToggleSub(type, id);
   var arr = state.subscriptions[type];
+  // Dipanggil LANGSUNG (bukan setTimeout): iOS hanya mengizinkan
+  // requestPermission di dalam gesture ketukan pengguna.
   if (arr && arr.indexOf(id) > -1 && state.notifPermission !== 'granted') {
-    setTimeout(requestNotifPermissionFCM, 400);
+    requestNotifPermissionFCM();
   } else if (arr && arr.indexOf(id) > -1 && !_fcmToken) {
     getFCMTokenAndSave();
   }
@@ -6932,7 +6921,7 @@ function ntNoteForKajian(kajianId){
 function ntRefreshCardDots(){
   // Perbarui titik indikator pada kartu kajian yang sedang tampil tanpa full re-render.
   var cur = screenHistory[screenHistory.length-1];
-  if (['home','kajian','saved','detail'].indexOf(cur) === -1) return;
+  if (['home','kajian','detail'].indexOf(cur) === -1) return;
   if (cur === 'detail' && state.currentKajianId) updateDetailActions();
 }
 
@@ -8064,8 +8053,8 @@ const BADGES = [
   // Streak
   {id:'streak3', emoji:'🔥', name:'Api Semangat',     desc:'Streak 3 pekan',  tier:'bronze', check:s=>calcStreak(s)>=3},
   {id:'streak8', emoji:'⚡', name:'Istiqomah',        desc:'Streak 8 pekan',  tier:'silver', check:s=>calcStreak(s)>=8},
-  // Bookmark
-  {id:'bm5',     emoji:'🔖', name:'Kolektor Ilmu',    desc:'5 kajian disimpan',tier:'bronze', check:s=>s.bookmarks.length>=5},
+  // Pengingat
+  {id:'rem5',    emoji:'⏰', name:'Siap Hadir',       desc:'Aktifkan 5 pengingat',tier:'bronze', check:s=>s.reminders.length>=5},
   // Kota
   {id:'kota3',   emoji:'🗺️', name:'Musafir Ilmu',     desc:'Kajian di 3 kota berbeda',tier:'silver', check:s=>getDistinctCities(s)>=3},
   // Jurnal
@@ -8126,7 +8115,7 @@ function renderBadges() {
       </div>
       <div class="gamif-header">
         <div class="gamif-stat-box"><div class="gamif-stat-num">${state.attendances.length}</div><div class="gamif-stat-lbl">Kajian Hadir</div></div>
-        <div class="gamif-stat-box"><div class="gamif-stat-num">${state.bookmarks.length}</div><div class="gamif-stat-lbl">Disimpan</div></div>
+        <div class="gamif-stat-box"><div class="gamif-stat-num">${state.reminders.length}</div><div class="gamif-stat-lbl">Pengingat</div></div>
         <div class="gamif-stat-box"><div class="gamif-stat-num">${earned.length}</div><div class="gamif-stat-lbl">Badge Dapat</div></div>
         <div class="gamif-stat-box"><div class="gamif-stat-num">${getMyKajianCount(state)}</div><div class="gamif-stat-lbl">Kontribusi</div></div>
       </div>`;
@@ -8257,16 +8246,8 @@ function renderLeaderboard() {
 })();
 
 // ══════════════════════════════════════════
-// CONTEXTUAL LOGIN NUDGE FOR BOOKMARK/REMINDER
+// CONTEXTUAL LOGIN NUDGE FOR REMINDER
 // ══════════════════════════════════════════
-// Override toggleBookmark to show a contextual sheet for guests
-function toggleBookmark() {
-  if(!state.user) {
-    openModal('modal-login-nudge');
-    return;
-  }
-  toggleBookmarkById(state.currentKajianId); updateDetailActions();
-}
 function toggleReminder() {
   if(!state.user) {
     openModal('modal-login-nudge');
@@ -8363,11 +8344,11 @@ function toggleReminder() {
   <div class="sheet" onclick="event.stopPropagation()">
     <div class="sheet-handle"></div>
     <div style="text-align:center;padding:0 4px 8px">
-      <div style="font-size:48px;margin-bottom:10px">🔖</div>
-      <p style="font-weight:800;font-size:18px;margin-bottom:6px">Login untuk menyimpan</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:20px">Bookmark & pengingat tersinkron ke semua perangkat kamu. Plus dapatkan badge, streak, dan akses leaderboard komunitas!</p>
+      <div style="font-size:48px;margin-bottom:10px">🔔</div>
+      <p style="font-weight:800;font-size:18px;margin-bottom:6px">Login untuk pengingat</p>
+      <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:20px">Pengingat & jurnal tersinkron ke semua perangkat kamu. Plus dapatkan badge, streak, dan akses leaderboard komunitas!</p>
       <div class="vp-grid" style="margin-bottom:16px">
-        <div class="vp-card"><div class="vp-icon">🔖</div><div class="vp-title">Bookmark Sync</div><div class="vp-sub">Tersimpan permanen</div></div>
+        <div class="vp-card"><div class="vp-icon">📝</div><div class="vp-title">Jurnal Sync</div><div class="vp-sub">Catatan kajian aman</div></div>
         <div class="vp-card"><div class="vp-icon">🔔</div><div class="vp-title">Reminder</div><div class="vp-sub">Notif sebelum kajian</div></div>
         <div class="vp-card"><div class="vp-icon">🏅</div><div class="vp-title">Badge</div><div class="vp-sub">11 pencapaian</div></div>
         <div class="vp-card"><div class="vp-icon">🏆</div><div class="vp-title">Leaderboard</div><div class="vp-sub">Komunitas aktif</div></div>

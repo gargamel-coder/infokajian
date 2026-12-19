@@ -1,0 +1,8 @@
+{
+  "name": "info-kajian-scripts",
+  "private": true,
+  "description": "Skrip server kecil (dijalankan GitHub Actions)",
+  "dependencies": {
+    "firebase-admin": "^12.7.0"
+  }
+}

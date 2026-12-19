@@ -1,0 +1,39 @@
+name: Pengingat kajian
+
+# Kirim push "kajian mulai ±1 jam lagi" ke pengguna yang mengaktifkan Pengingat.
+# GitHub menjalankan jadwal kira-kira tiap 15 menit (bisa telat beberapa menit).
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Uji coba saja (tidak mengirim)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pengingat-kajian
+  cancel-in-progress: false
+
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pasang firebase-admin
+        run: npm install --prefix scripts --no-audit --no-fund --omit=dev
+      - name: Kirim pengingat
+        run: node scripts/kirim-pengingat.cjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '1' || '' }}
