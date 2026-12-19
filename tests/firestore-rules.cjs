@@ -29,9 +29,8 @@ setLogLevel('silent');
       await check('guest write denied '+col,()=>assertFails(setDoc(doc(guest,col+'/guest'),{title:'X'})));
       await check('unverified admin denied '+col,()=>assertFails(setDoc(doc(fake,col+'/fake'),{title:'X'})));
     }
-    await check('pending own submission allowed',()=>assertSucceeds(setDoc(doc(db,'kajian/pending'),{status:'pending',submitted_by:'alice'})));
-    await check('self publish denied',()=>assertFails(updateDoc(doc(db,'kajian/pending'),{status:'approved'})));
-    await check('admin role management',()=>assertSucceeds(updateDoc(doc(admin,'users/bob'),{role:'contributor'})));
+    await check('user submission denied',()=>assertFails(setDoc(doc(db,'kajian/pending'),{status:'pending',submitted_by:'alice'})));
+    await check('admin role management',()=>assertSucceeds(updateDoc(doc(admin,'users/bob'),{role:'admin'})));
     await check('own personal data',()=>assertSucceeds(setDoc(doc(db,'userData/alice'),{bookmarks:[]})));
     await check('other personal write denied',()=>assertFails(setDoc(doc(db,'userData/bob'),{bookmarks:[]})));
     await check('other personal read denied',()=>assertFails(getDoc(doc(db,'userData/bob'))));
@@ -49,14 +48,13 @@ setLogLevel('silent');
     await check('profile role escalation denied',()=>assertFails(setDoc(doc(db,'profiles/alice'),{role:'admin'},{merge:true})));
     await check('profile extra field denied',()=>assertFails(setDoc(doc(db,'profiles/alice'),{email:'a@x.test'},{merge:true})));
     await check('other profile write denied',()=>assertFails(setDoc(doc(db,'profiles/bob'),{id:'bob',name:'X',role:'user'})));
-    await check('admin writes any profile',()=>assertSucceeds(setDoc(doc(admin,'profiles/bob'),{id:'bob',name:'Bob',role:'contributor'})));
-    // Pemilik kajian boleh edit/hapus miliknya, tanpa ganti status/pemilik.
-    await check('owner edits own kajian',()=>assertSucceeds(updateDoc(doc(db,'kajian/pending'),{title:'Baru'})));
-    await check('owner cannot change owner',()=>assertFails(updateDoc(doc(db,'kajian/pending'),{submitted_by:'bob'})));
-    await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'kajian/bobs'),{status:'approved',submitted_by:'bob'}));
-    await check('cannot edit others kajian',()=>assertFails(updateDoc(doc(db,'kajian/bobs'),{title:'X'})));
-    await check('cannot delete others kajian',()=>assertFails(deleteDoc(doc(db,'kajian/bobs'))));
-    await check('owner deletes own kajian',()=>assertSucceeds(deleteDoc(doc(db,'kajian/pending'))));
+    await check('admin writes any profile',()=>assertSucceeds(setDoc(doc(admin,'profiles/bob'),{id:'bob',name:'Bob',role:'user'})));
+    // Hanya admin yang mengelola kajian, termasuk kajian lama kiriman pengguna.
+    await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'kajian/alices'),{status:'approved',submitted_by:'alice'}));
+    await check('former submitter cannot edit',()=>assertFails(updateDoc(doc(db,'kajian/alices'),{title:'X'})));
+    await check('former submitter cannot delete',()=>assertFails(deleteDoc(doc(db,'kajian/alices'))));
+    await check('admin edits any kajian',()=>assertSucceeds(updateDoc(doc(admin,'kajian/alices'),{title:'Baru'})));
+    await check('admin deletes any kajian',()=>assertSucceeds(deleteDoc(doc(admin,'kajian/alices'))));
   } finally {await env.cleanup();}
   console.log(JSON.stringify({passed,failed})); if(failed) process.exitCode=1;
 })().catch(e=>{console.error(e);process.exitCode=1;});

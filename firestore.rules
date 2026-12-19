@@ -22,17 +22,8 @@ service cloud.firestore {
      && request.resource.data.get('photo', '') is string && request.resource.data.get('photo', '').size() <= 500
      && request.resource.data.get('role', 'user') == get(/databases/$(database)/documents/users/$(uid)).data.get('role', 'user'));
   }
-  match /kajian/{id} {
-   allow read: if true;
-   allow write: if admin();
-   allow create: if signedIn() && request.resource.data.status == 'pending' && request.resource.data.submitted_by == request.auth.uid;
-   // Pengirim boleh mengedit/menghapus kajian miliknya sendiri (tombol Edit/Hapus
-   // di detail), tanpa boleh mengganti pemilik atau status persetujuan.
-   allow update: if signedIn() && resource.data.submitted_by == request.auth.uid
-     && request.resource.data.submitted_by == resource.data.submitted_by
-     && request.resource.data.status == resource.data.status;
-   allow delete: if signedIn() && resource.data.submitted_by == request.auth.uid;
-  }
+  // Hanya admin yang boleh menambah, mengedit, dan menghapus kajian.
+  match /kajian/{id} { allow read: if true; allow write: if admin(); }
   match /speakers/{id} { allow read: if true; allow write: if admin(); }
   match /mosques/{id} { allow read: if true; allow write: if admin(); }
   match /userData/{uid} { allow read, write: if owner(uid); }

@@ -150,18 +150,27 @@ img{display:block}
    padding-bottom env(safe-area-inset-bottom) HANYA di sini (satu kali). */
 #gnav{position:absolute;left:0;right:0;bottom:0;z-index:90;display:flex;justify-content:center;padding:0 14px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none;background:none}
 #gnav.hidden{display:none}
-#gnav nav{pointer-events:auto;display:flex;align-items:center;gap:4px;width:100%!important;max-width:392px;height:62px;padding:7px;border-radius:31px;background:rgba(13,27,40,.94);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);box-shadow:0 14px 34px rgba(10,30,50,.30),0 3px 8px rgba(10,30,50,.18),inset 0 0 0 1px rgba(255,255,255,.07);animation:ikIslandIn .45s cubic-bezier(.2,.9,.3,1.2) both}
+#gnav nav{pointer-events:auto;position:relative;display:block;width:100%!important;max-width:392px;height:62px;border-radius:31px;background:rgba(13,27,40,.94);-webkit-backdrop-filter:saturate(170%) blur(18px);backdrop-filter:saturate(170%) blur(18px);box-shadow:0 14px 34px rgba(10,30,50,.30),0 3px 8px rgba(10,30,50,.18),inset 0 0 0 1px rgba(255,255,255,.07);animation:ikIslandIn .45s cubic-bezier(.2,.9,.3,1.2) both;contain:layout}
 @keyframes ikIslandIn{from{transform:translateY(24px) scale(.92);opacity:0}to{transform:none;opacity:1}}
-.nav-item{flex:1 1 0;min-width:0;height:48px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;border-radius:24px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.62);cursor:pointer;position:relative;transition:flex-grow .42s cubic-bezier(.2,.9,.3,1.15),background-color .3s ease,color .25s ease,transform .15s ease;-webkit-tap-highlight-color:transparent}
-.nav-item span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .42s cubic-bezier(.2,.9,.3,1.15),opacity .25s ease}
-.nav-item.active{flex-grow:2.4;background:var(--p);color:#fff;box-shadow:0 6px 16px rgba(26,106,159,.45),inset 0 1px 0 rgba(255,255,255,.18)}
-.nav-item.active span{max-width:84px;opacity:1}
-.nav-item:active{transform:scale(.93)}
-.nav-item:not(.active):hover{color:#fff}
+/* Semua gerakan nav hanya memakai transform & opacity (dijalankan GPU), jadi
+   tetap mulus walau layar baru sedang digambar. Posisi dihitung ikLayoutNav(). */
+.nav-ind{position:absolute;top:7px;left:7px;height:48px;width:0;border-radius:24px;background:var(--p);box-shadow:0 6px 16px rgba(26,106,159,.45),inset 0 1px 0 rgba(255,255,255,.18);opacity:0;will-change:transform;pointer-events:none}
+.nav-item{position:absolute;top:7px;left:7px;width:56px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:24px;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.62);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.nav-item .nav-ic{position:relative;display:flex;transition:transform .15s ease}
+.nav-item:active .nav-ic{transform:scale(.86)}
+.nav-item span{position:absolute;left:calc(50% + 18px);top:50%;transform:translate(-6px,-50%);opacity:0;white-space:nowrap;pointer-events:none;color:#fff}
+.nav-item.active{color:#fff}
+.nav-item.active span{opacity:1;transform:translate(0,-50%)}
+#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item{transition:transform .42s cubic-bezier(.25,.9,.3,1.12),opacity .25s ease,color .25s ease}
+#gnav.nav-ready .nav-item span{transition:opacity .09s ease,transform .36s cubic-bezier(.25,.9,.3,1.12)}
+#gnav.nav-ready .nav-item.active span{transition:opacity .24s ease .1s,transform .36s cubic-bezier(.25,.9,.3,1.12)}
 .nav-item svg{width:22px;height:22px;stroke-width:2;flex-shrink:0;display:block}
 .nav-badge{position:absolute;top:6px;right:calc(50% - 14px);width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid #fff}
 #gnav .nav-badge{top:-3px;right:-4px;width:9px;height:9px;background:#FF453A;border-color:rgba(13,27,40,1)}
-@media (prefers-reduced-motion:reduce){#gnav nav{animation:none}.nav-item,.nav-item span{transition:none}}
+/* Layar baru muncul dengan pudar + geser halus */
+.screen.active{animation:ikScrIn .28s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ikScrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
 
@@ -574,7 +583,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 .ik-hs.done{opacity:.55}
 
 /* Area berlatar biru (#1A6A9F) memakai teks putih (kontras 6.1:1). */
-#detail-hero,#detail-hero *,#admin-hero,#admin-hero *,#contrib-dash-hero,#contrib-dash-hero *,
+#detail-hero,#detail-hero *,#admin-hero,#admin-hero *,
 .streak-card,.streak-card *,.gamif-header,.gamif-header *{color:var(--onp)!important}
 #detail-hero svg,#admin-hero svg,.streak-card svg,.gamif-header svg{stroke:var(--onp)!important}
 #detail-hero .tag{background:rgba(255,255,255,.22)}
@@ -1154,7 +1163,7 @@ function showBanner() {
     <div class="hdr">
       <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="hdr-title">Jadwal Kajian</div>
-      <button id="kajian-add-btn" class="hdr-action" style="display:none" onclick="requireContrib(()=>goScreen('submit'))">
+      <button id="kajian-add-btn" class="hdr-action" style="display:none" onclick="requireAdmin(()=>goScreen('submit'))">
         <svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.5" style="width:22px;height:22px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
@@ -1230,8 +1239,8 @@ function showBanner() {
       </div>
       <div id="detail-edit-wrap" style="display:none;margin-bottom:14px">
         <div style="display:flex;gap:10px">
-          <button onclick="editKajianAsContrib()" style="flex:1;padding:13px;border-radius:12px;border:2px solid var(--acc);background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:var(--acc);cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
-          <button id="detail-del-btn" onclick="contribDeleteKajian()" style="flex:1;padding:13px;border-radius:12px;border:2px solid var(--danger);background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:var(--danger);cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Hapus</button>
+          <button onclick="editKajianAsAdmin()" style="flex:1;padding:13px;border-radius:12px;border:2px solid var(--acc);background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:var(--acc);cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>Edit</button>
+          <button id="detail-del-btn" onclick="adminDeleteKajian()" style="flex:1;padding:13px;border-radius:12px;border:2px solid var(--danger);background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:var(--danger);cursor:pointer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>Hapus</button>
         </div>
       </div>
       <div class="card" style="padding:18px;margin-bottom:14px">
@@ -1405,18 +1414,6 @@ function showBanner() {
     <div class="screen-content" style="padding:16px"><div id="admin-content"></div></div>
   </div>
 
-  <!-- ════ SCREEN: CONTRIBUTOR DASHBOARD (FEATURE 4) ════ -->
-  <div id="scr-contrib-dash" class="screen">
-    <div class="hdr">
-      <button class="hdr-back" onclick="goBack()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="hdr-title">Dashboard Kontributor</div>
-    </div>
-    <div id="contrib-dash-hero" style="background:var(--p);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 18px;color:var(--onp)">
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px" id="contrib-dash-stats"></div>
-    </div>
-    <div class="screen-content" style="padding:16px"><div id="contrib-dash-content"></div></div>
-  </div>
-
   <!-- ════ SCREEN: DONATION ════ -->
   <!-- ════ SCREEN: PROFIL USTADZ ════ -->
   <div id="scr-speaker" class="screen">
@@ -1528,10 +1525,6 @@ function showBanner() {
     </div>
     <div class="screen-content" style="padding:16px">
       <div id="lb-my-card" style="margin-bottom:18px"></div>
-      <div id="lb-contrib-section">
-        <p style="font-weight:700;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Top Kontributor</p>
-        <div id="lb-contrib-list"></div>
-      </div>
       <div style="margin-top:20px">
         <p style="font-weight:700;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Top Pengguna Aktif</p>
         <div id="lb-user-list"></div>
@@ -1557,7 +1550,6 @@ function showBanner() {
     <div class="screen-content">
       <div id="profile-hero"></div>
       <div style="padding:16px">
-        <div id="profile-contrib-cta"></div>
         <div id="profile-admin-btn"></div>
         <div id="profile-menu"></div>
         <a class="menu-item" id="profile-contact-developer" href="https://www.instagram.com/infokajian.app/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:inherit;margin-top:12px">
@@ -1744,15 +1736,6 @@ function showBanner() {
   </div>
 </div>
 
-<!-- Contributor Modal -->
-<div id="modal-contrib" class="overlay" onclick="closeModal('modal-contrib')">
-  <div class="sheet" onclick="event.stopPropagation()">
-    <div class="sheet-handle"></div>
-    <p style="font-weight:700;font-size:17px;margin-bottom:10px">Jadi Kontributor</p>
-    <p style="font-size:14px;color:var(--muted);line-height:1.65;margin-bottom:20px">Sebagai Kontributor, Anda dapat submit jadwal kajian dari ustadz dan masjid di sekitar Anda. Isi formulir pendaftaran untuk diverifikasi oleh admin.</p>
-    <button class="btn btn-p" onclick="window.open('https://forms.google.com','_blank');closeModal('modal-contrib');showToast('Formulir dibuka! Isi data Anda.','info')">Buka Formulir Pendaftaran</button>
-  </div>
-</div>
 
 <script>
 // Global error handler: catat ke console saja.
@@ -1868,7 +1851,7 @@ function _onFirebaseReady() {
           } catch(e) { console.warn('onAuthStateChanged user fetch error:', e); }
         }
         if (u && auth.currentUser && auth.currentUser.uid === user.uid && _observerGeneration === _ikAuthGeneration) {
-          u = Object.assign({}, u, {role:user.emailVerified && user.email==='syahlanxzaelani@gmail.com'?'admin':(u.role==='contributor'?'contributor':'user')});
+          u = Object.assign({}, u, {role:user.emailVerified && user.email==='syahlanxzaelani@gmail.com'?'admin':'user'});
           var _prevUid = state.user && state.user.id;
           state.user = u;
           ikStartAnalytics();
@@ -2455,6 +2438,7 @@ function updateNav(name) {
   const gnav = document.getElementById('gnav');
   if(gnav) gnav.classList.toggle('hidden', name === 'login' || name === 'note');
   document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === name));
+  ikLayoutNav();
   updateNotificationBadge();
 }
 
@@ -2491,7 +2475,6 @@ function onScreenEnter(name) {
   if (name==='attendance') renderAttendance();
   if (name==='notif') renderNotifs();
   if (name==='admin') renderAdmin();
-  if (name==='contrib-dash') renderContribDash();
   if (name==='submit') initSubmit();
   if (name==='login') ikInitGoogleLogin();
   if (name==='subs') renderSubscriptions();
@@ -2507,9 +2490,9 @@ function requireLogin(cb) {
   if (!state.user) { showToast('Login untuk mengakses fitur ini','i'); goScreen('login'); return; }
   cb();
 }
-function requireContrib(cb) {
+function requireAdmin(cb) {
   if (!state.user) { showToast('Login untuk mengakses fitur ini','i'); goScreen('login'); return; }
-  if (state.user.role !== 'contributor' && state.user.role !== 'admin') { showToast('Hanya kontributor yang dapat submit kajian','w'); return; }
+  if (state.user.role !== 'admin') { showToast('Hanya admin yang dapat menambah kajian','w'); return; }
   cb();
 }
 function goNotif() {
@@ -2531,18 +2514,77 @@ function navHTML() {
     {id:'profile',label:'Profil',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`},
   ];
   const cur = screenHistory[screenHistory.length-1]||'home';
-  return `<nav aria-label="Navigasi utama">
+  return `<nav aria-label="Navigasi utama"><div class="nav-ind"></div>
     ${items.map(it=>`
-      <div class="nav-item ${cur===it.id?'active':''}" data-nav="${it.id}" role="button" aria-label="${it.label}" onclick="goScreen('${it.id}')">
-        <div style="position:relative">${it.icon}${it.badge?`<div class="nav-badge"></div>`:''}</div>
+      <div class="nav-item ${cur===it.id?'active':''}" data-nav="${it.id}" role="button" aria-label="${it.label}" onclick="ikNavTap('${it.id}')">
+        <div class="nav-ic">${it.icon}${it.id==='notif'?`<div class="nav-badge" style="display:${it.badge?'block':'none'}"></div>`:''}</div>
         <span>${it.label}</span>
       </div>`).join('')}
   </nav>`;
 }
 
+// Nav dibangun SEKALI; panggilan berikutnya hanya memperbarui status aktif &
+// badge di tempat (dulu innerHTML diganti tiap render sehingga animasi pil
+// terulang dan meloncat).
 function injectNavs() {
   const gnav = document.getElementById('gnav');
-  if(gnav) gnav.innerHTML = navHTML();
+  if (!gnav) return;
+  if (!gnav.querySelector('.nav-ind')) gnav.innerHTML = navHTML();
+  const cur = screenHistory[screenHistory.length-1]||'home';
+  gnav.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === cur));
+  const unread = (state.notifications || []).filter(n=>!n.read).length;
+  gnav.querySelectorAll('.nav-badge').forEach(el => { el.style.display = unread > 0 ? 'block' : 'none'; });
+  ikLayoutNav();
+}
+
+// Posisi tiap tombol & pil aktif dihitung di sini lalu diterapkan dengan
+// transform (bukan lebar/flex) supaya animasinya jalan di GPU.
+function ikLayoutNav() {
+  const gnav = document.getElementById('gnav');
+  const nav = gnav && gnav.querySelector('nav');
+  if (!nav || gnav.classList.contains('hidden')) return;
+  const T = nav.clientWidth - 14;
+  if (T <= 0) return;
+  const items = Array.prototype.slice.call(nav.querySelectorAll('.nav-item'));
+  const ind = nav.querySelector('.nav-ind');
+  const n = items.length, g = 4, grow = 2.4;
+  const idx = items.findIndex(el => el.classList.contains('active'));
+  if (idx < 0) {
+    const w = (T - g * (n - 1)) / n;
+    items.forEach((el, i) => { el.style.width = w + 'px'; el.style.transform = 'translateX(' + (i * (w + g)) + 'px)'; });
+    if (ind) ind.style.opacity = '0';
+  } else {
+    const wi = (T - g * (n - 1)) / (n - 1 + grow), wa = wi * grow;
+    const xa = idx * (wi + g);
+    items.forEach((el, i) => {
+      el.style.width = wi + 'px';
+      let x = i < idx ? i * (wi + g) : xa + wa + g + (i - idx - 1) * (wi + g);
+      if (i === idx) {
+        const sp = el.querySelector('span');
+        const content = 22 + 7 + (sp ? sp.offsetWidth : 0);
+        x = xa + Math.max(0, (wa - content) / 2) + 11 - wi / 2;
+      }
+      el.style.transform = 'translateX(' + x + 'px)';
+    });
+    if (ind) { ind.style.width = wa + 'px'; ind.style.transform = 'translateX(' + xa + 'px)'; ind.style.opacity = '1'; }
+  }
+  if (!gnav.classList.contains('nav-ready')) { void nav.offsetWidth; requestAnimationFrame(() => gnav.classList.add('nav-ready')); }
+}
+window.addEventListener('resize', () => { try { ikLayoutNav(); } catch (e) {} });
+
+// Ketuk tab: pil langsung bergerak, layar baru digambar SETELAH frame
+// pertama animasi terkirim ke GPU, jadi tidak ada jeda/patah.
+function ikNavTap(id) {
+  const cur = screenHistory[screenHistory.length-1]||'home';
+  if (cur === id) {
+    const sc = document.querySelector('#scr-' + id + ' .screen-content');
+    if (sc) { try { sc.scrollTo({top:0, behavior:'smooth'}); } catch (e) { sc.scrollTop = 0; } }
+    return;
+  }
+  const gnav = document.getElementById('gnav');
+  if (gnav) gnav.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === id));
+  ikLayoutNav();
+  requestAnimationFrame(() => setTimeout(() => goScreen(id), 0));
 }
 
 
@@ -3341,10 +3383,10 @@ function doHomeSearch() {
 // KAJIAN LIST SCREEN
 // ══════════════════════════════════════════
 function renderKajianList() {
-  // Add button for contributor/admin
+  // Tombol tambah kajian: hanya admin
   const addBtn = document.getElementById('kajian-add-btn');
   var ur=state.user?state.user.role:'';
-  if(addBtn) addBtn.style.display = (ur==='contributor'||ur==='admin')?'flex':'none';
+  if(addBtn) addBtn.style.display = (ur==='admin')?'flex':'none';
   // Topik: hanya topik yang punya kajian mendatang, urut terbanyak, pakai
   // data-attribute (bukan string di onclick) agar topik berapostrof aman.
   const isAdmin = state.user&&state.user.role==='admin';
@@ -3424,26 +3466,22 @@ function renderDetail(id) {
   const actEl = document.getElementById('detail-actions');
   actEl.style.display='block';
   updateDetailActions();
-  // Edit/Del button — hanya pemilik kajian atau admin
+  // Edit/Del button — hanya admin
   const ew=document.getElementById('detail-edit-wrap');
   if(ew){
-    const isOwner=state.user&&(state.user.role==='admin'||(k.submitted_by&&k.submitted_by===state.user.id));
-    ew.style.display=isOwner?'block':'none';
-    // Admin punya semua, kontributor hanya kajian milik sendiri
+    const isAdmin=!!(state.user&&state.user.role==='admin');
+    ew.style.display=isAdmin?'block':'none';
     const delBtn=document.getElementById('detail-del-btn');
     if(delBtn) delBtn.style.display='flex';
   }
   // Info
   const distToMq = state.location&&msq?haversine(state.location.lat,state.location.lng,msq.lat,msq.lng):null;
-  const submitter = DB.users.find(u=>u.id===k.submitted_by);
-  const submitterIsContrib = submitter && (submitter.role==='contributor'||submitter.role==='admin');
   const rows = [
     {icon:'calendar',label:'Tanggal',val:fmtDateLong(k.date)},
     {icon:'clock',label:'Waktu',val:k.time+' WIB'},
     k.recurrence==='weekly'&&{icon:'calendar',label:'Jadwal Rutin',val:'Setiap '+ikDayName(k.date)+(k.recurrence_until?' sampai '+fmtDateLong(k.recurrence_until):'')},
     spk&&{icon:'book',label:'Pembicara',val:`<a href="javascript:void(0)" onclick="openSpeaker('${spk.id}')" style="color:var(--acc);font-weight:700;text-decoration:none">${spk.full_name} ›</a>`+(spk.verified?' <span class="v-check">✓ Terverifikasi</span>':'')},
     msq&&{icon:'pin',label:'Lokasi',val:`<a href="javascript:void(0)" onclick="openMosque('${msq.id}')" style="color:var(--acc);font-weight:700;text-decoration:none">${msq.name} ›</a><br><span style="color:var(--muted);font-size:12px">${msq.address}${distToMq?'<br>'+fmtDist(distToMq)+' dari posisi Anda':''}</span>`},
-    submitter&&{icon:'book',label:'Kontributor',val:`${submitter.name}${submitterIsContrib?' <span style="display:inline-flex;align-items:center;gap:3px;background:#E3F2FD;color:#1565C0;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;vertical-align:middle"><svg viewBox="0 0 24 24" fill="#1565C0" stroke="#fff" stroke-width="2.5" style="width:12px;height:12px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Terverifikasi</span>':''}`},
   ].filter(Boolean);
   document.getElementById('detail-info').innerHTML = rows.map(r=>`
     <div style="display:flex;gap:12px;margin-bottom:14px">
@@ -4234,7 +4272,6 @@ function shareKajian() {
     '🕐 Waktu: ' + k.time + ' WIB',
     msq ? '📍 Lokasi: ' + msq.name : null,
     msq && msq.address ? '🏠 ' + msq.address : null,
-    submitter ? '✍️ Kontributor: ' + submitter.name : null,
     '',
     '🔗 ' + shareUrl,
     '',
@@ -4761,13 +4798,13 @@ function markAllRead() {
 }
 
 // EDIT KAJIAN (FIX #3)
-function editKajianAsContrib(){state.editKajianId=state.currentKajianId;goScreen('submit');}
-function contribDeleteKajian(){
+function editKajianAsAdmin(){state.editKajianId=state.currentKajianId;goScreen('submit');}
+function adminDeleteKajian(){
   const id=state.currentKajianId;
   const k=DB.kajian.find(x=>x.id===id);
   if(!k) return;
   // Verifikasi hak: admin atau pemilik kajian
-  if(!state.user||(state.user.role!=='admin'&&k.submitted_by!==state.user.id)){showToast('Tidak memiliki izin','e');return;}
+  if(!state.user||state.user.role!=='admin'){showToast('Tidak memiliki izin','e');return;}
   confirmDelete('kajian',id,encodeURIComponent(k.title));
 }
 function adminEditKajian(id){state.editKajianId=id;goScreen('submit');}
@@ -4849,7 +4886,7 @@ function confirmAddSpeaker() {
   closeModal('modal-spk');
   showToast('Pembicara baru ditambahkan!','s');
   fsSet('speakers',spk.id,spk);
-  if(!(state.user&&state.user.role==='admin')) notifyAdmin('Pembicara baru "'+name+'" ditambahkan oleh '+((state.user&&state.user.name)||'kontributor')+'. Perlu verifikasi.');
+  if(!(state.user&&state.user.role==='admin')) notifyAdmin('Pembicara baru "'+name+'" ditambahkan oleh '+((state.user&&state.user.name)||'pengguna')+'. Perlu verifikasi.');
 }
 function onMosqueInput() {
   const q = document.getElementById('sub-mq-q').value;
@@ -4893,7 +4930,7 @@ function confirmAddMosque() {
   closeModal('modal-mq');
   showToast('Masjid baru ditambahkan!'+(hasCoords?' (koordinat akurat)':''),'s');
   fsSet('mosques',msq.id,msq);
-  if(!(state.user&&state.user.role==='admin')) notifyAdmin('Masjid baru "'+name+'" di '+city+' ditambahkan oleh '+((state.user&&state.user.name)||'kontributor')+'. Perlu verifikasi.');
+  if(!(state.user&&state.user.role==='admin')) notifyAdmin('Masjid baru "'+name+'" di '+city+' ditambahkan oleh '+((state.user&&state.user.name)||'pengguna')+'. Perlu verifikasi.');
 }
 function doSubmit() {
   const title=document.getElementById('sub-title').value.trim();
@@ -4927,13 +4964,13 @@ function doSubmit() {
       if(state.user&&state.user.role!=='admin'){
         // Tampilkan sukses hanya bila Firestore benar-benar menerima.
         ikSaveStrict('kajian',k.id,k).then(function(ok){
-          if(ok){ showToast('Kajian dikirim untuk review admin.','s'); notifyAdmin('Kajian baru "'+title+'" disubmit oleh '+((state.user&&state.user.name)||'kontributor')+'. Menunggu review.'); }
+          if(ok){ showToast('Kajian dikirim untuk review admin.','s'); notifyAdmin('Kajian baru "'+title+'" disubmit oleh '+((state.user&&state.user.name)||'pengguna')+'. Menunggu review.'); }
           else { DB.kajian=DB.kajian.filter(function(x){return x.id!==k.id;}); }
         });
         goBack(); return;
       }
       fsSet('kajian',k.id,k);      if(state.user&&state.user.role==='admin'){state.notifications.unshift({id:ikNewNotifId(),message:'Kajian "'+title+'" berhasil dipublikasikan!',read:false,timestamp:new Date().toISOString()});notifySubscribers(k);showToast('Kajian berhasil dipublikasikan!','s');}
-      else { showToast('Kajian dikirim untuk review admin.','s'); notifyAdmin('Kajian baru "'+title+'" disubmit oleh '+((state.user&&state.user.name)||'kontributor')+'. Menunggu review.'); }
+      else { showToast('Kajian dikirim untuk review admin.','s'); notifyAdmin('Kajian baru "'+title+'" disubmit oleh '+((state.user&&state.user.name)||'pengguna')+'. Menunggu review.'); }
     }
     goBack();
   },600);
@@ -5012,7 +5049,7 @@ function renderSubscriptions() {
   // Search box
   html += `<div style="position:relative;margin-bottom:14px">
     <svg viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;pointer-events:none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-    <input id="subs-search" class="inp" style="padding-left:36px;font-size:14px" placeholder="Cari masjid, ustadz, atau kontributor..." autocomplete="off" oninput="_renderSubsList()"/>
+    <input id="subs-search" class="inp" style="padding-left:36px;font-size:14px" placeholder="Cari masjid atau ustadz..." autocomplete="off" oninput="_renderSubsList()"/>
   </div>`;
 
   html += `<div id="subs-list-wrap"></div>`;
@@ -5033,23 +5070,18 @@ function _renderSubsList() {
     return DB.kajian.filter(k=>k.mosque_id===b.id).length - DB.kajian.filter(k=>k.mosque_id===a.id).length;
   });
   const safeUsers = Array.isArray(DB.users) ? DB.users : [];
-  const allContribs = safeUsers.filter(u=>u.role==='contributor'||u.role==='admin').sort((a,b)=>{
-    return DB.kajian.filter(k=>k.submitted_by===b.id).length - DB.kajian.filter(k=>k.submitted_by===a.id).length;
-  });
 
   // When no search: top 4 each; when searching: filter all
-  let speakers, mosques, contribs;
+  let speakers, mosques;
   if (!q) {
     speakers = allSpeakers.slice(0,4);
     mosques  = allMosques.slice(0,4);
-    contribs = allContribs.slice(0,4);
   } else {
     speakers = allSpeakers.filter(s=>(s.full_name||'').toLowerCase().includes(q));
     mosques  = allMosques.filter(m=>(m.name||'').toLowerCase().includes(q)||(m.city||'').toLowerCase().includes(q));
-    contribs = allContribs.filter(u=>(u.name||u.email||'').toLowerCase().includes(q));
   }
 
-  const noResults = !speakers.length && !mosques.length && !contribs.length;
+  const noResults = !speakers.length && !mosques.length;
 
   function itemCard({label, name, sub, avatarChar, avatarBg, type, id}) {
     const isSub = (type==='speakers'?state.subscriptions.speakers:type==='mosques'?state.subscriptions.mosques:state.subscriptions.contributors).includes(id);
@@ -5082,14 +5114,6 @@ function _renderSubsList() {
       out += speakers.map(s=>{
         const count = DB.kajian.filter(k=>k.speaker_id===s.id).length;
         return itemCard({label:'Ustadz',name:s.full_name,sub:`${count} kajian`,avatarChar:(s.full_name||'?')[0].toUpperCase(),avatarBg:'var(--pl)',type:'speakers',id:s.id});
-      }).join('');
-    }
-    if (contribs.length) {
-      out += `<p style="font-weight:700;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:${(mosques.length||speakers.length)?'14px':0} 0 8px">Kontributor</p>`;
-      out += contribs.map(u=>{
-        const displayName = u.name||u.email||'(tanpa nama)';
-        const count = DB.kajian.filter(k=>k.submitted_by===u.id).length;
-        return itemCard({label:'Kontributor',name:displayName,sub:`${count} kajian`,avatarChar:(displayName[0]||'?').toUpperCase(),avatarBg:'#E3F2FD',type:'contributors',id:u.id});
       }).join('');
     }
     if (!q) {
@@ -5237,7 +5261,6 @@ function setAdminTab(tab,btn) {
         </div>
         <select onchange="adminSetRole('${u.id}',this.value)" style="font-size:11px;border:1px solid var(--border);border-radius:8px;padding:3px 6px;background:#fff;flex-shrink:0" ${isSelf?'disabled':''}>
           <option value="user" ${u.role==='user'?'selected':''}>user</option>
-          <option value="contributor" ${u.role==='contributor'?'selected':''}>contributor</option>
           <option value="admin" ${u.role==='admin'?'selected':''}>admin</option>
         </select>
         ${(!isSelf && !isAdmin) ? `<button onclick="confirmDelete('user','${u.id}','${encodeURIComponent(name)}')" style="border:1.5px solid var(--danger);color:var(--danger);background:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">Hapus</button>` : ''}
@@ -5314,7 +5337,7 @@ function adminApprove(id){
   fsSet('kajian',k.id,k);
   notifySubscribers(k);
   notifyContributor(k,'approved');
-  fcmPushToContributor(k,'approved'); // FCM push ke kontributor
+  fcmPushToContributor(k,'approved'); // FCM push ke pengirim
   showToast('Kajian disetujui!','s');
   renderAdmin();
 }
@@ -5325,7 +5348,7 @@ function adminReject(id){
   k.status='cancelled';
   fsSet('kajian',k.id,k);
   notifyContributor(k,'rejected');
-  fcmPushToContributor(k,'rejected'); // FCM push ke kontributor
+  fcmPushToContributor(k,'rejected'); // FCM push ke pengirim
   showToast('Kajian ditolak','e');
   renderAdmin();
 }
@@ -5415,77 +5438,6 @@ async function adminSetRole(uid, r) {
   }
   renderAdmin();
 }
-// ══════════════════════════════════════════
-// CONTRIBUTOR DASHBOARD (FEATURE 4)
-// ══════════════════════════════════════════
-function renderContribDash() {
-  if (!state.user || (state.user.role !== 'contributor' && state.user.role !== 'admin')) {
-    showToast('Akses ditolak','e'); return;
-  }
-  const uid = state.user.id;
-  const myKajian = DB.kajian.filter(k => k.submitted_by === uid);
-  const pending  = myKajian.filter(k => k.status === 'pending');
-  const approved = myKajian.filter(k => k.status === 'approved');
-  const rejected = myKajian.filter(k => k.status === 'cancelled');
-
-  const statsEl = document.getElementById('contrib-dash-stats');
-  if (statsEl) {
-    statsEl.innerHTML = [
-      {l:'Total',    v:myKajian.length},
-      {l:'Pending',  v:pending.length},
-      {l:'Disetujui',v:approved.length},
-      {l:'Ditolak',  v:rejected.length}
-    ].map(item=>`<div class="admin-stat"><p style="font-size:20px;font-weight:800;color:#fff">${item.v}</p><p style="font-size:10px;color:rgba(255,255,255,.75);font-weight:700">${item.l}</p></div>`).join('');
-  }
-
-  const c = document.getElementById('contrib-dash-content');
-  if (!c) return;
-
-  if (!myKajian.length) {
-    c.innerHTML = emptyStateHTML('book','Belum ada kajian','Submit kajian pertama Anda!','Submit Kajian',"goScreen('submit')");
-    return;
-  }
-
-  const STATUS_LABEL = { pending:'⏳ Menunggu', approved:'✓ Disetujui', cancelled:'✕ Ditolak' };
-  const STATUS_CLR   = { pending:'var(--warn)',  approved:'var(--acc)',    cancelled:'var(--danger)' };
-  const STATUS_BG    = { pending:'#FFF3E0',      approved:'var(--pl)',   cancelled:'#FFEBEE' };
-
-  // Sort: pending first, then approved, then rejected
-  const sorted = [
-    ...myKajian.filter(k=>k.status==='pending'),
-    ...myKajian.filter(k=>k.status==='approved'),
-    ...myKajian.filter(k=>k.status==='cancelled'),
-  ];
-
-  c.innerHTML = `<p style="font-weight:700;font-size:15px;margin-bottom:12px">Kajian Saya (${myKajian.length})</p>`
-    + sorted.map(k => {
-        const spk = getSpeaker(k.speaker_id), msq = getMosque(k.mosque_id);
-        const st = k.status || 'pending';
-        const canEdit   = st === 'pending';   // only pending can be edited
-        const canDelete = st !== 'approved';  // cannot delete approved kajian
-        return `<div class="card" style="padding:14px;margin-bottom:10px">
-          <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:${(canEdit||canDelete)?'10px':'0'}">
-            <div style="flex:1">
-              <p style="font-weight:700;font-size:14px;margin-bottom:3px">${k.title}</p>
-              <p style="font-size:12px;color:var(--muted)">${(spk&&spk.full_name)||''} · ${(msq&&msq.name)||''}</p>
-              <p style="font-size:12px;color:var(--muted)">${fmtDateShort(k.date)}, ${k.time}</p>
-              ${st==='cancelled'?`<p style="font-size:12px;color:var(--danger);margin-top:4px;font-weight:600">Kajian ini ditolak. Anda bisa submit ulang.</p>`:''}
-            </div>
-            <span style="background:${STATUS_BG[st]};color:${STATUS_CLR[st]};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0">${STATUS_LABEL[st]||st}</span>
-          </div>
-          ${(canEdit||canDelete) ? `<div style="display:flex;gap:8px">
-            ${canEdit   ? `<button onclick="adminEditKajian('${k.id}')" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--acc);color:var(--acc);background:#fff;font-weight:700;font-size:13px;cursor:pointer">Edit</button>` : ''}
-            ${canDelete ? `<button onclick="contribDashDelete('${k.id}','${encodeURIComponent(k.title)}')" style="flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--danger);color:var(--danger);background:#fff;font-weight:700;font-size:13px;cursor:pointer">Hapus</button>` : ''}
-          </div>` : ''}
-        </div>`;
-      }).join('');
-}
-function contribDashDelete(id, name) {
-  // Only allow deleting own kajian
-  const k = DB.kajian.find(x => x.id === id);
-  if (!k || !state.user || k.submitted_by !== state.user.id) { showToast('Tidak memiliki izin','e'); return; }
-  confirmDelete('kajian', id, name);
-}
 
 // ══════════════════════════════════════════
 // DONATION
@@ -5517,7 +5469,6 @@ function downloadQR() {
 // ══════════════════════════════════════════
 function renderProfile() {
   const heroEl=document.getElementById('profile-hero');
-  const ctaEl=document.getElementById('profile-contrib-cta');
   const adminBtnEl=document.getElementById('profile-admin-btn');
   const menuEl=document.getElementById('profile-menu');
   if(!state.user){
@@ -5533,11 +5484,11 @@ function renderProfile() {
       </div>
       <button class="btn btn-p" onclick="goScreen('login')">Masuk dengan Google</button>
     </div>`;
-    ctaEl.innerHTML='';adminBtnEl.innerHTML='';
+    adminBtnEl.innerHTML='';
     menuEl.innerHTML=`<div class="divider"></div><div class="menu-list">${[['Waktu Sholat','prayer'],['Arah Kiblat','qibla'],['Donasi','donation']].map(([l,s])=>`<button class="menu-item" onclick="goScreen('${s}')"><span class="menu-label">${l}</span>${iconSVG('chevron','var(--muted)',16)}</button>`).join('')}</div>`;
     injectNavs();return;
   }
-  const u=state.user,roles={user:'Pengguna',contributor:'Kontributor',admin:'Admin'};
+  const u=state.user,roles={user:'Pengguna',admin:'Admin'};
   const myStreak = calcStreak(state);
   const myBadges = getBadgesEarned().length;
   heroEl.innerHTML=`<div style="background:linear-gradient(160deg,#2A80B9 0%,var(--p) 55%,#155A88 100%);padding:calc(32px + env(safe-area-inset-top,0px)) 20px 20px;position:relative;overflow:hidden;color:var(--onp)">
@@ -5547,7 +5498,7 @@ function renderProfile() {
       <div>
         <p style="font-size:18px;font-weight:800;color:#fff;line-height:1.2">${u.name||u.email||'Pengguna'}</p>
         <p style="font-size:12px;color:rgba(255,255,255,.7);margin-top:2px">${u.email}</p>
-        <span class="role-pill" style="margin-top:5px;display:inline-block">${roles[u.role]||u.role}</span>
+        <span class="role-pill" style="margin-top:5px;display:inline-block">${roles[u.role]||'Pengguna'}</span>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;position:relative">
@@ -5557,21 +5508,12 @@ function renderProfile() {
       <div style="background:rgba(255,255,255,.12);border-radius:10px;padding:8px 4px;text-align:center"><p style="font-size:18px;font-weight:900;color:#fff">${myBadges}</p><p style="font-size:9px;color:rgba(255,255,255,.7);font-weight:700;margin-top:1px">BADGE</p></div>
     </div>
   </div>`;
-  ctaEl.innerHTML=u.role==='user'?`<div style="background:linear-gradient(135deg,#2A80B9,#155A88);border-radius:16px;padding:18px;margin-bottom:14px;color:var(--onp)">
-    <p style="font-weight:800;font-size:15px;color:#fff;margin-bottom:4px">Jadi Kontributor</p>
-    <p style="font-size:13px;color:rgba(255,255,255,.8);margin-bottom:12px">Daftarkan diri untuk dapat submit jadwal kajian.</p>
-    <button onclick="openModal('modal-contrib')" style="background:#fff;color:var(--acc);border-radius:10px;padding:8px 16px;font-weight:700;font-size:13px">Daftar Sekarang</button>
-  </div>`:'';
   adminBtnEl.innerHTML=u.role==='admin'?`<button class="menu-item card" onclick="goScreen('admin')" style="margin-bottom:12px;border-radius:14px">
     <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
     <div style="flex:1;text-align:left"><p style="font-weight:700;font-size:14px">Admin Dashboard</p><p style="font-size:12px;color:var(--muted)">Kelola kajian, pembicara, pengguna</p></div>
     ${iconSVG('chevron','var(--muted)',16)}
-  </button>`:u.role==='contributor'?`<button class="menu-item card" onclick="goScreen('contrib-dash')" style="margin-bottom:12px;border-radius:14px">
-    <div class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-    <div style="flex:1;text-align:left"><p style="font-weight:700;font-size:14px">Dashboard Kontributor</p><p style="font-size:12px;color:var(--muted)">Lihat & kelola kajian Anda</p></div>
-    ${iconSVG('chevron','var(--muted)',16)}
   </button>`:'';
-  const extras = u.role==='contributor'||u.role==='admin'?[{l:'Submit Kajian',s:'submit',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'}]:[];
+  const extras = u.role==='admin'?[{l:'Tambah Kajian',s:'submit',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:18px;height:18px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>'}]:[];
   menuEl.innerHTML=`<div class="menu-list" style="margin-bottom:12px">
     <button class="menu-item" onclick="requireLogin(()=>goScreen('saved'))">
       <div class="menu-icon" style="background:linear-gradient(135deg,#FFF8E1,#FFE082)"><svg viewBox="0 0 24 24" fill="#C98A4B" style="width:18px;height:18px"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
@@ -5591,7 +5533,7 @@ function renderProfile() {
     </button>
     <button class="menu-item" onclick="requireLogin(()=>goScreen('subs'))">
       <div class="menu-icon" style="background:linear-gradient(135deg,#FCE4EC,#F48FB1)"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" fill="#C2185B"/><path d="M10 3h4" stroke="#C2185B" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="12" cy="21" r="1" fill="#C2185B"/></svg></div>
-      <span class="menu-label">Langganan Notifikasi</span><span class="menu-badge">${state.subscriptions.speakers.length+state.subscriptions.mosques.length+state.subscriptions.contributors.length}</span>${iconSVG('chevron','var(--muted)',16)}
+      <span class="menu-label">Langganan Notifikasi</span><span class="menu-badge">${state.subscriptions.speakers.length+state.subscriptions.mosques.length}</span>${iconSVG('chevron','var(--muted)',16)}
     </button>
 
     <button class="menu-item" onclick="requireLogin(()=>goScreen('badges'))">
@@ -5668,7 +5610,7 @@ async function ikFinishGoogleLogin(user) {
     await fsSet('users', uid, u);
   }
   if (!active()) return;
-  u = Object.assign({}, u, {role:trustedAdmin?'admin':(u.role==='contributor'?'contributor':'user')});
+  u = Object.assign({}, u, {role:trustedAdmin?'admin':'user'});
   ikUpsertUser(u);
   state.user = u;
   showToast('Selamat datang, ' + ((u.name || u.email || '').split(' ')[0]) + '!', 's');
@@ -6075,7 +6017,7 @@ toggleReminderById = function(id) {
   }
 };
 
-// ── Patch toggleSub: minta permission saat follow speaker/masjid/kontributor ──
+// ── Patch toggleSub: minta permission saat follow speaker/masjid ──
 var _origToggleSub = toggleSub;
 toggleSub = function(type, id) {
   _origToggleSub(type, id);
@@ -7558,9 +7500,6 @@ const BADGES = [
   {id:'bm5',     emoji:'🔖', name:'Kolektor Ilmu',    desc:'5 kajian disimpan',tier:'bronze', check:s=>s.bookmarks.length>=5},
   // Kota
   {id:'kota3',   emoji:'🗺️', name:'Musafir Ilmu',     desc:'Kajian di 3 kota berbeda',tier:'silver', check:s=>getDistinctCities(s)>=3},
-  // Kontributor
-  {id:'contrib1',emoji:'✍️', name:'Pena Kontributor', desc:'Submit kajian pertama',tier:'bronze', check:s=>getMyKajianCount(s)>=1},
-  {id:'contrib5',emoji:'📢', name:'Penyebar Ilmu',    desc:'Submit 5 kajian',tier:'silver', check:s=>getMyKajianCount(s)>=5},
   // Jurnal
   {id:'note1',  emoji:'📝', name:'Pencatat Ilmu',    desc:'Tulis catatan kajian pertama',tier:'bronze', check:s=>ntCountAll()>=1},
   {id:'note5',  emoji:'📓', name:'Jurnal Rutin',     desc:'5 catatan kajian',tier:'silver', check:s=>ntCountAll()>=5},
@@ -7670,15 +7609,6 @@ function renderLeaderboard() {
     return rows.sort((a, b) => b.score - a.score);
   }
 
-  // Build contrib rows (real data only)
-  function buildContribRows() {
-    return DB.users
-      .filter(u => u.role === 'contributor' || u.role === 'admin')
-      .map(u => ({ ...u, count: DB.kajian.filter(k => k.submitted_by === u.id && k.status === 'approved').length }))
-      .filter(u => u.count > 0)
-      .sort((a, b) => b.count - a.count);
-  }
-
   // Build HTML for a ranked list with optional separator + own-rank row
   function rankHTML(allRows, valueKey, label, limit, truncate) {
     if (!allRows.length) return `<div style="background:var(--pl);border-radius:14px;padding:20px;text-align:center"><p style="font-size:13px;color:var(--muted)">Belum ada data</p></div>`;
@@ -7726,20 +7656,10 @@ function renderLeaderboard() {
     lbMyCard.innerHTML = '';
   }
 
-  // Section visibility based on role
-  const isContribOrAdmin = myRole === 'contributor' || myRole === 'admin';
-  const contribSection = document.getElementById('lb-contrib-section');
-  const lbContrib = document.getElementById('lb-contrib-list');
   const lbUser = document.getElementById('lb-user-list');
 
-  if (contribSection) contribSection.style.display = isContribOrAdmin ? 'block' : 'none';
-
-  if (isContribOrAdmin && lbContrib) {
-    lbContrib.innerHTML = rankHTML(buildContribRows(), 'count', 'kajian disetujui', 5, false);
-  }
-
   if (lbUser) {
-    const limit = isContribOrAdmin ? 5 : 10;
+    const limit = 10;
     const userRows = buildUserRows();
     lbUser.innerHTML = rankHTML(userRows.map(u => ({...u, count: u.score})), 'count', 'kehadiran', limit, true);
   }
