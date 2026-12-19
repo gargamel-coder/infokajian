@@ -2,6 +2,21 @@
 
 ---
 
+## v1.3.0 — Logo Baru, Tema Biru & Nav Melayang
+> Diperbarui dari v1.2.0 (Desember 2026)
+
+### 🎨 Tampilan
+- Logo kaligrafi "Info Kajian" baru untuk ikon aplikasi (semua ukuran + versi *maskable* Android), favicon, ikon notifikasi (`badge-72.png`, sebelumnya hilang), layar login, dan banner pasang aplikasi. Logo dibuat lebih besar di ikon supaya tulisannya terbaca.
+- Layar pembuka (splash) iOS saat aplikasi terpasang dibuka: latar putih + logo, untuk 11 ukuran iPhone.
+- Tema warna diganti ke biru `#1A6A9F` dengan latar putih (header, tombol, kartu streak, poster, QR, manifest `theme_color`).
+- Menu bawah kini berupa pil gelap melayang ala *Dynamic Island*: tab aktif melebar biru dengan label, tab lain cukup ikon.
+
+### 🐞 Perbaikan
+- Aplikasi tidak lagi meminta izin lokasi setiap dibuka: lokasi terakhir disimpan di perangkat, GPS hanya diperbarui otomatis bila izin sudah "diizinkan" dan data lokasi lebih dari 6 jam. Ketuk teks lokasi di beranda untuk memperbarui manual.
+- Tanda merah notifikasi tidak muncul lagi setelah notifikasi dibuka (status baca selalu diterapkan sebelum menghitung, termasuk saat data dari server masuk). Angka di ikon aplikasi ikut dibersihkan (App Badging API).
+
+---
+
 ## v1.2.0 — Audit Menyeluruh & Fitur Jamaah
 > Diperbarui dari v1.1.0 (Desember 2026)
 
