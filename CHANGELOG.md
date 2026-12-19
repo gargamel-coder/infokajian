@@ -7,7 +7,7 @@
 
 - Daftar Pengingat diurutkan terbaru dulu: pengingat yang paling akhir diaktifkan tampil paling atas.
 - Fitur "Simpan kajian" dihapus: ikon simpan di kartu, tombol Simpan di detail, layar & menu "Kajian Tersimpan", angka SIMPAN di profil, badge "Kolektor Ilmu" (diganti "Siap Hadir": 5 pengingat). Pintasan Tersimpan diganti Langganan. Penanda ayat Al-Qur'an tetap ada. Data lama pengguna tidak dihapus.
-- Pengingat kajian kini dikirim server walau aplikasi tertutup: GitHub Actions (`.github/workflows/pengingat.yml`) menjalankan `scripts/kirim-pengingat.cjs` kira-kira tiap 15 menit, mengirim push "Kajian mulai X menit lagi" ±1 jam sebelum mulai, sekali per kajian (dikunci di koleksi `reminderSent`).
+- Pengingat kajian kini dikirim server walau aplikasi tertutup: `scripts/kirim-pengingat.cjs` dijalankan tiap 10 menit oleh routine OpenBot, mengirim push "Kajian mulai X menit lagi" ±1 jam sebelum mulai, sekali per kajian (dikunci di koleksi `reminderSent`). Workflow GitHub Actions `pengingat.yml` disiapkan sebagai cadangan tapi dinonaktifkan, karena akun GitHub sedang terkunci soal billing.
 - Cadangan di aplikasi memakai ID yang sama dengan server (`rem_<id>_<tanggal>_1h`) sehingga inbox tidak dobel, dan menampilkan notifikasi lewat service worker (sebelumnya `new Notification()` yang tidak jalan di Android & PWA iPhone).
 - Izin notifikasi diminta langsung saat pengguna mengetuk (iOS menolak permintaan yang ditunda). Di iPhone tanpa instalasi muncul petunjuk "Tambah ke Layar Utama".
 - Cloud Functions terbaru dideploy (notif kajian baru data-only tanpa dobel, notif admin untuk kajian pending & pendaftaran baru, notif disetujui/ditolak). Runtime `firebase.json` diseragamkan ke Node.js 22.

@@ -2,8 +2,10 @@
  * Kirim pengingat kajian (±1 jam sebelum mulai) ke pengguna yang
  * mengaktifkan "Pengingat" — walau aplikasi sedang tertutup.
  *
- * Dijalankan GitHub Actions tiap ±15 menit (.github/workflows/pengingat.yml).
- * Kredensial: env FIREBASE_SA (isi JSON service account, dari GitHub Secret).
+ * Dijalankan tiap 10 menit oleh routine OpenBot (kredensial lewat
+ * GOOGLE_APPLICATION_CREDENTIALS). Cadangan: .github/workflows/pengingat.yml
+ * (env FIREBASE_SA dari GitHub Secret; saat ini dinonaktifkan).
+ * Aman dijalankan ganda: klaim reminderSent mencegah kirim dua kali.
  * DRY_RUN=1 → hanya mencatat, tanpa menulis/mengirim apa pun.
  *
  * Format notif & ID SAMA dengan cadangan di klien (index.html → ikRemNotifId),
