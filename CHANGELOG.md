@@ -2,6 +2,14 @@
 
 ---
 
+## v1.6.1 — Lanjut Otomatis & Ikon Kajian Baru
+> Diperbarui dari v1.6.0 (Desember 2026)
+
+- Membuka surat kini langsung melompat ke ayat terakhir yang dibaca di surat itu (tiap surat diingat sendiri-sendiri), dengan pemberitahuan "Lanjut dari ayat N". Berlaku di mode ayat maupun mushaf.
+- Ikon tab Kajian di menu bawah diganti ikon kalender (jadwal) supaya tidak mirip ikon Al-Qur'an.
+
+---
+
 ## v1.6.0 — Mode Mushaf, Sorotan Murottal & Penanda
 > Diperbarui dari v1.5.0 (Desember 2026)
 
