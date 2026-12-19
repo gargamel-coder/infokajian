@@ -1,7 +1,7 @@
 name: Pengingat kajian
 
 # Kirim push "kajian mulai ±1 jam lagi" ke pengguna yang mengaktifkan Pengingat.
-# GitHub menjalankan jadwal kira-kira tiap 15 menit (bisa telat beberapa menit).
+# Cadangan dari routine OpenBot. Aktifkan lagi di tab Actions bila billing akun GitHub sudah beres.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
