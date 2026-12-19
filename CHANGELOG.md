@@ -2,6 +2,15 @@
 
 ---
 
+## v1.7.1 — Latar Header Mengikuti Waktu Salat
+> Diperbarui dari v1.7.0 (Desember 2026)
+
+- Header biru di Beranda kini memakai foto masjid yang berganti sesuai waktu: malam (Isya sampai Subuh), subuh (Subuh sampai Terbit), pagi, siang (Dzuhur sampai Ashar), sore (Ashar sampai Maghrib), dan maghrib.
+- Pergantian mengikuti jadwal salat di lokasi pengguna; bila jadwal belum ada, memakai perkiraan jam.
+- Foto ringan (WebP, sekitar 30–45 KB, hanya satu yang dimuat). Lapisan gelap tipis dan bayangan teks menjaga tulisan tetap terbaca.
+
+---
+
 ## v1.7.0 — Beranda Baru yang Lebih Ringkas
 > Diperbarui dari v1.6.1 (Desember 2026)
 
