@@ -1823,19 +1823,20 @@ function _onFirebaseReady() {
     auth.onAuthStateChanged(async function(user) {
       const _observerGeneration = _ikAuthGeneration;
       if (user) {
-        var u = DB.users.find(function(x) { return x.id === user.uid; });
+        // Profil publik tidak memuat email: ambil dokumen users milik sendiri.
+        var u = DB.users.find(function(x) { return x.id === user.uid && x.email; });
         if (!u) {
           try {
             var doc2 = await db.collection('users').doc(user.uid).get();
             if (doc2.exists) {
               var dd2=doc2.data(); dd2.id=user.uid; u=dd2;
               // Add to DB.users if not already there (dedup)
-              if(!DB.users.find(function(x){return x.id===u.id;})) DB.users.push(u);
+              ikUpsertUser(u);
             } else {
               // New user not yet in Firestore — create record
               var isAdm = user.email==='syahlanxzaelani@gmail.com';
               u = {id:user.uid, email:user.email||'', name:isAdm?'Syahlan Jailani':(user.displayName||((user.email||'').split('@')[0])), role:isAdm?'admin':'user', created_at:today()};
-              if(!DB.users.find(function(x){return x.id===u.id;})) DB.users.push(u);
+              ikUpsertUser(u);
               await fsSet('users', user.uid, u);
               // Notifikasi admin: pengguna baru mendaftar (inbox admin + push).
               if (!isAdm) {
@@ -1886,7 +1887,50 @@ function getDb()   { if (db)   return db;   try { db = firebase.firestore(); ret
 // ══════════════════════════════════════════
 async function fsSet(collection, id, data) {
   if (!db) return;
-  try { await db.collection(collection).doc(id).set(data, {merge:true}); } catch(e) { console.warn('Firestore write error:', e); }
+  try { await db.collection(collection).doc(id).set(data, {merge:true}); } catch(e) { console.warn('Firestore write error:', e); return; }
+  if (collection === 'users') await ikSyncPublicProfile(id, data);
+}
+/* Profil publik. Koleksi `users` berisi email dan token notifikasi, jadi hanya
+   pemilik dan admin yang boleh membacanya. Nama, peran, dan foto (dipakai di
+   peringkat dan nama pengirim kajian) disalin ke `profiles`, yang publik. */
+function ikPublicProfile(id, data) {
+  var p = {id: id};
+  ['name', 'role', 'photo'].forEach(function(f) {
+    if (data && typeof data[f] === 'string') p[f] = data[f].slice(0, f === 'photo' ? 500 : 80);
+  });
+  return p;
+}
+function ikSyncPublicProfile(id, data) {
+  if (!db || !id) return Promise.resolve(false);
+  var p = ikPublicProfile(id, data);
+  if (Object.keys(p).length < 2) return Promise.resolve(false);
+  return db.collection('profiles').doc(id).set(p, {merge:true})
+    .then(function() { return true; })
+    .catch(function(e) { console.warn('profile sync error:', e); return false; });
+}
+function ikLegacyUsersFallback() {
+  fsLoadCollection('users').then(function(rows) {
+    if (rows.length) { rows.forEach(ikUpsertUser); debounceRefresh(); }
+  });
+}
+function ikUpsertUser(u) {
+  if (!u || !u.id) return;
+  var i = DB.users.findIndex(function(x) { return x.id === u.id; });
+  if (i > -1) DB.users[i] = Object.assign({}, DB.users[i], u); else DB.users.push(u);
+}
+/* Admin: lengkapi profil publik yang belum ada atau berbeda dari data users. */
+async function ikBackfillProfiles(users) {
+  if (!db || !state.user || state.user.role !== 'admin' || !Array.isArray(users)) return 0;
+  var have = {};
+  (await fsLoadCollection('profiles')).forEach(function(p) { have[p.id] = p; });
+  var n = 0;
+  for (var i = 0; i < users.length; i++) {
+    var u = users[i], want = ikPublicProfile(u.id, u), cur = have[u.id] || {};
+    if (['name', 'role', 'photo'].some(function(f) { return (want[f] || '') !== (cur[f] || ''); })) {
+      if (await ikSyncPublicProfile(u.id, u)) n++;
+    }
+  }
+  return n;
 }
 /* Simpan dan laporkan hasilnya ke pengguna. fsSet menelan error, sehingga
    penolakan rules dulu tampil sebagai "berhasil" padahal tidak tersimpan. */
@@ -2032,17 +2076,25 @@ function startRealtimeListeners() {
     debounceRefresh();
   }, function(err) { console.warn('kajian listener error:', err); }));
 
-  _collectionUnsubs.push(db.collection('users').onSnapshot(function(snap) {
+  _collectionUnsubs.push(db.collection('profiles').onSnapshot(function(snap) {
     if (snap.metadata && snap.metadata.fromCache) return;
-    var seen = {};
-    DB.users = withArrOrder(snap.docs.map(function(d) { var o = d.data(); o.id = d.id; return o; }))
+    // Masa transisi: profil publik belum terisi, pakai koleksi lama bila masih terbaca.
+    if (snap.empty) { ikLegacyUsersFallback(); return; }
+    // Profil publik digabung dengan data privat yang sudah dimuat (akun sendiri,
+    // atau daftar lengkap untuk admin) supaya email/role tidak hilang.
+    var known = {}, seen = {};
+    (DB.users || []).forEach(function(u) { known[u.id] = u; });
+    if (state.user && state.user.id) known[state.user.id] = Object.assign({}, known[state.user.id] || {}, state.user);
+    var list = withArrOrder(snap.docs.map(function(d) { var o = d.data(); o.id = d.id; return Object.assign({}, known[d.id] || {}, o); }))
       .filter(function(u) { if (seen[u.id]) return false; seen[u.id] = true; return true; });
+    (DB.users || []).forEach(function(u) { if (!seen[u.id] && u.email) { seen[u.id] = true; list.push(u); } });
+    DB.users = list;
     if (state.user) {
       var updated = DB.users.find(function(u) { return u.id === state.user.id; });
       if (updated) state.user = updated;
     }
     debounceRefresh();
-  }, function(err) { console.warn('users listener error:', err); }));
+  }, function(err) { console.warn('profiles listener error:', err); ikLegacyUsersFallback(); }));
 }
 
 function startUserDataListener(uid) {
@@ -5010,6 +5062,7 @@ function renderAdmin() {
       if(users&&users.length>0) {
         var seen={};
         DB.users=users.filter(function(u){if(seen[u.id])return false;seen[u.id]=true;return true;});
+        ikBackfillProfiles(DB.users).catch(function(e){console.warn('profile backfill error:',e);});
         // Keep current user reference in sync
         if(state.user){var updated=DB.users.find(function(u){return u.id===state.user.id;});if(updated)state.user=updated;}
       }
@@ -5251,6 +5304,7 @@ async function executeDelete() {
     if(i>-1){
       DB.users.splice(i,1);
       await fsDel('users',id);
+      await fsDel('profiles',id);
       if(db) db.collection('userData').doc(id).delete().catch(e=>console.warn('delete userData error:',e));
       showToast('Pengguna dihapus','s');
     }
@@ -5516,7 +5570,7 @@ async function ikFinishGoogleLogin(user) {
   goScreen('home'); renderHome(); injectNavs();
   ntStartListener(uid);
   void fsLoadUserData(uid);
-  let u = DB.users.find(x => x.id === uid);
+  let u = DB.users.find(x => x.id === uid && x.email);
   if (!u) {
     try {
       const doc = await db.collection('users').doc(uid).get();
@@ -5535,7 +5589,7 @@ async function ikFinishGoogleLogin(user) {
   }
   if (!active()) return;
   u = Object.assign({}, u, {role:trustedAdmin?'admin':(u.role==='contributor'?'contributor':'user')});
-  if (!DB.users.find(x => x.id === uid)) DB.users.push(u);
+  ikUpsertUser(u);
   state.user = u;
   showToast('Selamat datang, ' + ((u.name || u.email || '').split(' ')[0]) + '!', 's');
   goScreen('home'); renderHome(); injectNavs();

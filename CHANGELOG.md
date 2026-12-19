@@ -9,6 +9,7 @@
 - Akun demo bawaan beserta **password admin dalam teks biasa** dihapus dari `index.html` (password lama tetap ada di riwayat git, jadi sebaiknya diganti).
 - Penyaring data katalog: judul/tema/nama dari kiriman pengguna tidak bisa lagi menyisipkan HTML/skrip (stored XSS); URL foto/peta/streaming hanya `https`; record ber-ID aneh dibuang.
 - `firestore.rules`: pengirim boleh mengedit/menghapus kajian miliknya sendiri tanpa bisa mengubah status/pemilik (perlu `firebase deploy --only firestore:rules`).
+- Email & token notifikasi pengguna tidak lagi bisa dibaca publik: koleksi `users` hanya untuk pemilik dan admin; nama, peran, dan foto disalin ke koleksi publik baru `profiles` (peran dikunci sama dengan `users`).
 - Simpan kajian sekarang menunggu jawaban server; bila ditolak muncul pesan gagal, bukan "berhasil" palsu.
 
 ### ✨ Fitur Baru
