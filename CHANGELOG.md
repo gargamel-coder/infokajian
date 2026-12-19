@@ -2,6 +2,20 @@
 
 ---
 
+## v1.6.0 — Mode Mushaf, Sorotan Murottal & Penanda
+> Diperbarui dari v1.5.0 (Desember 2026)
+
+### 📖 Al-Qur'an
+- **Mode Mushaf**: tombol "📖 Mushaf" menampilkan teks Arab bersambung per halaman Mushaf Madinah (nama surat, juz, dan nomor halaman). Ketuk ayat untuk melihat terjemahan, memutar dari ayat itu, menandai, atau membagikan.
+- **Sorotan saat murottal**: ayat yang sedang dibacakan diberi warna emas, baik di mode ayat maupun mushaf, dan layar ikut bergulir.
+- **Penanda (bookmark)**: tandai ayat lewat ikon penanda; daftar lengkap ada di tab "Penanda" pada halaman Al-Qur'an (bisa dibuka atau dihapus).
+- **Terakhir dibaca otomatis**: posisi tersimpan saat surat dibuka, saat menggulir, saat keluar dari halaman baca, dan saat aplikasi ditutup/diminimalkan. Ayatnya diberi label "Terakhir dibaca", surat ditandai di daftar, dan ada kartu "Lanjut baca Al-Qur'an" di Beranda.
+
+### 🐛 Perbaikan
+- Judul header di iPhone tidak lagi buram/tertutup efek status bar: isi header diturunkan sedikit dari area jam.
+
+---
+
 ## v1.5.0 — Tab Al-Qur'an Menggantikan Notifikasi
 > Diperbarui dari v1.4.0 (Desember 2026)
 

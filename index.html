@@ -202,9 +202,12 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-info-l{font-size:18px;font-weight:800;margin-top:2px}
 .q-info-m{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:4px;font-weight:600}
 .q-bsm{font-family:'UthmanicHafs','Amiri',serif;font-size:27px;text-align:center;color:var(--ink);margin:4px 0 8px;line-height:2.1}
-.q-ay{padding:12px 0 16px;border-bottom:1px solid var(--border2)}
+.q-ay{padding:12px 8px 16px;margin:0 -8px;border-bottom:1px solid var(--border2);border-radius:16px;transition:background .3s,box-shadow .3s}
 .q-ay-top{display:flex;align-items:center;gap:4px;background:var(--ps);border-radius:12px;padding:5px 6px;transition:background .25s}
-.q-ay.playing .q-ay-top{background:var(--pm)}
+.q-ay.playing{background:#FFF6DA;box-shadow:inset 0 0 0 1.5px #F0C24B;border-bottom-color:transparent}
+.q-ay.playing .q-ay-top{background:#FBE3A0}
+.q-ay.playing .q-ay-n{background:#C98A00}
+.q-ay.playing .q-ay-act{color:#8A5D00}
 .q-ay-n{min-width:30px;height:30px;border-radius:15px;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px}
 .q-ay-act{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--acc)}
 .q-ay-act:active{background:var(--pl)}
@@ -213,19 +216,59 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-ay.playing .q-ic-play,#qr-playall.on .q-ic-play{display:none}
 .q-ay.playing .q-ic-stop,#qr-playall.on .q-ic-stop{display:block}
 .q-ay-ar{font-family:'UthmanicHafs','Amiri',serif;font-size:calc(27px * var(--qz,1));line-height:2.2;text-align:right;direction:rtl;color:var(--ink);margin:12px 2px 4px;transition:color .25s}
-.q-ay.playing .q-ay-ar{color:var(--acc)}
+.q-ay.playing .q-ay-ar{color:#0E4C75}
 .q-ay-lt{font-size:calc(13.5px * var(--qz,1));color:var(--acc);font-style:italic;line-height:1.65;margin:2px 2px 0}
 .q-ay-tr{font-size:calc(14px * var(--qz,1));color:var(--text);line-height:1.7;margin:8px 2px 0}
 .q-hide-lt .q-ay-lt,.q-hide-tr .q-ay-tr{display:none}
 .q-pn{display:flex;gap:10px;margin:18px 0 6px}
 .q-pn button{flex:1;padding:13px 10px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .q-pn button:active{background:var(--pm)}
+.q-tabs{display:flex;gap:4px;margin:16px 16px 2px;background:var(--ps);padding:4px;border-radius:14px}
+.q-tab{flex:1;padding:9px 8px;border-radius:11px;font-size:13px;font-weight:700;color:var(--sub);transition:background .2s,color .2s}
+.q-tab.on{background:#fff;color:var(--acc);box-shadow:0 1px 4px rgba(10,40,70,.12)}
+.q-tab b{display:inline-block;min-width:18px;padding:1px 6px;margin-left:4px;border-radius:9px;background:#FBE3A0;color:#8A5D00;font-size:11px}
+.q-row .tag{display:inline-block;font-size:10.5px;font-weight:800;color:#8A5D00;background:#FBE3A0;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.q-bmrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border2)}
+.q-bmrow>button:first-child{display:flex;align-items:center;gap:14px;flex:1;min-width:0;text-align:left;padding:13px 2px}
+.q-bm-ic{width:38px;height:38px;border-radius:12px;background:#FFF6DA;color:#C98A00;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-bm-ic svg{width:19px;height:19px}
+.q-rib{display:none;width:12px;height:18px;background:#E0A100;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);margin-left:6px;flex-shrink:0}
+.q-ay.bm .q-rib{display:block}
+.q-ay.bm .q-bm-btn svg{fill:#E0A100;stroke:#E0A100}
+.q-lasttag{font-family:var(--font);direction:ltr;display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#fff;background:var(--p);border-radius:7px;padding:2px 7px;margin-left:6px;white-space:nowrap;line-height:1.5;vertical-align:middle}
+.q-mt .q-lasttag{margin:0 4px}
+.q-page{background:#FFFDF6;border:1px solid #E9DCBA;border-radius:16px;padding:12px 14px 10px;margin:0 0 14px;box-shadow:inset 0 0 0 4px #FFFDF6,inset 0 0 0 5px #EFE3C3}
+.q-page-h{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#A3874A;margin:0 4px 4px}
+.q-page-f{text-align:center;font-size:11.5px;font-weight:800;color:#A3874A;margin-top:4px}
+.q-page .q-bsm{margin:2px 0 0}
+.q-mt{font-family:'UthmanicHafs','Amiri',serif;font-size:calc(25px * var(--qz,1));line-height:2.3;direction:rtl;text-align:justify;color:#1B2A36;word-spacing:1px}
+.q-ms{cursor:pointer;border-radius:8px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .3s,color .3s;-webkit-tap-highlight-color:transparent}
+.q-ms.sel{background:var(--pl)}
+.q-ms.playing{background:#FBE3A0;color:#0E4C75;box-shadow:0 0 0 2px #FBE3A0}
+.q-ms.bm::before{content:'';display:inline-block;width:9px;height:14px;background:#E0A100;clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);margin:0 3px;vertical-align:middle}
+#scr-quran-read.q-m-mushaf #qt-lt,#scr-quran-read.q-m-mushaf #qt-tr{display:none}
+.q-sheet{position:fixed;inset:0;z-index:950;background:rgba(10,25,40,.38);display:none;align-items:flex-end;justify-content:center}
+.q-sheet.open{display:flex;animation:t-in .2s ease}
+.q-sheet-in{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:78vh;overflow-y:auto}
+.q-sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--border);margin:0 auto 12px}
+.q-sheet-t{font-weight:800;font-size:15.5px;color:var(--text)}
+.q-sheet-lt{font-size:13px;color:var(--acc);font-style:italic;line-height:1.6;margin-top:8px}
+.q-sheet-tr{font-size:14px;color:var(--text);line-height:1.7;margin-top:6px}
+.q-sheet-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.q-sheet-b button{padding:12px 6px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.q-sheet-b button svg{width:20px;height:20px}
+.q-home-last{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#EAF3FA,#F7FBFE);border:1px solid var(--border);text-align:left}
+.q-home-last:active{transform:scale(.99)}
+.q-home-last .ic{width:40px;height:40px;border-radius:12px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-home-last .ic svg{width:21px;height:21px}
+.q-home-last .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.q-home-last .v{font-size:14.5px;font-weight:800;color:var(--text);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
 
 /* HEADER */
-.hdr{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--border);padding:0 16px;padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;gap:10px;min-height:54px}
+.hdr{position:sticky;top:0;z-index:80;background:#fff;border-bottom:1px solid var(--border);padding:0 16px 8px;padding-top:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),20px) + 6px);display:flex;align-items:center;gap:10px;min-height:54px}
 .hdr-title{font-size:16px;font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr-back{width:36px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--acc);border-radius:10px;flex-shrink:0}
 .hdr-back:active{background:var(--pl)}
@@ -719,7 +762,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 .nt-stat span{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 
 #scr-note{background:#fff}
-.nt-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--border);background:#fff;flex-shrink:0}
+.nt-top{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),14px)) 12px 10px;border-bottom:1px solid var(--border);background:#fff;flex-shrink:0}
 .nt-top .nt-status{flex:1;font-size:12px;font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nt-top .nt-status.saving{color:var(--warn)}
 .nt-top .nt-status.ok{color:var(--acc)}
@@ -1158,6 +1201,7 @@ function showBanner() {
       <!-- ═══ RESTYLE: Pintasan bulat ═══ -->
       <div id="home-shortcut" style="padding:16px 16px 0">
         <div class="ik-short" id="ik-short"></div>
+        <div id="home-qlast"></div>
       </div>
       <!-- Nearby -->
       <div style="padding:20px 16px 0">
@@ -1387,7 +1431,8 @@ function showBanner() {
         <p>114 surat · teks Arab, latin &amp; terjemahan Kemenag</p>
         <div id="q-last"></div>
       </div>
-      <div class="q-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-search" class="inp" type="search" placeholder="Cari surat, mis. Al-Kahf atau 18" oninput="ikQRenderList()" autocomplete="off" enterkeyhint="search"></div>
+      <div class="q-tabs"><button id="qtab-s" class="q-tab on" onclick="ikQTab('s')">Daftar Surat</button><button id="qtab-b" class="q-tab" onclick="ikQTab('b')">Penanda<b id="q-bm-n" style="display:none"></b></button></div>
+      <div class="q-search" id="q-search-wrap"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-search" class="inp" type="search" placeholder="Cari surat, mis. Al-Kahf atau 18" oninput="ikQRenderList()" autocomplete="off" enterkeyhint="search"></div>
       <div id="q-list" style="padding:0 16px"></div>
     </div>
   </div>
@@ -1400,6 +1445,7 @@ function showBanner() {
       <button id="qr-playall" class="hdr-action" onclick="ikQPlayAll()" aria-label="Putar murottal" title="Putar murottal" style="background:var(--pl)"><svg class="q-ic-play" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="q-ic-stop" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
     </div>
     <div class="q-tools">
+      <button id="qt-ms" class="q-chip" onclick="ikQSetMode()">📖 Mushaf</button>
       <button id="qt-lt" class="q-chip on" onclick="ikQToggle('lt')">Latin</button>
       <button id="qt-tr" class="q-chip on" onclick="ikQToggle('tr')">Terjemahan</button>
       <button class="q-chip" onclick="ikQZoom(-1)" aria-label="Perkecil huruf">A−</button>
@@ -1407,6 +1453,7 @@ function showBanner() {
       <select id="qt-qari" class="q-sel" onchange="ikQSetQari(this.value)" aria-label="Pilih qari"></select>
     </div>
     <div id="qr-sc" class="screen-content" style="padding:14px 16px" onscroll="ikQOnScroll()"><div id="qr-body"></div></div>
+    <div id="q-sheet" class="q-sheet" onclick="if(event.target===this)ikQSheetClose()"><div class="q-sheet-in" id="q-sheet-in"></div></div>
   </div>
 
   <!-- ════ SCREEN: NOTIFICATIONS ════ -->
@@ -2547,6 +2594,8 @@ function updateNotificationBadge() {
 }
 
 function onScreenEnter(name) {
+  // Simpan posisi baca Qur'an dulu, supaya kartu "Terakhir dibaca" yang digambar di layar tujuan sudah terbaru.
+  if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); }
   if (name==='home') renderHome();
   if (name==='kajian') renderKajianList();
   if (name==='prayer') renderPrayer();
@@ -2558,7 +2607,6 @@ function onScreenEnter(name) {
   if (name==='attendance') renderAttendance();
   if (name==='notif') renderNotifs();
   if (name==='quran') renderQuran();
-  if (name!=='quran-read' && typeof ikQStopAudio==='function') ikQStopAudio();
   if (name==='admin') renderAdmin();
   if (name==='submit') initSubmit();
   if (name==='login') ikInitGoogleLogin();
@@ -3307,6 +3355,7 @@ function renderHome() {
       document.getElementById('upcoming-list').innerHTML = upcoming.map(k=>kajianCardHTML(k)).join('');
     } else upSec.style.display='none';
   }
+  if (typeof ikQRenderHomeLast === 'function') ikQRenderHomeLast();
   // Nav
   injectNavs();
   // RESTYLE v1.2.0 — countdown, tabel salat, pintasan, kartu masjid
@@ -4833,14 +4882,16 @@ function ikHandleExtraLinks() {
 // Respons disimpan di Cache Storage, jadi surat yang pernah dibuka tetap
 // bisa dibaca saat offline.
 // ══════════════════════════════════════════
-var IK_Q_CACHE = 'ik-quran-v1', IK_Q_LAST = 'ik_quran_last_v1', IK_Q_PREF = 'ik_quran_pref_v1', IK_Q_LIST = 'ik_quran_list_v1';
+var IK_Q_CACHE = 'ik-quran-v1', IK_Q_LAST = 'ik_quran_last_v1', IK_Q_PREF = 'ik_quran_pref_v1', IK_Q_LIST = 'ik_quran_list_v1', IK_Q_BM = 'ik_quran_bm_v1';
 var IK_Q_QARI = [['05','Al-Afasi','Misyari Rasyid Al-Afasi'],['03','As-Sudais','Abdurrahman As-Sudais'],['01','Al-Juhany','Abdullah Al-Juhany'],['02','Al-Qasim','Abdul Muhsin Al-Qasim'],['04','I. Al-Dossari','Ibrahim Al-Dossari'],['06','Y. Al-Dosari','Yasser Al-Dosari']];
 var IK_Q_BSM = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
 var IK_Q_PLAY = '<svg class="q-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="q-ic-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
-var _q = { list: null, cur: null, audio: null, playIdx: -1, token: 0, saveT: 0 };
+var IK_Q_RIB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+var IK_Q_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+var _q = { list: null, cur: null, audio: null, playIdx: -1, token: 0, saveT: 0, visT: 0, visA: 0, tab: 's', sheetIdx: -1 };
 
 function ikQPref() {
-  var d = { lt: true, tr: true, z: 1, qari: '05' };
+  var d = { lt: true, tr: true, z: 1, qari: '05', m: 'ayat' };
   try { var p = JSON.parse(localStorage.getItem(IK_Q_PREF) || '{}'); for (var k in d) if (p[k] !== undefined) d[k] = p[k]; } catch (e) {}
   return d;
 }
@@ -4853,6 +4904,27 @@ function ikQLast() {
 function ikQSaveLast(a) {
   var c = _q.cur; if (!c) return;
   try { localStorage.setItem(IK_Q_LAST, JSON.stringify({ s: c.n, a: a, name: c.l, t: Date.now() })); } catch (e) {}
+}
+// Penanda (bookmark) ayat, disimpan di perangkat.
+function ikQBms() {
+  try { var b = JSON.parse(localStorage.getItem(IK_Q_BM) || '[]'); if (Array.isArray(b)) return b.filter(function (x) { return x && x.s >= 1 && x.s <= 114 && x.a >= 1; }); } catch (e) {}
+  return [];
+}
+function ikQSaveBms(b) { try { localStorage.setItem(IK_Q_BM, JSON.stringify(b)); } catch (e) {} }
+function ikQIsBm(s, a) { return ikQBms().some(function (x) { return x.s === s && x.a === a; }); }
+function ikQToggleBm(i) {
+  var c = _q.cur, a = c && c.ayat[i]; if (!a) return;
+  var b = ikQBms(), k = -1;
+  b.forEach(function (x, j) { if (x.s === c.n && x.a === a.a) k = j; });
+  if (k > -1) { b.splice(k, 1); showToast('Penanda dihapus', 'i'); }
+  else { b.unshift({ s: c.n, a: a.a, name: c.l, tr: String(a.tr || '').slice(0, 90), t: Date.now() }); showToast('Ayat ' + a.a + ' ditandai', 's'); }
+  ikQSaveBms(b.slice(0, 200));
+  var el = document.getElementById('qa-' + a.a); if (el) el.classList.toggle('bm', k === -1);
+  if (_q.sheetIdx === i) ikQSheet(i);
+}
+function ikQRemoveBm(s, a) {
+  ikQSaveBms(ikQBms().filter(function (x) { return !(x.s === s && x.a === a); }));
+  ikQRenderList();
 }
 function ikQArNum(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
 function ikQNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
@@ -4898,14 +4970,47 @@ function ikQRenderLast() {
     + '<span class="go">Lanjutkan</span></button>';
 }
 
+function ikQTab(t) {
+  _q.tab = t === 'b' ? 'b' : 's';
+  ikQRenderList();
+}
+function ikQRenderBmTab() {
+  var n = ikQBms().length, b = document.getElementById('q-bm-n');
+  if (b) { b.textContent = n; b.style.display = n ? '' : 'none'; }
+  var ts = document.getElementById('qtab-s'), tb = document.getElementById('qtab-b'), sw = document.getElementById('q-search-wrap');
+  if (ts) ts.classList.toggle('on', _q.tab === 's');
+  if (tb) tb.classList.toggle('on', _q.tab === 'b');
+  if (sw) sw.style.display = _q.tab === 's' ? '' : 'none';
+}
+function ikQRenderHomeLast() {
+  var el = document.getElementById('home-qlast'); if (!el) return;
+  var l = ikQLast();
+  if (!l) { el.innerHTML = ''; return; }
+  el.innerHTML = '<button class="q-home-last" onclick="openSurah(' + (l.s | 0) + ',' + (l.a | 0) + ')"><div class="ic">' + IK_Q_RIB.replace('stroke="currentColor"', 'stroke="#fff"') + '</div>'
+    + '<div style="min-width:0;flex:1"><div class="k">Lanjut baca Al-Qur\'an</div><div class="v">' + ikEsc(l.name || ('Surat ' + l.s)) + ' · Ayat ' + (l.a | 0) + '</div></div>'
+    + '<svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.5" style="width:18px;height:18px;flex-shrink:0"><polyline points="9 18 15 12 9 6"/></svg></button>';
+}
 function ikQRenderList() {
-  var el = document.getElementById('q-list'); if (!el || !_q.list) return;
+  ikQRenderBmTab();
+  var el = document.getElementById('q-list'); if (!el) return;
+  if (_q.tab === 'b') {
+    var bms = ikQBms();
+    if (!bms.length) { el.innerHTML = '<div style="text-align:center;color:var(--muted);padding:34px 16px;font-size:14px;line-height:1.65"><div class="q-bm-ic" style="margin:0 auto 10px">' + IK_Q_RIB + '</div>Belum ada penanda.<br>Ketuk ikon penanda pada ayat untuk menyimpannya di sini.</div>'; return; }
+    el.innerHTML = bms.map(function (x) {
+      return '<div class="q-bmrow"><button onclick="openSurah(' + (x.s | 0) + ',' + (x.a | 0) + ')"><div class="q-bm-ic">' + IK_Q_RIB + '</div><div style="min-width:0"><div class="nm" style="font-weight:700;font-size:15px;color:var(--text)">' + ikEsc(x.name || ('Surat ' + x.s)) + ' · Ayat ' + (x.a | 0) + '</div>'
+        + '<div style="font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + ikEsc(x.tr || '') + '</div></div></button>'
+        + '<button class="q-ay-act" onclick="ikQRemoveBm(' + (x.s | 0) + ',' + (x.a | 0) + ')" aria-label="Hapus penanda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>';
+    }).join('');
+    return;
+  }
+  if (!_q.list) return;
   var q = ikQNorm((document.getElementById('q-search') || {}).value);
   var arr = _q.list.filter(function (s) { return !q || ikQNorm(s.l).indexOf(q) > -1 || ikQNorm(s.arti).indexOf(q) > -1 || String(s.n) === q; });
   if (!arr.length) { el.innerHTML = '<p style="text-align:center;color:var(--muted);padding:30px 0;font-size:14px">Surat tidak ditemukan</p>'; return; }
+  var last = ikQLast();
   el.innerHTML = arr.map(function (s) {
     return '<button class="q-row" onclick="openSurah(' + s.n + ')"><div class="q-num"><span>' + s.n + '</span></div>'
-      + '<div style="min-width:0"><div class="nm">' + ikEsc(s.l) + '</div><div class="mt">' + ikEsc(s.arti) + ' · ' + s.j + ' ayat · ' + ikEsc(s.t) + '</div></div>'
+      + '<div style="min-width:0"><div class="nm">' + ikEsc(s.l) + (last && last.s === s.n ? '<span class="tag">Terakhir dibaca</span>' : '') + '</div><div class="mt">' + ikEsc(s.arti) + ' · ' + s.j + ' ayat · ' + ikEsc(s.t) + '</div></div>'
       + '<div class="ar">' + ikEsc(s.ar) + '</div></button>';
   }).join('');
 }
@@ -4915,7 +5020,8 @@ async function openSurah(n, ayat) {
   ayat = parseInt(ayat, 10) || 1;
   ikQStopAudio();
   var cur = screenHistory[screenHistory.length - 1];
-  if (cur === 'quran-read') { _q.cur = null; } else { goScreen('quran-read'); }
+  ikQSheetClose(); _q.cur = null;
+  if (cur !== 'quran-read') goScreen('quran-read');
   ikQApplyPref();
   var meta = (_q.list || []).find(function (s) { return s.n === n; });
   document.getElementById('qr-title').textContent = meta ? meta.l : ('Surat ' + n);
@@ -4927,19 +5033,23 @@ async function openSurah(n, ayat) {
   try {
     var res = await Promise.all([
       ikQFetch('https://equran.id/api/v2/surat/' + n),
-      ikQFetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=' + n).catch(function () { return null; })
+      ikQFetch('https://api.quran.com/api/v4/verses/by_chapter/' + n + '?fields=text_qpc_hafs&per_page=300').catch(function () { return null; })
     ]);
     if (token !== _q.token) return;
     var d = res[0] && res[0].data; if (!d || !d.ayat) throw new Error('Data surat kosong');
-    var arMap = {};
-    ((res[1] && res[1].verses) || []).forEach(function (v) { arMap[v.verse_key] = String(v.text_qpc_hafs || '').trim(); });
+    var arMap = {}, pgMap = {}, jzMap = {};
+    ((res[1] && res[1].verses) || []).forEach(function (v) { arMap[v.verse_key] = String(v.text_qpc_hafs || '').trim(); pgMap[v.verse_key] = v.page_number | 0; jzMap[v.verse_key] = v.juz_number | 0; });
+    var prevLast = ikQLast();
     _q.cur = { n: n, l: d.namaLatin, arti: d.arti, ar: d.nama, j: d.jumlahAyat, t: d.tempatTurun,
       prev: d.suratSebelumnya || null, next: d.suratSelanjutnya || null,
-      ayat: d.ayat.map(function (a) { return { a: a.nomorAyat, ar: arMap[n + ':' + a.nomorAyat] || (ikQPlain(a.teksArab) + ' ' + ikQArNum(a.nomorAyat)), lt: ikQPlain(a.teksLatin), tr: ikQPlain(a.teksIndonesia), au: a.audio || {} }; }) };
+      ayat: d.ayat.map(function (a) { return { a: a.nomorAyat, ar: arMap[n + ':' + a.nomorAyat] || (ikQPlain(a.teksArab) + ' ' + ikQArNum(a.nomorAyat)), pg: pgMap[n + ':' + a.nomorAyat] || 0, jz: jzMap[n + ':' + a.nomorAyat] || 0, lt: ikQPlain(a.teksLatin), tr: ikQPlain(a.teksIndonesia), au: a.audio || {} }; }) };
     document.getElementById('qr-title').textContent = d.namaLatin;
     document.getElementById('qr-sub').textContent = d.arti + ' · ' + d.jumlahAyat + ' ayat';
-    ikQRenderReader(Math.min(ayat, _q.cur.ayat.length));
-    ikQSaveLast(Math.min(ayat, _q.cur.ayat.length));
+    // Penanda "Terakhir dibaca" = posisi saat surat ini terakhir ditutup.
+    _q.cur.lastA = prevLast && prevLast.s === n ? prevLast.a : 0;
+    _q.visA = Math.min(ayat, _q.cur.ayat.length);
+    ikQRenderReader(_q.visA);
+    ikQSaveLast(_q.visA);
   } catch (e) {
     if (token !== _q.token) return;
     body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);font-size:14px;line-height:1.6">Surat belum bisa dimuat.<br>Periksa koneksi internet.<br><button class="btn btn-o" style="margin:14px auto 0;width:auto;padding:10px 20px" onclick="openSurah(' + n + ',' + ayat + ')">Coba lagi</button></div>';
@@ -4948,55 +5058,99 @@ async function openSurah(n, ayat) {
 
 function ikQRenderReader(scrollTo) {
   var c = _q.cur, body = document.getElementById('qr-body'); if (!c || !body) return;
-  var share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var mushaf = ikQPref().m === 'mushaf', bms = {};
+  ikQBms().forEach(function (x) { if (x.s === c.n) bms[x.a] = 1; });
+  var lastTag = '<span class="q-lasttag">' + IK_Q_RIB.replace('<svg ', '<svg style="width:11px;height:11px" ') + 'Terakhir dibaca</span>';
   var h = '<div class="q-info"><div class="ornament-bg" style="opacity:.06"></div><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div></div>';
-  if (c.n !== 1 && c.n !== 9) h += '<div class="q-bsm">' + IK_Q_BSM + '</div>';
-  var rows = c.ayat.map(function (a, i) {
-    return '<div class="q-ay" id="qa-' + a.a + '"><div class="q-ay-top"><div class="q-ay-n">' + a.a + '</div><div style="flex:1"></div>'
-      + '<button class="q-ay-act" onclick="ikQPlay(' + i + ')" aria-label="Putar ayat ' + a.a + '">' + IK_Q_PLAY + '</button>'
-      + '<button class="q-ay-act" onclick="ikQShare(' + i + ')" aria-label="Bagikan ayat ' + a.a + '">' + share + '</button></div>'
-      + '<div class="q-ay-ar">' + ikEsc(a.ar) + '</div>'
-      + '<div class="q-ay-lt">' + ikEsc(a.lt) + '</div><div class="q-ay-tr">' + ikEsc(a.tr) + '</div></div>';
-  });
+  var bsm = (c.n !== 1 && c.n !== 9) ? '<div class="q-bsm">' + IK_Q_BSM + '</div>' : '';
+  // blocks = potongan HTML yang digambar bertahap; at[i] = blok tempat ayat ke-i berada
+  var blocks = [], at = [], chunk, firstN;
+  if (!mushaf) {
+    h += bsm;
+    c.ayat.forEach(function (a, i) {
+      at.push(blocks.length);
+      blocks.push('<div class="q-ay qv' + (bms[a.a] ? ' bm' : '') + '" id="qa-' + a.a + '"><div class="q-ay-top"><div class="q-ay-n">' + a.a + '</div><span class="q-rib"></span>' + (c.lastA === a.a ? lastTag : '') + '<div style="flex:1"></div>'
+        + '<button class="q-ay-act" onclick="ikQPlay(' + i + ')" aria-label="Putar ayat ' + a.a + '">' + IK_Q_PLAY + '</button>'
+        + '<button class="q-ay-act q-bm-btn" onclick="ikQToggleBm(' + i + ')" aria-label="Tandai ayat ' + a.a + '">' + IK_Q_RIB + '</button>'
+        + '<button class="q-ay-act" onclick="ikQShare(' + i + ')" aria-label="Bagikan ayat ' + a.a + '">' + IK_Q_SHARE + '</button></div>'
+        + '<div class="q-ay-ar">' + ikEsc(a.ar) + '</div>'
+        + '<div class="q-ay-lt">' + ikEsc(a.lt) + '</div><div class="q-ay-tr">' + ikEsc(a.tr) + '</div></div>');
+    });
+    chunk = 30; firstN = Math.max((scrollTo | 0) + 12, 20);
+  } else {
+    // Mode mushaf: teks Arab bersambung, dikelompokkan per halaman Mushaf Madinah.
+    var groups = [], g = null;
+    c.ayat.forEach(function (a, i) {
+      var key = a.pg || ('x' + Math.floor(i / 12));
+      if (!g || g.key !== key) { g = { key: key, pg: a.pg, jz: a.jz, items: [] }; groups.push(g); }
+      g.items.push(i); at[i] = groups.length - 1;
+    });
+    groups.forEach(function (g, gi) {
+      var t = g.items.map(function (i) {
+        var a = c.ayat[i];
+        return (c.lastA === a.a ? lastTag : '') + '<span class="q-ms qv' + (bms[a.a] ? ' bm' : '') + '" id="qa-' + a.a + '" onclick="ikQSheet(' + i + ')">' + ikEsc(a.ar) + '</span>';
+      }).join(' ');
+      blocks.push('<div class="q-page">' + (g.pg ? '<div class="q-page-h"><span>' + ikEsc(c.l) + '</span><span>Juz ' + g.jz + '</span></div>' : '')
+        + (gi === 0 ? bsm : '') + '<div class="q-mt">' + t + '</div>' + (g.pg ? '<div class="q-page-f">' + ikQArNum(g.pg) + '</div>' : '') + '</div>');
+    });
+    chunk = 3; firstN = (at[Math.max(0, (scrollTo | 0) - 1)] || 0) + 3;
+  }
   var pn = '<div class="q-pn">'
     + (c.prev ? '<button onclick="openSurah(' + (c.prev.nomor | 0) + ')">‹ ' + ikEsc(c.prev.namaLatin) + '</button>' : '<span style="flex:1"></span>')
     + (c.next ? '<button onclick="openSurah(' + (c.next.nomor | 0) + ')">' + ikEsc(c.next.namaLatin) + ' ›</button>' : '<span style="flex:1"></span>')
     + '</div>';
-  // Surat panjang (Al-Baqarah 286 ayat) digambar bertahap: ayat yang terlihat
-  // dulu, sisanya disusulkan per 30 ayat supaya layar tidak membeku.
-  var first = Math.max((scrollTo | 0) + 12, 20);
-  body.innerHTML = h + rows.slice(0, first).join('') + (first < rows.length ? '<div id="qr-more"></div>' : pn);
+  // Surat panjang (Al-Baqarah 286 ayat) digambar bertahap: bagian yang terlihat
+  // dulu, sisanya disusulkan supaya layar tidak membeku.
+  body.innerHTML = h + blocks.slice(0, firstN).join('') + (firstN < blocks.length ? '<div id="qr-more"></div>' : pn);
+  ikQMarkPlaying();
   var sc = document.getElementById('qr-sc');
   if (scrollTo > 1) {
     var t = document.getElementById('qa-' + scrollTo);
-    if (t) requestAnimationFrame(function () { sc.scrollTop += t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 6; });
+    if (t) requestAnimationFrame(function () { sc.scrollTop += t.getBoundingClientRect().top - sc.getBoundingClientRect().top - (mushaf ? 40 : 6); });
   } else sc.scrollTop = 0;
-  var tok = _q.token, i = first;
+  var tok = _q.token, i = firstN;
   (function more() {
     if (tok !== _q.token || _q.cur !== c) return;
     var m = document.getElementById('qr-more'); if (!m) return;
-    if (i >= rows.length) { m.outerHTML = pn; return; }
-    m.insertAdjacentHTML('beforebegin', rows.slice(i, i + 30).join('')); i += 30;
+    if (i >= blocks.length) { m.outerHTML = pn; return; }
+    m.insertAdjacentHTML('beforebegin', blocks.slice(i, i + chunk).join('')); i += chunk;
+    ikQMarkPlaying();
     requestAnimationFrame(function () { setTimeout(more, 0); });
   })();
 }
 
 function ikQVisibleIdx() {
   var c = _q.cur, sc = document.getElementById('qr-sc'); if (!c || !sc) return 0;
-  var top = sc.getBoundingClientRect().top + 60, els = document.querySelectorAll('#qr-body .q-ay');
+  var top = sc.getBoundingClientRect().top + 60, els = document.querySelectorAll('#qr-body .qv');
   for (var i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().bottom > top) return i;
   return 0;
 }
 function ikQOnScroll() {
-  clearTimeout(_q.saveT);
-  _q.saveT = setTimeout(function () { if (_q.cur && _q.playIdx < 0) ikQSaveLast(_q.cur.ayat[ikQVisibleIdx()].a); }, 500);
+  clearTimeout(_q.visT); clearTimeout(_q.saveT);
+  _q.visT = setTimeout(function () { if (_q.cur) { var v = _q.cur.ayat[ikQVisibleIdx()]; if (v) _q.visA = v.a; } }, 120);
+  _q.saveT = setTimeout(function () { if (_q.cur && _q.playIdx < 0 && _q.visA) ikQSaveLast(_q.visA); }, 600);
 }
+// Simpan posisi terakhir saat halaman baca ditutup / aplikasi diminimalkan.
+function ikQFlushLast() {
+  clearTimeout(_q.saveT);
+  var c = _q.cur; if (!c) return;
+  var a = _q.playIdx > -1 && c.ayat[_q.playIdx] ? c.ayat[_q.playIdx].a : _q.visA;
+  if (a) ikQSaveLast(a);
+}
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden' && screenHistory[screenHistory.length - 1] === 'quran-read') ikQFlushLast();
+});
+window.addEventListener('pagehide', function () {
+  if (screenHistory[screenHistory.length - 1] === 'quran-read') ikQFlushLast();
+});
 
 function ikQApplyPref() {
   var p = ikQPref(), body = document.getElementById('qr-body'); if (!body) return;
   body.classList.toggle('q-hide-lt', !p.lt);
   body.classList.toggle('q-hide-tr', !p.tr);
   body.style.setProperty('--qz', p.z);
+  var scr = document.getElementById('scr-quran-read'); if (scr) scr.classList.toggle('q-m-mushaf', p.m === 'mushaf');
+  var ms = document.getElementById('qt-ms'); if (ms) ms.classList.toggle('on', p.m === 'mushaf');
   var lt = document.getElementById('qt-lt'), tr = document.getElementById('qt-tr');
   if (lt) lt.classList.toggle('on', !!p.lt);
   if (tr) tr.classList.toggle('on', !!p.tr);
@@ -5010,6 +5164,12 @@ function ikQToggle(k) {
   var p = ikQPref();
   if (k === 'tr' && p.tr && !p.lt) p.lt = true; // jangan sampai hanya teks Arab tanpa bantuan
   p[k] = !p[k]; ikQSavePref(p); ikQApplyPref();
+}
+function ikQSetMode() {
+  var p = ikQPref(); p.m = p.m === 'mushaf' ? 'ayat' : 'mushaf'; ikQSavePref(p);
+  var keep = _q.playIdx > -1 && _q.cur ? _q.cur.ayat[_q.playIdx].a : (_q.cur && _q.cur.ayat[ikQVisibleIdx()] ? _q.cur.ayat[ikQVisibleIdx()].a : 1);
+  ikQApplyPref();
+  if (_q.cur) { _q.token++; ikQRenderReader(keep); }
 }
 function ikQZoom(d) {
   var p = ikQPref(); p.z = Math.max(0.85, Math.min(1.6, Math.round((p.z + d * 0.15) * 100) / 100));
@@ -5043,7 +5203,7 @@ function ikQPlay(i, force) {
   var el = document.getElementById('qa-' + a.a), sc = document.getElementById('qr-sc');
   if (el && sc) {
     var r = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
-    if (r.top < s.top || r.top > s.bottom - 160) { try { sc.scrollTo({ top: sc.scrollTop + r.top - s.top - 6, behavior: 'smooth' }); } catch (e) {} }
+    if (r.top < s.top || r.bottom > s.bottom - 110) { try { sc.scrollTo({ top: sc.scrollTop + r.top - s.top - (ikQPref().m === 'mushaf' ? 60 : 6), behavior: 'smooth' }); } catch (e) {} }
   }
   try {
     if ('mediaSession' in navigator && window.MediaMetadata) {
@@ -5063,10 +5223,29 @@ function ikQStopAudio() {
   _q.playIdx = -1; ikQMarkPlaying();
 }
 function ikQMarkPlaying() {
-  document.querySelectorAll('#qr-body .q-ay.playing').forEach(function (e) { e.classList.remove('playing'); });
+  document.querySelectorAll('#qr-body .qv.playing').forEach(function (e) { e.classList.remove('playing'); });
   var c = _q.cur, on = _q.playIdx > -1 && c && c.ayat[_q.playIdx];
   if (on) { var el = document.getElementById('qa-' + c.ayat[_q.playIdx].a); if (el) el.classList.add('playing'); }
   var b = document.getElementById('qr-playall'); if (b) b.classList.toggle('on', !!on);
+}
+
+function ikQSheet(i) {
+  var c = _q.cur, a = c && c.ayat[i], el = document.getElementById('q-sheet'), inn = document.getElementById('q-sheet-in'); if (!a || !el || !inn) return;
+  document.querySelectorAll('#qr-body .q-ms.sel').forEach(function (e) { e.classList.remove('sel'); });
+  var sp = document.getElementById('qa-' + a.a); if (sp) sp.classList.add('sel');
+  _q.sheetIdx = i;
+  var bm = ikQIsBm(c.n, a.a), playing = _q.playIdx === i;
+  inn.innerHTML = '<div class="q-sheet-grip"></div><div class="q-sheet-t">' + ikEsc(c.l) + ' · Ayat ' + a.a + '</div>'
+    + '<div class="q-sheet-lt">' + ikEsc(a.lt) + '</div><div class="q-sheet-tr">' + ikEsc(a.tr) + '</div>'
+    + '<div class="q-sheet-b"><button onclick="ikQSheetClose();ikQPlay(' + i + ',' + (playing ? 'false' : 'true') + ')">' + (playing ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>Hentikan' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Putar dari sini') + '</button>'
+    + '<button onclick="ikQToggleBm(' + i + ')"' + (bm ? ' style="background:#FFF6DA;color:#8A5D00"' : '') + '>' + (bm ? IK_Q_RIB.replace('fill="none"', 'fill="#E0A100"') + 'Hapus tanda' : IK_Q_RIB + 'Tandai') + '</button>'
+    + '<button onclick="ikQShare(' + i + ')">' + IK_Q_SHARE + 'Bagikan</button></div>';
+  el.classList.add('open');
+}
+function ikQSheetClose() {
+  var el = document.getElementById('q-sheet'); if (el) el.classList.remove('open');
+  document.querySelectorAll('#qr-body .q-ms.sel').forEach(function (e) { e.classList.remove('sel'); });
+  _q.sheetIdx = -1;
 }
 
 function ikQShare(i) {
