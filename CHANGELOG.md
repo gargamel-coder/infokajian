@@ -2,6 +2,31 @@
 
 ---
 
+## v1.2.0 — Audit Menyeluruh & Fitur Jamaah
+> Diperbarui dari v1.1.0 (Desember 2026)
+
+### 🔒 Keamanan
+- Akun demo bawaan beserta **password admin dalam teks biasa** dihapus dari `index.html` (password lama tetap ada di riwayat git, jadi sebaiknya diganti).
+- Penyaring data katalog: judul/tema/nama dari kiriman pengguna tidak bisa lagi menyisipkan HTML/skrip (stored XSS); URL foto/peta/streaming hanya `https`; record ber-ID aneh dibuang.
+- `firestore.rules`: pengirim boleh mengedit/menghapus kajian miliknya sendiri tanpa bisa mengubah status/pemilik (perlu `firebase deploy --only firestore:rules`).
+- Simpan kajian sekarang menunggu jawaban server; bila ditolak muncul pesan gagal, bukan "berhasil" palsu.
+
+### ✨ Fitur Baru
+- **Filter waktu**: Hari ini, Besok, 7 hari, Akhir pekan, Live/Online, Rutin pekanan.
+- **Chip tema** hanya menampilkan tema yang ada jadwalnya + jumlahnya (memperbaiki chip ber-apostrof seperti "Khutbah Jum'at" yang rusak).
+- Pencarian ikut mencari nama masjid, kota, kecamatan, dan tema.
+- **Profil Ustadz** & **Profil Masjid**: jadwal mendatang, kajian sebelumnya, tombol Ikuti, Rute, Bagikan; tautan `?ustadz=ID` dan `?masjid=ID`.
+- **Kajian rutin pekanan**: centang "Kajian rutin setiap pekan" (+ batas tanggal opsional); jadwal otomatis maju ke pekan berikutnya, ikut diekspor ke kalender (RRULE).
+- Lencana "Rutin" / "Live" di kartu & detail; tautan di deskripsi bisa diklik; doa kafaratul majelis di halaman detail.
+
+### 🐛 Perbaikan
+- Deskripsi file `.ics` menampilkan `\n` mentah → sekarang baris baru asli + tautan kajian.
+- Export feed .ics massal memakai format waktu tidak valid → sekarang UTC.
+- Shortcut aplikasi (manifest `#/prayer`, `#/kajian`, dll.) sebelumnya tidak membuka layar apa pun → sekarang berfungsi.
+- Dua tes lama yang usang diperbarui; tes browser baru `tests/fitur-profil-rutin-xss.cjs`.
+
+---
+
 ## v1.1.0 — Fitur Baru & Design Refresh
 > Diperbarui dari v1.0.0
 
