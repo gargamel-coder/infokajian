@@ -170,6 +170,56 @@ img{display:block}
 /* Layar baru muncul dengan pudar + geser halus */
 .screen.active{animation:ikScrIn .28s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes ikScrIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ═══ AL-QUR'AN ═══ */
+.q-hero{background:linear-gradient(150deg,#2A80B9 0%,#1A6A9F 55%,#155A88 100%);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;border-radius:0 0 26px 26px;position:relative;overflow:hidden;color:var(--onp)}
+.q-hero h2{font-size:24px;font-weight:800;position:relative;z-index:1}
+.q-hero>p{font-size:12.5px;color:rgba(255,255,255,.82);margin-top:3px;font-weight:600;position:relative;z-index:1}
+.q-hero-ar{position:absolute;right:18px;top:calc(4px + env(safe-area-inset-top,0px));font-family:'UthmanicHafs','Amiri',serif;font-size:46px;opacity:.2;pointer-events:none}
+.q-last{position:relative;z-index:1;margin-top:14px;background:rgba(255,255,255,.16);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:var(--onp)}
+button.q-last:active{background:rgba(255,255,255,.26)}
+.q-last-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.q-last-ic svg{width:20px;height:20px}
+.q-last .k{font-size:11.5px;color:rgba(255,255,255,.8);font-weight:600}
+.q-last .v{font-size:15px;font-weight:800;margin-top:1px}
+.q-last .go{margin-left:auto;font-size:12.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:10px;padding:7px 12px;flex-shrink:0}
+.q-search{margin:16px 16px 4px;position:relative}
+.q-search .inp{padding-left:42px}
+.q-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted);fill:none;stroke-width:2}
+.q-row{display:flex;align-items:center;gap:14px;padding:13px 2px;border-bottom:1px solid var(--border2);width:100%;text-align:left}
+.q-row:active{background:var(--ps)}
+.q-num{width:34px;height:34px;margin:0 3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--pl);border:1.5px solid var(--pm);border-radius:10px;transform:rotate(45deg)}
+.q-num span{transform:rotate(-45deg);font-size:12.5px;font-weight:800;color:var(--acc)}
+.q-row .nm{font-weight:700;font-size:15px;color:var(--text)}
+.q-row .mt{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-row .ar{margin-left:auto;font-family:'UthmanicHafs','Amiri',serif;font-size:22px;color:var(--acc);flex-shrink:0;padding-left:6px}
+.q-tools{display:flex;gap:8px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--border2);overflow-x:auto;background:#fff;scrollbar-width:none;flex-shrink:0}
+.q-tools::-webkit-scrollbar{display:none}
+.q-chip{padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--pl);color:var(--sub);white-space:nowrap;flex-shrink:0;transition:background .2s,color .2s}
+.q-chip.on{background:var(--p);color:#fff}
+.q-sel{padding:7px 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--pl);color:var(--sub);border:none;flex-shrink:0;font-family:var(--font);max-width:190px}
+.q-info{background:linear-gradient(150deg,#2A80B9,#1A6A9F 60%,#155A88);color:#fff;border-radius:20px;padding:18px 16px;text-align:center;margin-bottom:12px;position:relative;overflow:hidden}
+.q-info-ar{font-family:'UthmanicHafs','Amiri',serif;font-size:34px;line-height:1.5}
+.q-info-l{font-size:18px;font-weight:800;margin-top:2px}
+.q-info-m{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:4px;font-weight:600}
+.q-bsm{font-family:'UthmanicHafs','Amiri',serif;font-size:27px;text-align:center;color:var(--ink);margin:4px 0 8px;line-height:2.1}
+.q-ay{padding:12px 0 16px;border-bottom:1px solid var(--border2)}
+.q-ay-top{display:flex;align-items:center;gap:4px;background:var(--ps);border-radius:12px;padding:5px 6px;transition:background .25s}
+.q-ay.playing .q-ay-top{background:var(--pm)}
+.q-ay-n{min-width:30px;height:30px;border-radius:15px;background:var(--p);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.q-ay-act{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.q-ay-act:active{background:var(--pl)}
+.q-ay-act svg{width:18px;height:18px}
+.q-ic-stop{display:none}
+.q-ay.playing .q-ic-play,#qr-playall.on .q-ic-play{display:none}
+.q-ay.playing .q-ic-stop,#qr-playall.on .q-ic-stop{display:block}
+.q-ay-ar{font-family:'UthmanicHafs','Amiri',serif;font-size:calc(27px * var(--qz,1));line-height:2.2;text-align:right;direction:rtl;color:var(--ink);margin:12px 2px 4px;transition:color .25s}
+.q-ay.playing .q-ay-ar{color:var(--acc)}
+.q-ay-lt{font-size:calc(13.5px * var(--qz,1));color:var(--acc);font-style:italic;line-height:1.65;margin:2px 2px 0}
+.q-ay-tr{font-size:calc(14px * var(--qz,1));color:var(--text);line-height:1.7;margin:8px 2px 0}
+.q-hide-lt .q-ay-lt,.q-hide-tr .q-ay-tr{display:none}
+.q-pn{display:flex;gap:10px;margin:18px 0 6px}
+.q-pn button{flex:1;padding:13px 10px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-pn button:active{background:var(--pm)}
 @media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
@@ -1327,6 +1377,38 @@ function showBanner() {
     <div class="screen-content" style="padding:16px"><div id="attendance-list"></div></div>
   </div>
 
+  <!-- ════ SCREEN: AL-QUR'AN ════ -->
+  <div id="scr-quran" class="screen">
+    <div class="screen-content" style="padding:0">
+      <div class="q-hero">
+        <div class="ornament-bg" style="opacity:.06"></div>
+        <div class="q-hero-ar">القرآن</div>
+        <h2>Al-Qur'an</h2>
+        <p>114 surat · teks Arab, latin &amp; terjemahan Kemenag</p>
+        <div id="q-last"></div>
+      </div>
+      <div class="q-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-search" class="inp" type="search" placeholder="Cari surat, mis. Al-Kahf atau 18" oninput="ikQRenderList()" autocomplete="off" enterkeyhint="search"></div>
+      <div id="q-list" style="padding:0 16px"></div>
+    </div>
+  </div>
+
+  <!-- ════ SCREEN: BACA SURAT ════ -->
+  <div id="scr-quran-read" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div style="flex:1;min-width:0"><div id="qr-title" class="hdr-title">Al-Qur'an</div><div id="qr-sub" style="font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div></div>
+      <button id="qr-playall" class="hdr-action" onclick="ikQPlayAll()" aria-label="Putar murottal" title="Putar murottal" style="background:var(--pl)"><svg class="q-ic-play" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="q-ic-stop" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    </div>
+    <div class="q-tools">
+      <button id="qt-lt" class="q-chip on" onclick="ikQToggle('lt')">Latin</button>
+      <button id="qt-tr" class="q-chip on" onclick="ikQToggle('tr')">Terjemahan</button>
+      <button class="q-chip" onclick="ikQZoom(-1)" aria-label="Perkecil huruf">A−</button>
+      <button class="q-chip" onclick="ikQZoom(1)" aria-label="Perbesar huruf">A+</button>
+      <select id="qt-qari" class="q-sel" onchange="ikQSetQari(this.value)" aria-label="Pilih qari"></select>
+    </div>
+    <div id="qr-sc" class="screen-content" style="padding:14px 16px" onscroll="ikQOnScroll()"><div id="qr-body"></div></div>
+  </div>
+
   <!-- ════ SCREEN: NOTIFICATIONS ════ -->
   <div id="scr-notif" class="screen">
     <div class="hdr">
@@ -1623,7 +1705,7 @@ function showBanner() {
       <div class="nav-item active" data-nav="home" onclick="goScreen('home')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span>Beranda</span></div>
       <div class="nav-item" data-nav="kajian" onclick="goScreen('kajian')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><span>Kajian</span></div>
       <div class="nav-item" data-nav="prayer" onclick="goScreen('prayer')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span>Sholat</span></div>
-      <div class="nav-item" data-nav="notif" onclick="goScreen('notif')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><span>Notif</span></div>
+      <div class="nav-item" data-nav="quran" onclick="goScreen('quran')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C9.9 4.7 7 4.4 3.6 5v8.6c3.4-.6 6.3-.3 8.4 1.2 2.1-1.5 5-1.8 8.4-1.2V5c-3.4-.6-6.3-.3-8.4 1.2z"/><path d="M12 6.2v8.6"/><path d="M7 16.6 17.5 21.5M17 16.6 6.5 21.5"/></svg></div><span>Qur'an</span></div>
       <div class="nav-item" data-nav="profile" onclick="goScreen('profile')"><div style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span>Profil</span></div>
     </nav>
   </div>
@@ -2423,7 +2505,7 @@ function goBack() {
 // ══════════════════════════════════════════
 function updateBackButtons(){
   var cur = screenHistory[screenHistory.length-1] || 'home';
-  var isMainTab = ['home','kajian','prayer','profile'].indexOf(cur) > -1;
+  var isMainTab = ['home','kajian','prayer','quran','profile'].indexOf(cur) > -1;
   var hasHistory = screenHistory.length > 1;
   document.querySelectorAll('[onclick*="goBack()"]').forEach(function(b){
     if(b.classList.contains('scr-back-float')){
@@ -2437,7 +2519,8 @@ function updateBackButtons(){
 function updateNav(name) {
   const gnav = document.getElementById('gnav');
   if(gnav) gnav.classList.toggle('hidden', name === 'login' || name === 'note');
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === name));
+  const navName = name === 'quran-read' ? 'quran' : name;
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.nav === navName));
   ikLayoutNav();
   updateNotificationBadge();
 }
@@ -2474,6 +2557,8 @@ function onScreenEnter(name) {
   if (name==='reminders') renderReminders();
   if (name==='attendance') renderAttendance();
   if (name==='notif') renderNotifs();
+  if (name==='quran') renderQuran();
+  if (name!=='quran-read' && typeof ikQStopAudio==='function') ikQStopAudio();
   if (name==='admin') renderAdmin();
   if (name==='submit') initSubmit();
   if (name==='login') ikInitGoogleLogin();
@@ -2510,14 +2595,14 @@ function navHTML() {
     {id:'home',label:'Beranda',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`},
     {id:'kajian',label:'Kajian',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`},
     {id:'prayer',label:'Sholat',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`},
-    {id:'notif',label:'Notif',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,badge:unread>0},
+    {id:'quran',label:"Qur'an",icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C9.9 4.7 7 4.4 3.6 5v8.6c3.4-.6 6.3-.3 8.4 1.2 2.1-1.5 5-1.8 8.4-1.2V5c-3.4-.6-6.3-.3-8.4 1.2z"/><path d="M12 6.2v8.6"/><path d="M7 16.6 17.5 21.5M17 16.6 6.5 21.5"/></svg>`},
     {id:'profile',label:'Profil',icon:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`},
   ];
   const cur = screenHistory[screenHistory.length-1]||'home';
   return `<nav aria-label="Navigasi utama"><div class="nav-ind"></div>
     ${items.map(it=>`
       <div class="nav-item ${cur===it.id?'active':''}" data-nav="${it.id}" role="button" aria-label="${it.label}" onclick="ikNavTap('${it.id}')">
-        <div class="nav-ic">${it.icon}${it.id==='notif'?`<div class="nav-badge" style="display:${it.badge?'block':'none'}"></div>`:''}</div>
+        <div class="nav-ic">${it.icon}</div>
         <span>${it.label}</span>
       </div>`).join('')}
   </nav>`;
@@ -4737,8 +4822,260 @@ function ikHandleExtraLinks() {
     return;
   }
   var h = (window.location.hash || '').replace(/^#\/?/, '');
-  var allowed = {kajian: 1, prayer: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1};
+  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1};
   if (allowed[h]) goScreen(h);
+}
+
+// ══════════════════════════════════════════
+// AL-QUR'AN — daftar surat & baca surat
+// Teks Arab: api.quran.com text_qpc_hafs (encoding KFGQPC, pasangan font
+// UthmanicHafs v18 yang sudah tertanam; nomor ayat sudah termasuk). Latin, terjemahan Kemenag & audio per ayat: equran.id.
+// Respons disimpan di Cache Storage, jadi surat yang pernah dibuka tetap
+// bisa dibaca saat offline.
+// ══════════════════════════════════════════
+var IK_Q_CACHE = 'ik-quran-v1', IK_Q_LAST = 'ik_quran_last_v1', IK_Q_PREF = 'ik_quran_pref_v1', IK_Q_LIST = 'ik_quran_list_v1';
+var IK_Q_QARI = [['05','Al-Afasi','Misyari Rasyid Al-Afasi'],['03','As-Sudais','Abdurrahman As-Sudais'],['01','Al-Juhany','Abdullah Al-Juhany'],['02','Al-Qasim','Abdul Muhsin Al-Qasim'],['04','I. Al-Dossari','Ibrahim Al-Dossari'],['06','Y. Al-Dosari','Yasser Al-Dosari']];
+var IK_Q_BSM = 'بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ';
+var IK_Q_PLAY = '<svg class="q-ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="q-ic-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>';
+var _q = { list: null, cur: null, audio: null, playIdx: -1, token: 0, saveT: 0 };
+
+function ikQPref() {
+  var d = { lt: true, tr: true, z: 1, qari: '05' };
+  try { var p = JSON.parse(localStorage.getItem(IK_Q_PREF) || '{}'); for (var k in d) if (p[k] !== undefined) d[k] = p[k]; } catch (e) {}
+  return d;
+}
+function ikQSavePref(p) { try { localStorage.setItem(IK_Q_PREF, JSON.stringify(p)); } catch (e) {} }
+function ikQLast() {
+  try { var l = JSON.parse(localStorage.getItem(IK_Q_LAST) || 'null');
+    if (l && l.s >= 1 && l.s <= 114 && l.a >= 1) return l; } catch (e) {}
+  return null;
+}
+function ikQSaveLast(a) {
+  var c = _q.cur; if (!c) return;
+  try { localStorage.setItem(IK_Q_LAST, JSON.stringify({ s: c.n, a: a, name: c.l, t: Date.now() })); } catch (e) {}
+}
+function ikQArNum(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+function ikQNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function ikQPlain(s) { return String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+
+async function ikQFetch(url) {
+  var c = null;
+  try { if (window.caches) { c = await caches.open(IK_Q_CACHE); var hit = await c.match(url); if (hit) return await hit.json(); } } catch (e) {}
+  var r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  if (c) { try { await c.put(url, r.clone()); } catch (e) {} }
+  return r.json();
+}
+
+async function ikQLoadList() {
+  if (_q.list) return _q.list;
+  try { var c = JSON.parse(localStorage.getItem(IK_Q_LIST) || 'null'); if (c && c.length === 114) { _q.list = c; return c; } } catch (e) {}
+  var d = await ikQFetch('https://equran.id/api/v2/surat');
+  var list = (d.data || []).map(function (s) { return { n: s.nomor, l: s.namaLatin, ar: s.nama, arti: s.arti, j: s.jumlahAyat, t: s.tempatTurun }; });
+  if (list.length !== 114) throw new Error('Daftar surat tidak lengkap');
+  _q.list = list;
+  try { localStorage.setItem(IK_Q_LIST, JSON.stringify(list)); } catch (e) {}
+  return list;
+}
+
+function renderQuran() {
+  ikQRenderLast();
+  var el = document.getElementById('q-list'); if (!el) return;
+  if (_q.list) { ikQRenderList(); return; }
+  el.innerHTML = '<div class="spin spin-g" style="margin:30px auto"></div>';
+  ikQLoadList().then(function () { ikQRenderList(); ikQRenderLast(); }).catch(function () {
+    el.innerHTML = '<div style="text-align:center;padding:30px 10px;color:var(--muted);font-size:14px;line-height:1.6">Daftar surat belum bisa dimuat.<br>Periksa koneksi internet.<br><button class="btn btn-o" style="margin:14px auto 0;width:auto;padding:10px 20px" onclick="renderQuran()">Coba lagi</button></div>';
+  });
+}
+
+function ikQRenderLast() {
+  var el = document.getElementById('q-last'); if (!el) return;
+  var l = ikQLast();
+  var ic = '<div class="q-last-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>';
+  if (!l) { el.innerHTML = '<div class="q-last">' + ic + '<div><div class="k">Mulai membaca</div><div class="v">Pilih surat di bawah</div></div></div>'; return; }
+  el.innerHTML = '<button class="q-last" onclick="openSurah(' + (l.s | 0) + ',' + (l.a | 0) + ')">' + ic
+    + '<div style="min-width:0"><div class="k">Terakhir dibaca</div><div class="v">' + ikEsc(l.name || ('Surat ' + l.s)) + ' · Ayat ' + (l.a | 0) + '</div></div>'
+    + '<span class="go">Lanjutkan</span></button>';
+}
+
+function ikQRenderList() {
+  var el = document.getElementById('q-list'); if (!el || !_q.list) return;
+  var q = ikQNorm((document.getElementById('q-search') || {}).value);
+  var arr = _q.list.filter(function (s) { return !q || ikQNorm(s.l).indexOf(q) > -1 || ikQNorm(s.arti).indexOf(q) > -1 || String(s.n) === q; });
+  if (!arr.length) { el.innerHTML = '<p style="text-align:center;color:var(--muted);padding:30px 0;font-size:14px">Surat tidak ditemukan</p>'; return; }
+  el.innerHTML = arr.map(function (s) {
+    return '<button class="q-row" onclick="openSurah(' + s.n + ')"><div class="q-num"><span>' + s.n + '</span></div>'
+      + '<div style="min-width:0"><div class="nm">' + ikEsc(s.l) + '</div><div class="mt">' + ikEsc(s.arti) + ' · ' + s.j + ' ayat · ' + ikEsc(s.t) + '</div></div>'
+      + '<div class="ar">' + ikEsc(s.ar) + '</div></button>';
+  }).join('');
+}
+
+async function openSurah(n, ayat) {
+  n = parseInt(n, 10); if (!(n >= 1 && n <= 114)) return;
+  ayat = parseInt(ayat, 10) || 1;
+  ikQStopAudio();
+  var cur = screenHistory[screenHistory.length - 1];
+  if (cur === 'quran-read') { _q.cur = null; } else { goScreen('quran-read'); }
+  ikQApplyPref();
+  var meta = (_q.list || []).find(function (s) { return s.n === n; });
+  document.getElementById('qr-title').textContent = meta ? meta.l : ('Surat ' + n);
+  document.getElementById('qr-sub').textContent = meta ? (meta.arti + ' · ' + meta.j + ' ayat') : '';
+  var body = document.getElementById('qr-body');
+  body.innerHTML = '<div class="spin spin-g" style="margin:40px auto"></div>';
+  document.getElementById('qr-sc').scrollTop = 0;
+  var token = ++_q.token;
+  try {
+    var res = await Promise.all([
+      ikQFetch('https://equran.id/api/v2/surat/' + n),
+      ikQFetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?chapter_number=' + n).catch(function () { return null; })
+    ]);
+    if (token !== _q.token) return;
+    var d = res[0] && res[0].data; if (!d || !d.ayat) throw new Error('Data surat kosong');
+    var arMap = {};
+    ((res[1] && res[1].verses) || []).forEach(function (v) { arMap[v.verse_key] = String(v.text_qpc_hafs || '').trim(); });
+    _q.cur = { n: n, l: d.namaLatin, arti: d.arti, ar: d.nama, j: d.jumlahAyat, t: d.tempatTurun,
+      prev: d.suratSebelumnya || null, next: d.suratSelanjutnya || null,
+      ayat: d.ayat.map(function (a) { return { a: a.nomorAyat, ar: arMap[n + ':' + a.nomorAyat] || (ikQPlain(a.teksArab) + ' ' + ikQArNum(a.nomorAyat)), lt: ikQPlain(a.teksLatin), tr: ikQPlain(a.teksIndonesia), au: a.audio || {} }; }) };
+    document.getElementById('qr-title').textContent = d.namaLatin;
+    document.getElementById('qr-sub').textContent = d.arti + ' · ' + d.jumlahAyat + ' ayat';
+    ikQRenderReader(Math.min(ayat, _q.cur.ayat.length));
+    ikQSaveLast(Math.min(ayat, _q.cur.ayat.length));
+  } catch (e) {
+    if (token !== _q.token) return;
+    body.innerHTML = '<div style="text-align:center;padding:40px 10px;color:var(--muted);font-size:14px;line-height:1.6">Surat belum bisa dimuat.<br>Periksa koneksi internet.<br><button class="btn btn-o" style="margin:14px auto 0;width:auto;padding:10px 20px" onclick="openSurah(' + n + ',' + ayat + ')">Coba lagi</button></div>';
+  }
+}
+
+function ikQRenderReader(scrollTo) {
+  var c = _q.cur, body = document.getElementById('qr-body'); if (!c || !body) return;
+  var share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var h = '<div class="q-info"><div class="ornament-bg" style="opacity:.06"></div><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div></div>';
+  if (c.n !== 1 && c.n !== 9) h += '<div class="q-bsm">' + IK_Q_BSM + '</div>';
+  var rows = c.ayat.map(function (a, i) {
+    return '<div class="q-ay" id="qa-' + a.a + '"><div class="q-ay-top"><div class="q-ay-n">' + a.a + '</div><div style="flex:1"></div>'
+      + '<button class="q-ay-act" onclick="ikQPlay(' + i + ')" aria-label="Putar ayat ' + a.a + '">' + IK_Q_PLAY + '</button>'
+      + '<button class="q-ay-act" onclick="ikQShare(' + i + ')" aria-label="Bagikan ayat ' + a.a + '">' + share + '</button></div>'
+      + '<div class="q-ay-ar">' + ikEsc(a.ar) + '</div>'
+      + '<div class="q-ay-lt">' + ikEsc(a.lt) + '</div><div class="q-ay-tr">' + ikEsc(a.tr) + '</div></div>';
+  });
+  var pn = '<div class="q-pn">'
+    + (c.prev ? '<button onclick="openSurah(' + (c.prev.nomor | 0) + ')">‹ ' + ikEsc(c.prev.namaLatin) + '</button>' : '<span style="flex:1"></span>')
+    + (c.next ? '<button onclick="openSurah(' + (c.next.nomor | 0) + ')">' + ikEsc(c.next.namaLatin) + ' ›</button>' : '<span style="flex:1"></span>')
+    + '</div>';
+  // Surat panjang (Al-Baqarah 286 ayat) digambar bertahap: ayat yang terlihat
+  // dulu, sisanya disusulkan per 30 ayat supaya layar tidak membeku.
+  var first = Math.max((scrollTo | 0) + 12, 20);
+  body.innerHTML = h + rows.slice(0, first).join('') + (first < rows.length ? '<div id="qr-more"></div>' : pn);
+  var sc = document.getElementById('qr-sc');
+  if (scrollTo > 1) {
+    var t = document.getElementById('qa-' + scrollTo);
+    if (t) requestAnimationFrame(function () { sc.scrollTop += t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 6; });
+  } else sc.scrollTop = 0;
+  var tok = _q.token, i = first;
+  (function more() {
+    if (tok !== _q.token || _q.cur !== c) return;
+    var m = document.getElementById('qr-more'); if (!m) return;
+    if (i >= rows.length) { m.outerHTML = pn; return; }
+    m.insertAdjacentHTML('beforebegin', rows.slice(i, i + 30).join('')); i += 30;
+    requestAnimationFrame(function () { setTimeout(more, 0); });
+  })();
+}
+
+function ikQVisibleIdx() {
+  var c = _q.cur, sc = document.getElementById('qr-sc'); if (!c || !sc) return 0;
+  var top = sc.getBoundingClientRect().top + 60, els = document.querySelectorAll('#qr-body .q-ay');
+  for (var i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().bottom > top) return i;
+  return 0;
+}
+function ikQOnScroll() {
+  clearTimeout(_q.saveT);
+  _q.saveT = setTimeout(function () { if (_q.cur && _q.playIdx < 0) ikQSaveLast(_q.cur.ayat[ikQVisibleIdx()].a); }, 500);
+}
+
+function ikQApplyPref() {
+  var p = ikQPref(), body = document.getElementById('qr-body'); if (!body) return;
+  body.classList.toggle('q-hide-lt', !p.lt);
+  body.classList.toggle('q-hide-tr', !p.tr);
+  body.style.setProperty('--qz', p.z);
+  var lt = document.getElementById('qt-lt'), tr = document.getElementById('qt-tr');
+  if (lt) lt.classList.toggle('on', !!p.lt);
+  if (tr) tr.classList.toggle('on', !!p.tr);
+  var sel = document.getElementById('qt-qari');
+  if (sel) {
+    if (!sel.options.length) sel.innerHTML = IK_Q_QARI.map(function (q) { return '<option value="' + q[0] + '">🎧 ' + q[1] + '</option>'; }).join('');
+    sel.value = p.qari;
+  }
+}
+function ikQToggle(k) {
+  var p = ikQPref();
+  if (k === 'tr' && p.tr && !p.lt) p.lt = true; // jangan sampai hanya teks Arab tanpa bantuan
+  p[k] = !p[k]; ikQSavePref(p); ikQApplyPref();
+}
+function ikQZoom(d) {
+  var p = ikQPref(); p.z = Math.max(0.85, Math.min(1.6, Math.round((p.z + d * 0.15) * 100) / 100));
+  ikQSavePref(p); ikQApplyPref();
+}
+function ikQSetQari(v) {
+  if (!IK_Q_QARI.some(function (q) { return q[0] === v; })) return;
+  var p = ikQPref(); p.qari = v; ikQSavePref(p);
+  if (_q.playIdx > -1) ikQPlay(_q.playIdx, true);
+}
+
+function ikQPlay(i, force) {
+  var c = _q.cur; if (!c || !c.ayat[i]) return;
+  if (!force && _q.playIdx === i && _q.audio && !_q.audio.paused) { ikQStopAudio(); return; }
+  var a = c.ayat[i], p = ikQPref(), url = a.au[p.qari] || a.au['05'];
+  if (!url) { showToast('Audio ayat ini tidak tersedia', 'w'); return; }
+  if (!_q.audio) {
+    _q.audio = new Audio(); _q.audio.preload = 'auto';
+    _q.audio.addEventListener('ended', function () {
+      if (_q.cur && _q.playIdx > -1 && _q.playIdx < _q.cur.ayat.length - 1) ikQPlay(_q.playIdx + 1, true); else ikQStopAudio();
+    });
+    _q.audio.addEventListener('error', function () {
+      if (_q.playIdx > -1) { showToast('Audio gagal dimuat. Periksa koneksi.', 'e'); ikQStopAudio(); }
+    });
+  }
+  _q.playIdx = i;
+  _q.audio.src = url;
+  var pr = _q.audio.play(); if (pr && pr.catch) pr.catch(function () {});
+  ikQMarkPlaying();
+  ikQSaveLast(a.a);
+  var el = document.getElementById('qa-' + a.a), sc = document.getElementById('qr-sc');
+  if (el && sc) {
+    var r = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
+    if (r.top < s.top || r.top > s.bottom - 160) { try { sc.scrollTo({ top: sc.scrollTop + r.top - s.top - 6, behavior: 'smooth' }); } catch (e) {} }
+  }
+  try {
+    if ('mediaSession' in navigator && window.MediaMetadata) {
+      var qn = (IK_Q_QARI.find(function (q) { return q[0] === p.qari; }) || IK_Q_QARI[0])[2];
+      navigator.mediaSession.metadata = new MediaMetadata({ title: c.l + ' · Ayat ' + a.a, artist: qn, album: "Al-Qur'an · Info Kajian", artwork: [{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    }
+  } catch (e) {}
+}
+function ikQPlayAll() {
+  if (!_q.cur) return;
+  if (_q.playIdx > -1) { ikQStopAudio(); return; }
+  ikQPlay(ikQVisibleIdx(), true);
+}
+function ikQStopAudio() {
+  if (_q.audio) { try { _q.audio.pause(); } catch (e) {} }
+  if (_q.playIdx === -1) return;
+  _q.playIdx = -1; ikQMarkPlaying();
+}
+function ikQMarkPlaying() {
+  document.querySelectorAll('#qr-body .q-ay.playing').forEach(function (e) { e.classList.remove('playing'); });
+  var c = _q.cur, on = _q.playIdx > -1 && c && c.ayat[_q.playIdx];
+  if (on) { var el = document.getElementById('qa-' + c.ayat[_q.playIdx].a); if (el) el.classList.add('playing'); }
+  var b = document.getElementById('qr-playall'); if (b) b.classList.toggle('on', !!on);
+}
+
+function ikQShare(i) {
+  var c = _q.cur, a = c && c.ayat[i]; if (!a) return;
+  var txt = a.ar + '\n\n' + a.tr + '\n\n(QS. ' + c.l + ' ' + c.n + ':' + a.a + ')\nvia Info Kajian';
+  if (navigator.share) { navigator.share({ text: txt }).catch(function () {}); return; }
+  var done = function () { showToast('Ayat disalin', 's'); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(function () { showToast('Gagal menyalin', 'e'); }); return; }
+  try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); } catch (e) { showToast('Gagal menyalin', 'e'); }
 }
 
 function ikEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -7296,7 +7633,8 @@ var _ntAyatData = null;
    sebagai "Bismillah... + Alif Lam Mim" padahal mushaf aslinya cuma
    "Alif Lam Mim". api.quran.com field text_uthmani TIDAK menambahkan
    Basmalah di ayat manapun -- sudah diverifikasi: 2:1 = " الٓمٓ" murni.
-   Font: text_uthmani dari quran.com memang didesain untuk font QPC
+   Font: dipakai text_qpc_hafs (bukan text_uthmani: tanda sukun bundarnya
+   tampil sebagai lingkaran putus-putus di font ini). Teks ini didesain untuk font QPC
    UthmanicHafs (lihat IK_FONT_B64_UTHMANI di atas), jadi 1:1 sama. */
 async function ntFetchAyat(){
   var ref = (document.getElementById('ayat-ref').value || '').trim();
@@ -7314,13 +7652,13 @@ async function ntFetchAyat(){
     var hasil = [];
     for (var a = ayatAwal; a <= ayatAkhir; a++) {
       var key = surat+':'+a;
-      var rAr = await fetch('https://api.quran.com/api/v4/quran/verses/uthmani?verse_key='+key);
+      var rAr = await fetch('https://api.quran.com/api/v4/quran/verses/qpc_hafs?verse_key='+key);
       var dAr = await rAr.json();
       if (!dAr.verses || !dAr.verses.length) throw new Error('Ayat tidak ditemukan');
       var rTr = await fetch('https://api.quran.com/api/v4/quran/translations/33?verse_key='+key);
       var dTr = await rTr.json();
       var tr = (dTr.translations && dTr.translations[0]) ? dTr.translations[0].text.replace(/<sup[^>]*>.*?<\/sup>/g,'') : '';
-      hasil.push({ar:dAr.verses[0].text_uthmani.trim(), id:tr.trim(), num:a});
+      hasil.push({ar:String(dAr.verses[0].text_qpc_hafs||'').trim(), id:tr.trim(), num:a});
     }
     _ntAyatData = { ayat:hasil, surat:surat, namaInggris:namaInggris, namaIndo:namaIndo };
     prevEl.innerHTML = '<div style="background:var(--pl);border-radius:10px;padding:10px;margin-top:6px">'

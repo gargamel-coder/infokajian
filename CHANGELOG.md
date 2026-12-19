@@ -2,6 +2,24 @@
 
 ---
 
+## v1.5.0 — Tab Al-Qur'an Menggantikan Notifikasi
+> Diperbarui dari v1.4.0 (Desember 2026)
+
+### 📖 Al-Qur'an di menu bawah
+- Tab "Notifikasi" di menu bawah diganti tab "Qur'an". Notifikasi tetap bisa dibuka lewat ikon lonceng di pojok kanan atas Beranda.
+- 114 surat dengan pencarian (nama latin, arti, atau nomor surat).
+- Teks Arab rasm Utsmani (KFGQPC Hafs, data quran.com) dengan nomor ayat berornamen, transliterasi latin, dan terjemahan Kemenag (data equran.id).
+- Audio per ayat dari 6 qari, lanjut otomatis ke ayat berikutnya, dengan tombol putar seluruh surat. Audio berhenti saat keluar dari halaman baca.
+- "Terakhir dibaca" tersimpan otomatis saat menggulir atau memutar audio.
+- Pengaturan: sembunyikan latin/terjemahan, ukuran huruf Arab (A−/A+), pilihan qari.
+- Bagikan atau salin ayat. Surat yang sudah dibuka tersimpan untuk dibaca offline.
+- Surat panjang (Al-Baqarah) tampil cepat: ayat digambar bertahap.
+
+### 🐛 Perbaikan
+- "Tempel Ayat" di Catatan kini memakai teks QPC Hafs sehingga tanda waqaf/mad tidak lagi tampil sebagai lingkaran putus-putus.
+
+---
+
 ## v1.4.0 — Menu Bawah Lebih Mulus & Peran Disederhanakan
 > Diperbarui dari v1.3.0 (Desember 2026)
 
