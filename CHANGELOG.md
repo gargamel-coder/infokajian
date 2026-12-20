@@ -2,6 +2,16 @@
 
 ---
 
+## v1.15.0 — Lukisan gouache untuk seluruh 114 surat
+> Diperbarui dari v1.14.0 (Desember 2026)
+
+- Surat 41–114 kini memakai lukisan gouache, sehingga seluruh 114 surat bergaya sama.
+- Semua lukisan diperiksa satu per satu: tanpa makhluk bernyawa, tanpa tulisan.
+- Bingkai kertas dipotong pada 40 gambar; ukuran rata-rata ±28 KB per gambar (WebP 960×540).
+- Tanpa kedipan gambar lama: saat surat dibuka tampil latar polos lalu lukisan; ilustrasi lama hanya cadangan bila lukisan gagal dimuat (mis. offline).
+
+---
+
 ## v1.14.0 — Setoran mendeteksi salah harakat
 > Diperbarui dari v1.13.0 (Desember 2026)
 

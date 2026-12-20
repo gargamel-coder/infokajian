@@ -5176,7 +5176,7 @@ async function openSurah(n, ayat) {
 }
 
 var IK_Q_GOUACHE = 1; // versi set lukisan surat; 0 = belum ada, pakai SVG
-var IK_Q_GOUACHE_MAX = 40; // lukisan baru tersedia untuk surat 1..N; sisanya tetap SVG
+var IK_Q_GOUACHE_MAX = 114; // lukisan tersedia untuk surat 1..N; sisanya tetap SVG
 function ikQGouacheUrl(n) {
   return (IK_Q_GOUACHE && n >= 1 && n <= IK_Q_GOUACHE_MAX) ? '/img/surat/' + ('00' + n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE : '';
 }
