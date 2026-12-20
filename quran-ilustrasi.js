@@ -267,11 +267,16 @@
     for (var i = 0; i < 9; i++) c.add(C(226 + (i % 3) * 3.5, 128 + Math.floor(i / 3) * 3.5, 2.2, '#5B2C6F'));
     star8(c, 60, 50, 14, '#C9A24A', 1.2, .5); star8(c, 340, 50, 14, '#C9A24A', 1.2, .5);
   });
-  def(4, 'dusk', 'Rumah-rumah berlampu di senja hari', function (c) {
-    sun(c, 300, 120, 18, '#FFD08A'); hills(c, 150, 20, '#4A2F4A');
-    houses(c, [[60, 34, 40, 190], [100, 28, 52, 190, 1], [134, 40, 36, 190], [180, 30, 46, 190], [216, 44, 32, 190, 1], [266, 30, 44, 190], [302, 36, 30, 190]], '#22172B', '#FFCB7A');
-    palm(c, 30, 192, 60, '#1A1222', 6); palm(c, 360, 192, 54, '#1A1222', -5);
-    ground(c, 188, '#22172B');
+  def(4, 'dusk', 'Taman berpagar dengan air mancur di senja hari', function (c) {
+    sun(c, 300, 92, 16, '#FFD08A');
+    c.add(R(0, 118, W, 102, '#3A2840'));
+    [70, 200, 330].forEach(function (x) { c.add(P(archPath(x, 190, 70, 66), '#24182B')); });
+    tree(c, 26, 190, 38, 20, '#2F4A34', '#4E7A55', '#C0392B'); tree(c, 374, 190, 36, 19, '#2F4A34', '#4E7A55', '#C0392B');
+    ground(c, 188, '#2A1E30');
+    c.add(E(200, 196, 58, 9, '#1C1422')); c.add(E(200, 192, 52, 7, '#4E7FA0'));
+    c.add(R(196, 162, 8, 30, '#6B5A70')); c.add(E(200, 162, 18, 4, '#6B5A70'));
+    c.add(S('M200,150Q186,154 182,168M200,150Q214,154 218,168M200,150L200,140', '#BFE3F5', 1.6, .8));
+    flowers(c, 26, 192, 214, ['#E8A0B4', '#F3D38A', '#F2F2F2']);
   });
   def(5, 'fajr', 'Hidangan yang diturunkan dari langit (5:114)', function (c) {
     rays(c, 200, -20, 12, 200, '#FFF1CF', .12, 60, 120); stars(c, 20, 4, 60, .5);
