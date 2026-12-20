@@ -2,6 +2,18 @@
 
 ---
 
+## v1.12.0 — Setoran hafalan dengan Tilawa
+> Diperbarui dari v1.11.1 (Desember 2026)
+
+- Tombol baru **🎙️ Setoran** di pembaca Al-Qur'an: baca surat dari ayat pilihan, aplikasi mengikuti kata demi kata lewat mikrofon dan menandai kata terlewat, tertukar, atau salah ucap.
+- Opsi **cek tajwid (latihan)**: menandai mad, ghunnah, makhraj, dll. dengan garis oranye. Masih mode latihan, bisa keliru.
+- Ringkasan di akhir: rentang ayat yang dibaca, jumlah catatan hafalan/tajwid, daftar kata yang bisa diketuk untuk melompat.
+- Suara diproses di perangkat (tidak diunggah), telemetri dimatikan. Unduhan pertama ±31 MB, lalu tersimpan di cache.
+- Mesin: [Tilawa](https://github.com/yazinsai/tilawa) 2.5.1 (MIT, riwayat Hafs), dibundel di `vendor/tilawa/` (lihat `scripts/build-tilawa.sh`).
+- Pemetaan kata Tilawa ↔ teks QPC, termasuk 3 ayat yang pemenggalannya berbeda (15:7, 27:20, 36:22).
+
+---
+
 ## v1.11.1 — Lukisan surat tanpa kedipan ilustrasi lama
 > Diperbarui dari v1.11.0 (Desember 2026)
 
