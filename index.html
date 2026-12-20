@@ -223,6 +223,8 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-ill svg{width:100%;height:100%;display:block}
 .q-ill-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
 .q-ill-img.on{opacity:1}
+.q-ill-img.now{transition:none}
+.q-ill-ph{position:absolute;inset:0;background:linear-gradient(180deg,#E9D9CF 0%,#E4E0CC 45%,#B9C4A4 100%)}
 .q-info.has-ill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,26,0) 30%,rgba(5,14,26,.55) 62%,rgba(5,14,26,.82) 100%);pointer-events:none}
 .q-info-tx{position:relative;z-index:1}
 .q-info.has-ill .q-info-ar,.q-info.has-ill .q-info-l{text-shadow:0 2px 10px rgba(0,0,0,.45)}
@@ -5070,6 +5072,8 @@ async function openSurah(n, ayat) {
   ikQStopAudio();
   var cur = screenHistory[screenHistory.length - 1];
   ikQSheetClose(); _q.cur = null;
+  // Muat lukisan surat sejak awal, paralel dengan data ayat, supaya siap saat header digambar.
+  var gu = ikQGouacheUrl(n); if (gu) { _q.pre = new Image(); _q.pre.decoding = 'async'; _q.pre.src = gu; }
   if (cur !== 'quran-read') goScreen('quran-read');
   ikQApplyPref();
   var meta = (_q.list || []).find(function (s) { return s.n === n; });
@@ -5107,6 +5111,14 @@ async function openSurah(n, ayat) {
 
 var IK_Q_GOUACHE = 1; // versi set lukisan surat; 0 = belum ada, pakai SVG
 var IK_Q_GOUACHE_MAX = 40; // lukisan baru tersedia untuk surat 1..N; sisanya tetap SVG
+function ikQGouacheUrl(n) {
+  return (IK_Q_GOUACHE && n >= 1 && n <= IK_Q_GOUACHE_MAX) ? '/img/surat/' + ('00' + n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE : '';
+}
+// Lukisan gagal dimuat (mis. offline): ganti dengan ilustrasi SVG.
+function ikQIllFail(img, n) {
+  var box = img && img.parentNode, sv = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(n)) || '';
+  if (box) box.innerHTML = sv;
+}
 function ikQRenderReader(scrollTo) {
   var c = _q.cur, body = document.getElementById('qr-body'); if (!c || !body) return;
   var mushaf = ikQPref().m === 'mushaf', bms = {};
@@ -5114,9 +5126,13 @@ function ikQRenderReader(scrollTo) {
   var lastTag = '<span class="q-lasttag">' + IK_Q_RIB.replace('<svg ', '<svg style="width:11px;height:11px" ') + 'Terakhir dibaca</span>';
   // Kepala surat: ilustrasi sesuai nama/isi surat (quran-ilustrasi.js).
   // Bila berkas belum termuat, tetap tampil latar biru seperti sebelumnya.
-  var ill = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(c.n)) || '';
-  // Lukisan gouache (img/surat/NNN.webp) menutupi SVG; bila gagal dimuat, SVG tetap tampil.
-  if (ill && IK_Q_GOUACHE && c.n <= IK_Q_GOUACHE_MAX) ill += '<img class="q-ill-img" alt="" decoding="async" src="/img/surat/' + ('00' + c.n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE + '" onload="this.classList.add(\'on\')" onerror="this.remove()">';
+  // Surat yang sudah punya lukisan gouache (img/surat/NNN.webp) tidak menggambar SVG lebih dulu:
+  // tampil latar polos senada, lalu lukisan; SVG hanya dipakai bila lukisan gagal dimuat.
+  var gu = ikQGouacheUrl(c.n), ill;
+  if (gu) {
+    var ready = _q.pre && _q.pre.complete && _q.pre.naturalWidth > 0 && _q.pre.src.indexOf(gu) >= 0;
+    ill = '<div class="q-ill-ph"></div><img class="q-ill-img' + (ready ? ' on now' : '') + '" alt="" decoding="async" src="' + gu + '" onload="this.classList.add(\'on\')" onerror="ikQIllFail(this,' + c.n + ')">';
+  } else ill = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(c.n)) || '';
   var h = '<div class="q-info' + (ill ? ' has-ill' : '') + '">' + (ill ? '<div class="q-ill">' + ill + '</div>' : '<div class="ornament-bg" style="opacity:.06"></div>')
     + '<div class="q-info-tx"><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div>'
     + '</div></div>';
