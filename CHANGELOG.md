@@ -2,6 +2,15 @@
 
 ---
 
+## v1.11.0 — Lukisan gouache untuk header surat 1–40
+> Diperbarui dari v1.10.1 (Desember 2026)
+
+- Header surat Al-Fatihah (1) sampai Ghafir (40) kini memakai lukisan gouache naif (`img/surat/001.webp`–`040.webp`, 960×540).
+- Semua lukisan sudah diperiksa: tanpa makhluk bernyawa dan tanpa tulisan; bingkai kertas di tepi dipotong.
+- Surat 41–114 tetap memakai ilustrasi SVG sampai lukisannya siap (atur lewat `IK_Q_GOUACHE_MAX`).
+
+---
+
 ## v1.10.1 — Header surat tanpa keterangan
 > Diperbarui dari v1.10.0 (Desember 2026)
 

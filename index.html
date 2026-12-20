@@ -5105,7 +5105,8 @@ async function openSurah(n, ayat) {
   }
 }
 
-var IK_Q_GOUACHE = 0; // versi set lukisan surat; 0 = belum ada, pakai SVG
+var IK_Q_GOUACHE = 1; // versi set lukisan surat; 0 = belum ada, pakai SVG
+var IK_Q_GOUACHE_MAX = 40; // lukisan baru tersedia untuk surat 1..N; sisanya tetap SVG
 function ikQRenderReader(scrollTo) {
   var c = _q.cur, body = document.getElementById('qr-body'); if (!c || !body) return;
   var mushaf = ikQPref().m === 'mushaf', bms = {};
@@ -5115,7 +5116,7 @@ function ikQRenderReader(scrollTo) {
   // Bila berkas belum termuat, tetap tampil latar biru seperti sebelumnya.
   var ill = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(c.n)) || '';
   // Lukisan gouache (img/surat/NNN.webp) menutupi SVG; bila gagal dimuat, SVG tetap tampil.
-  if (ill && IK_Q_GOUACHE) ill += '<img class="q-ill-img" alt="" decoding="async" src="/img/surat/' + ('00' + c.n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE + '" onload="this.classList.add(\'on\')" onerror="this.remove()">';
+  if (ill && IK_Q_GOUACHE && c.n <= IK_Q_GOUACHE_MAX) ill += '<img class="q-ill-img" alt="" decoding="async" src="/img/surat/' + ('00' + c.n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE + '" onload="this.classList.add(\'on\')" onerror="this.remove()">';
   var h = '<div class="q-info' + (ill ? ' has-ill' : '') + '">' + (ill ? '<div class="q-ill">' + ill + '</div>' : '<div class="ornament-bg" style="opacity:.06"></div>')
     + '<div class="q-info-tx"><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div>'
     + '</div></div>';
