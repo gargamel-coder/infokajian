@@ -2,6 +2,16 @@
 
 ---
 
+## v1.14.0 — Setoran mendeteksi salah harakat
+> Diperbarui dari v1.13.0 (Desember 2026)
+
+- Salah harakat (mis. *māliki* dibaca *māliku*, *an'amta* dibaca *an'amtu*) kini selalu dicek, juga tanpa mode tajwid, dan dihitung sebagai catatan hafalan **"Harakat keliru"**.
+- Diuji pada 25 bacaan benar (5 qari, 5 surat) tanpa tanda palsu; 3 dari 4 contoh salah harakat tertangkap.
+- Batasan: tukar huruf bebas (mis. *māliki* → *bāliki*) belum bisa dideteksi andal karena model pendengar cenderung "mengoreksi" ke teks Qur'an. Hanya pasangan makhraj yang sering tertukar (ق/ك, ص/س, ض/د, ط/ت, ح/ه, ع/ء, ذ/ز, ث/س, ظ/ذ, خ/ح/غ, ش/س) yang dicek, saat opsi tajwid aktif.
+- Teks opsi tajwid diperjelas: "Cek tajwid juga (latihan)".
+
+---
+
 ## v1.13.0 — Layar Qur'an tetap menyala & setoran lebih peka
 > Diperbarui dari v1.12.1 (Desember 2026)
 
