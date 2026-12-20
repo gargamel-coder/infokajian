@@ -326,6 +326,7 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-sv-it .tg{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;flex-shrink:0}
 .q-sv-it .tg.h{background:#FDE0E0;color:#A21D1D}
 .q-sv-it .tg.t{background:#FFE6CC;color:#9A4F00}
+.q-sv-it .tg.u{background:#FFF1C9;color:#8A6A00}
 @media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
@@ -2678,6 +2679,7 @@ function updateNotificationBadge() {
 function onScreenEnter(name) {
   // Simpan posisi baca Qur'an dulu, supaya kartu "Terakhir dibaca" yang digambar di layar tujuan sudah terbaru.
   if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); ikSetorStop(true); }
+  ikWakeSync(name);
   if (name==='home') renderHome();
   if (name==='kajian') renderKajianList();
   if (name==='prayer') renderPrayer();
@@ -2699,6 +2701,26 @@ function onScreenEnter(name) {
   if (name==='mosque') renderMosqueProfile();
   ntSyncKeyboard();
 }
+
+// Layar tetap menyala selama membuka/membaca Al-Qur'an (Screen Wake Lock API). Browser melepas kunci saat tab
+// tersembunyi, jadi dipasang lagi ketika kembali terlihat. Di browser tanpa dukungan, layar berperilaku seperti biasa.
+var _ikWake = { want: false, lock: null, pending: false };
+function ikWakeSync(name) {
+  _ikWake.want = name === 'quran' || name === 'quran-read';
+  if (_ikWake.want) ikWakeOn(); else ikWakeOff();
+}
+function ikWakeOn() {
+  if (_ikWake.lock || _ikWake.pending || !navigator.wakeLock || document.visibilityState !== 'visible') return;
+  _ikWake.pending = true;
+  navigator.wakeLock.request('screen').then(function (l) {
+    _ikWake.pending = false;
+    if (!_ikWake.want) { l.release().catch(function () {}); return; }
+    _ikWake.lock = l;
+    l.addEventListener('release', function () { if (_ikWake.lock === l) _ikWake.lock = null; });
+  }).catch(function () { _ikWake.pending = false; });
+}
+function ikWakeOff() { var l = _ikWake.lock; _ikWake.lock = null; if (l) l.release().catch(function () {}); }
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && _ikWake.want) ikWakeOn(); });
 
 function requireLogin(cb) {
   if (!state.user) { showToast('Login untuk mengakses fitur ini','i'); goScreen('login'); return; }
@@ -5391,7 +5413,7 @@ var IK_SETOR_LBL = { wrong_word: ['Kata keliru', 'h'], omitted_word: ['Kata terl
   short_vowel: ['Harakat', 't'], long_vowel: ['Huruf mad', 't'], vowel_length: ['Panjang-pendek bacaan', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
 var IK_SETOR_MK = /^[\u0660-\u0669\u06F0-\u06F9\u06D6-\u06DE\u06E90-9]+$/; // nomor ayat, ۞, ۩, tanda waqaf yang berdiri sendiri
 var IK_SETOR_PREF = 'ik_setor';
-var _sv = { T: null, loading: null, ses: null, view: null, mic: null, marks: {}, curW: null, curKey: '', n: 0, from: 1, ayah: 0, maxA: 0, tj: false };
+var _sv = { pend: {}, T: null, loading: null, ses: null, view: null, mic: null, marks: {}, curW: null, curKey: '', n: 0, from: 1, ayah: 0, maxA: 0, tj: false };
 function ikSetorLbl(c) { return IK_SETOR_LBL[c] || (/^consonant_/.test(c) ? ['Makhraj huruf', 't'] : ['Catatan tajwid', 't']); }
 function ikSetorPref() { try { var p = JSON.parse(localStorage.getItem(IK_SETOR_PREF) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
 function ikSetorSavePref(p) { try { localStorage.setItem(IK_SETOR_PREF, JSON.stringify(p)); } catch (e) {} }
@@ -5499,7 +5521,7 @@ async function ikSetorStart(from, tj, prep) {
   var c = _q.cur, T = _sv.T;
   if (!c || !T || screenHistory[screenHistory.length - 1] !== 'quran-read') { prep.release(); return; }
   ikQStopAudio(); ikQSheetClose(); ikSetorClear();
-  _sv.n = c.n; _sv.from = from; _sv.tj = !!tj; _sv.ayah = 0; _sv.maxA = 0;
+  _sv.n = c.n; _sv.from = from; _sv.tj = !!tj; _sv.ayah = 0; _sv.maxA = 0; _sv.pend = {};
   var ses = T.startMemorization({ surah: c.n, fromAyah: from, toAyah: c.ayat.length }, { pronunciation: !!tj, confirm: { after: 'next-word' } });
   _sv.ses = ses; _sv.view = ses;
   ses.subscribe(function (e) { ikSetorEv(e, ses); });
@@ -5528,16 +5550,24 @@ function ikSetorEv(e, ses) {
       var key = w.ayah + ':' + w.word;
       if (key !== _sv.curKey && _sv.ses === ses) { _sv.curKey = key; _sv.curW = w; ikSetorMarkCur(true); }
       if (w.ayah > _sv.maxA) _sv.maxA = w.ayah;
+      var ord = w.ayah * 1000 + w.word;
+      Object.keys(_sv.pend).forEach(function (k) { var l = _sv.pend[k].location; if (ord > l.ayah * 1000 + l.word) delete _sv.pend[k]; });
       if (w.ayah !== _sv.ayah) { _sv.ayah = w.ayah; ikSetorBarTx(); }
     } else if (e.state === 'lost' && _sv.ses === ses) ikSetorBarTx('Mencari posisi bacaan…');
   } else if (e.type === 'checker' && e.location) {
     var old = _sv.marks[e.id];
-    if (e.state === 'resolved' || e.state === 'uncertain') delete _sv.marks[e.id]; else _sv.marks[e.id] = e;
+    // Dugaan salah hafalan yang ditarik mesin, padahal pembaca belum melewati kata itu dengan benar (mis. berhenti tepat
+    // setelah salah), disimpan dulu; bila sampai setoran selesai kata itu tidak terlewati, ditampilkan sebagai "perlu dicek".
+    if (e.state === 'resolved' && old && old.state === 'suspected' && ikSetorLbl(e.errorClass)[1] === 'h') _sv.pend[e.id] = Object.assign({}, e, { state: 'uncertain' });
+    if (e.state === 'resolved' || (e.state === 'uncertain' && !ikSetorCek(e))) delete _sv.marks[e.id]; else _sv.marks[e.id] = e;
     if (old) ikSetorPaint(ikSetorEl(old.location));
     ikSetorPaint(ikSetorEl(e.location));
     ikSetorBarTx();
   }
 }
+// Mesin menandai 'uncertain' bila ragu (mis. posisi bacaan hilang setelah kata yang keliru, atau setoran dihentikan tepat
+// setelahnya). Untuk hafalan tetap ditampilkan kuning sebagai "perlu dicek"; untuk tajwid diabaikan.
+function ikSetorCek(m) { return m.state === 'uncertain' && ikSetorLbl(m.errorClass)[1] === 'h'; }
 function ikSetorPaint(el) {
   if (!el) return;
   var err = false, tj = false, sus = false;
@@ -5545,7 +5575,7 @@ function ikSetorPaint(el) {
     var m = _sv.marks[k]; if (ikSetorEl(m.location) !== el) return;
     var kind = ikSetorLbl(m.errorClass)[1];
     if (m.state === 'confirmed') { if (kind === 'h') err = true; else tj = true; }
-    else if (m.state === 'suspected' && kind === 'h') sus = true;
+    else if ((m.state === 'suspected' || m.state === 'uncertain') && kind === 'h') sus = true;
   });
   el.classList.toggle('qw-err', err);
   el.classList.toggle('qw-tj', tj && !err);
@@ -5567,13 +5597,13 @@ function ikSetorMarkCur(scroll) {
   if (r.top < s.top + 10 || r.bottom > s.bottom - 120) { try { sc.scrollTo({ top: sc.scrollTop + r.top - s.top - s.height * 0.3, behavior: 'smooth' }); } catch (x) {} }
 }
 function ikSetorCounts() {
-  var h = 0, t = 0;
-  Object.keys(_sv.marks).forEach(function (k) { var m = _sv.marks[k]; if (m.state !== 'confirmed') return; if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
-  return { h: h, t: t };
+  var h = 0, t = 0, u = 0;
+  Object.keys(_sv.marks).forEach(function (k) { var m = _sv.marks[k]; if (ikSetorCek(m)) { u++; return; } if (m.state !== 'confirmed') return; if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
+  return { h: h, t: t, u: u };
 }
 function ikSetorBarTx(msg) {
   var tx = document.getElementById('q-sv-tx'); if (!tx || !_sv.ses) return;
-  var c = ikSetorCounts(), sub = (c.h || c.t) ? c.h + ' catatan hafalan' + (_sv.tj ? ' · ' + c.t + ' tajwid' : '') : 'Belum ada catatan';
+  var c = ikSetorCounts(), sub = (c.h || c.t || c.u) ? c.h + ' catatan hafalan' + (c.u ? ' · ' + c.u + ' perlu dicek' : '') + (_sv.tj ? ' · ' + c.t + ' tajwid' : '') : 'Belum ada catatan';
   tx.innerHTML = ikEsc(msg || (_sv.ayah ? 'Mendengarkan · Ayat ' + _sv.ayah : 'Silakan mulai membaca…')) + '<small>' + ikEsc(sub) + '</small>';
 }
 function ikSetorLevel(db) {
@@ -5605,6 +5635,10 @@ function ikSetorStop(silent) {
     if (_sv.view !== ses) { try { ses.dispose(); } catch (e) {} return; }
     var list = []; try { list = ses.mistakes().slice(); } catch (e) {}
     try { ses.dispose(); } catch (e) {}
+    var cek = Object.keys(_sv.marks).map(function (k) { return _sv.marks[k]; }).filter(ikSetorCek)
+      .concat(Object.keys(_sv.pend || {}).map(function (k) { return _sv.pend[k]; })); _sv.pend = {};
+    var seen = {}; list.forEach(function (m) { if (m.location) seen[m.location.ayah + ':' + m.location.word] = 1; });
+    cek.forEach(function (m) { if (!seen[m.location.ayah + ':' + m.location.word]) list.push(m); });
     _sv.marks = {}; list.forEach(function (m) { _sv.marks[m.id] = m; });
     document.querySelectorAll('#qr-body .qw.qw-sus,#qr-body .qw.qw-err,#qr-body .qw.qw-tj').forEach(function (e) { e.classList.remove('qw-sus', 'qw-err', 'qw-tj'); });
     ikSetorReapply();
@@ -5618,18 +5652,19 @@ function ikSetorClear() {
 function ikSetorSummary(list) {
   var c = _q.cur, el = document.getElementById('q-sheet'), inn = document.getElementById('q-sheet-in'); if (!c || !el || !inn) return;
   list = list.filter(function (m) { return m.location && m.location.surah === c.n; }).sort(function (a, b) { return (a.location.ayah - b.location.ayah) || (a.location.word - b.location.word); });
-  var h = 0, t = 0; list.forEach(function (m) { if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
+  var h = 0, t = 0, u = 0; list.forEach(function (m) { if (ikSetorCek(m)) u++; else if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
   var heard = _sv.maxA >= _sv.from, rng = !heard ? '–' : _sv.maxA > _sv.from ? _sv.from + '–' + _sv.maxA : String(_sv.from);
   var rows = list.map(function (m) {
-    var L = ikSetorLbl(m.errorClass), w = ikSetorEl(m.location), wt = w ? w.textContent : '';
-    return '<button class="q-sv-it" onclick="ikSetorGoto(' + (m.location.ayah | 0) + ',' + (m.location.word | 0) + ')"><span class="tg ' + L[1] + '">' + (L[1] === 'h' ? 'Hafalan' : 'Tajwid') + '</span>'
-      + '<span class="tx"><b>' + ikEsc(L[0]) + '</b>Ayat ' + (m.location.ayah | 0) + ' · kata ke-' + (m.location.word | 0) + '</span><span class="ar">' + ikEsc(wt) + '</span></button>';
+    var L = ikSetorLbl(m.errorClass), w = ikSetorEl(m.location), wt = w ? w.textContent : '', ck = ikSetorCek(m);
+    return '<button class="q-sv-it" onclick="ikSetorGoto(' + (m.location.ayah | 0) + ',' + (m.location.word | 0) + ')"><span class="tg ' + (ck ? 'u' : L[1]) + '">' + (ck ? 'Cek' : L[1] === 'h' ? 'Hafalan' : 'Tajwid') + '</span>'
+      + '<span class="tx"><b>' + ikEsc(ck ? 'Mungkin ' + L[0].toLowerCase() : L[0]) + '</b>Ayat ' + (m.location.ayah | 0) + ' · kata ke-' + (m.location.word | 0) + '</span><span class="ar">' + ikEsc(wt) + '</span></button>';
   }).join('');
   var msg = !heard ? '<div class="q-sv-p" style="text-align:center;margin-top:14px">Bacaan belum terdengar. Pastikan mikrofon tidak tertutup, lalu baca sedikit lebih keras.</div>'
     : !list.length ? '<div class="q-sv-p" style="text-align:center;margin-top:14px">MasyaAllah, tidak ada catatan. Semoga Allah mudahkan dan jaga hafalanmu. 🤲</div>' : '';
   inn.innerHTML = '<div class="q-sheet-grip"></div><div class="q-sheet-t">Hasil setoran · ' + ikEsc(c.l) + '</div>'
-    + '<div class="q-sv-sum"><div><b>' + rng + '</b>ayat dibaca</div><div><b>' + h + '</b>catatan hafalan</div>' + (_sv.tj ? '<div><b>' + t + '</b>catatan tajwid</div>' : '') + '</div>'
+    + '<div class="q-sv-sum"><div><b>' + rng + '</b>ayat dibaca</div><div><b>' + h + '</b>catatan hafalan</div>' + (u ? '<div><b>' + u + '</b>perlu dicek</div>' : '') + (_sv.tj ? '<div><b>' + t + '</b>catatan tajwid</div>' : '') + '</div>'
     + msg + (rows ? '<div class="q-sv-list">' + rows + '</div>' : '')
+    + (u ? '<div class="q-sv-note">Tanda kuning "Cek": aplikasi ragu apakah kata itu terbaca benar. Coba ulangi bagian tersebut.</div>' : '')
     + (_sv.tj && heard ? '<div class="q-sv-note">Catatan tajwid masih mode latihan dan bisa keliru. Pastikan ke guru ngaji.</div>' : '')
     + '<button class="q-sv-go" onclick="ikSetorOpen()">🎙️ Ulangi setoran</button><button class="q-sv-go2" onclick="ikQSheetClose()">Tutup</button>';
   el.classList.add('open');

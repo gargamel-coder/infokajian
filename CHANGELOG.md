@@ -2,6 +2,18 @@
 
 ---
 
+## v1.13.0 — Layar Qur'an tetap menyala & setoran lebih peka
+> Diperbarui dari v1.12.1 (Desember 2026)
+
+- Selama membuka atau membaca Al-Qur'an, layar tidak lagi mati sendiri (Screen Wake Lock). Kembali normal saat keluar dari menu Qur'an.
+- Setoran: kata yang diragukan mesin kini ditandai kuning **"Cek · Mungkin kata keliru"**, bukan disembunyikan. Ini menangkap dua kasus yang sebelumnya lolos:
+  - kata diganti bacaan lain sehingga posisi bacaan sempat hilang;
+  - salah di kata terakhir lalu langsung menekan Selesai.
+- Ringkasan menampilkan jumlah "perlu dicek" terpisah dari catatan hafalan yang pasti.
+- Diuji pada 25 bacaan benar (5 qari, 5 surat) tanpa satu pun tanda palsu.
+
+---
+
 ## v1.12.1 — Label catatan tajwid setoran
 > Diperbarui dari v1.12.0 (Desember 2026)
 
