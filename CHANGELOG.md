@@ -2,6 +2,35 @@
 
 ---
 
+## v1.9.0 — Siap Dipromosikan: SEO, Pratinjau Link & Halaman /pasang
+> Diperbarui dari v1.8.0 (Desember 2026)
+
+### 🔎 Google & pratinjau link
+- Halaman utama punya judul lengkap, meta description, tag share (og:title, og:image 1200×630, Twitter card), canonical, dan data terstruktur `WebApplication`. Link yang dibagikan di WhatsApp/Instagram kini tampil dengan gambar dan deskripsi.
+- Halaman publik baru yang dirender server (Vercel Function `api/halaman.js`, data publik Firestore, cache CDN 15 menit):
+  - `/kajian/<id>`: detail kajian + data terstruktur `Event` (bisa muncul di hasil acara Google), tombol "Ingatkan saya di aplikasi" dan "Rute".
+  - `/ustadz/<id>` dan `/masjid/<id>`: profil + jadwal mendatang & sebelumnya (`Person` / `Mosque` + `Event`).
+  - Pengunjung yang sudah pernah memakai aplikasi di browser yang sama langsung diarahkan ke layar aplikasi yang sesuai.
+- Tombol Bagikan kajian, poster, dan profil ustadz/masjid kini memakai link baru tersebut (link lama `?kajian=`, `?ustadz=`, `?masjid=` tetap berfungsi).
+- `/sitemap.xml` (dinamis: profil yang punya kajian + kajian mendatang) dan `/robots.txt`.
+
+### 📲 Halaman /pasang
+- Panduan pasang satu halaman untuk semua ajakan (link bio, QR masjid, outro klip):
+  - Dibuka dari Instagram/TikTok/Facebook/Threads: petunjuk keluar ke browser, tombol "Buka di Chrome" (Android), dan "Salin link".
+  - iPhone: 3 langkah Bagikan → Tambah ke Layar Utama → Tambah (petunjuk khusus Chrome iPhone).
+  - Android: tombol "Pasang aplikasi" bawaan Chrome, plus langkah manual (termasuk Samsung Internet).
+  - Komputer: QR code untuk dibuka di HP.
+- Sudah terpasang → langsung masuk aplikasi.
+
+### 📊 Atribusi & funnel
+- Parameter `?src=` (mis. `/pasang?src=ig-bio`, `?src=qr-masjid-12`, `?src=klip-3`) disimpan sebagai sumber pertama di perangkat lalu dicatat sekali saat pengguna login.
+- Event baru `install` (PWA terpasang: `appinstalled` atau pembukaan pertama dalam mode layar utama) dan `notif` (izin notifikasi diberikan), dicatat sekali per perangkat.
+- Panel Analitik admin: Interaksi kini menampilkan Pasang aplikasi & Notif diizinkan (angka Simpan dihapus karena fiturnya sudah tidak ada), plus tabel "Sumber pengguna (?src=)".
+- `firestore.rules`: jenis event `install`, `notif`, `src` diizinkan (perlu `firebase deploy --only firestore:rules`).
+- Catatan: di iPhone, penyimpanan Safari dan aplikasi terpasang terpisah, jadi sumber dari Safari tidak ikut terbawa bila pengguna baru login setelah memasang. Angka sumber adalah angka minimum.
+
+---
+
 ## v1.8.0 — Pengingat Terbaru di Atas, Fitur Simpan Dihapus, Notifikasi Diperbaiki
 > Diperbarui dari v1.7.1 (Desember 2026)
 

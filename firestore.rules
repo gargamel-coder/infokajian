@@ -32,7 +32,7 @@ service cloud.firestore {
    function evData() { return request.resource.data; }
    allow create: if signedIn() && evData().uid == request.auth.uid
      && evData().keys().hasOnly(['uid','kind','target','session','count','clientTime','createdAt'])
-     && evData().kind in ['pageview','kajian','mosque','speaker','follow','bookmark','maps']
+     && evData().kind in ['pageview','kajian','mosque','speaker','follow','bookmark','maps','install','notif','src']
      && evData().target is string && evData().target.size() > 0 && evData().target.size() <= 100
      && evData().target.matches('^[a-zA-Z0-9_-]+$')
      && evData().session is string && evData().session.size() > 0 && evData().session.size() <= 64
