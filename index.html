@@ -24,7 +24,22 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-828x1792.png">
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
-<title>Info Kajian</title>
+<title>Info Kajian · Jadwal Kajian Islam di Sekitarmu</title>
+<meta name="description" content="Cari jadwal kajian Islam di masjid sekitarmu, ikuti ustadz favorit, dan dapat pengingat sebelum kajian dimulai. Gratis, lengkap dengan jadwal salat, arah kiblat, dan Al-Qur'an."/>
+<link rel="canonical" href="https://www.infokajian.app/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Info Kajian"/>
+<meta property="og:locale" content="id_ID"/>
+<meta property="og:url" content="https://www.infokajian.app/"/>
+<meta property="og:title" content="Info Kajian · Jadwal Kajian Islam di Sekitarmu"/>
+<meta property="og:description" content="Cari kajian terdekat, ikuti ustadz favorit, dan dapat pengingat sebelum kajian dimulai. Gratis."/>
+<meta property="og:image" content="https://www.infokajian.app/img/og/info-kajian-og.jpg"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Info Kajian: jadwal kajian Islam di sekitarmu"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:image" content="https://www.infokajian.app/img/og/info-kajian-og.jpg"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Info Kajian","url":"https://www.infokajian.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","inLanguage":"id","description":"Jadwal kajian Islam di sekitarmu, pengingat kajian, jadwal salat, arah kiblat, dan Al-Qur'an.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"sameAs":["https://www.instagram.com/infokajian.app/"]}</script>
 <script>
 /* Font poster ditanam sebagai base64 (bukan Google Fonts) supaya unduh poster
    tidak bergantung jaringan dan hasilnya identik di semua perangkat.
@@ -2580,7 +2595,7 @@ function updateNotificationBadge() {
   var homeBadge = document.getElementById('home-notif-badge');
   if (homeBadge) homeBadge.style.display = unread > 0 ? 'block' : 'none';
   // Update title tab browser
-  document.title = unread > 0 ? '(' + unread + ') Info Kajian' : 'Info Kajian';
+  document.title = unread > 0 ? '(' + unread + ') Info Kajian · Jadwal Kajian Islam di Sekitarmu' : 'Info Kajian · Jadwal Kajian Islam di Sekitarmu';
   // Angka/titik merah di ikon aplikasi (PWA terpasang)
   try {
     if (unread > 0) { if (navigator.setAppBadge) navigator.setAppBadge(unread).catch(function(){}); }
@@ -4371,7 +4386,7 @@ function ikUnduhPoster(){
 function ikBagikanPoster(){
   var id = state.currentKajianId; if(!id) return;
   var k = DB.kajian.find(function(x){ return x.id===id; }); if(!k) return;
-  var shareUrl = 'https://infokajian.app?kajian=' + encodeURIComponent(id);
+  var shareUrl = 'https://www.infokajian.app/kajian/' + encodeURIComponent(id);
   showToast('Membuat poster…', 'i');
   ikPosterBlob(k, function(blob){
     if (blob && navigator.canShare){
@@ -4403,7 +4418,7 @@ function shareKajian() {
   const submitter = DB.users.find(u => u.id === k.submitted_by);
 
   // Bangun deep link URL — selalu arahkan ke domain resmi
-  const shareUrl = 'https://infokajian.app?kajian=' + encodeURIComponent(id);
+  const shareUrl = 'https://www.infokajian.app/kajian/' + encodeURIComponent(id);
 
   // Bangun teks kartu kajian (format WhatsApp-friendly dengan bold & emoji)
   const card = [
@@ -4808,7 +4823,7 @@ function ikToggleFollow(type, id) {
   });
 }
 function ikShareProfile(kind, id, name) {
-  var url = 'https://www.infokajian.app/?' + kind + '=' + encodeURIComponent(id);
+  var url = 'https://www.infokajian.app/' + kind + '/' + encodeURIComponent(id);
   var text = (kind === 'ustadz' ? '🎙️ Jadwal kajian ' : '🕌 Jadwal kajian di ') + name + '\n' + url + '\n\n_Dibagikan via Info Kajian_';
   if (navigator.share) { navigator.share({title: name, text: text}).catch(function() {}); return; }
   try { navigator.clipboard.writeText(text).then(function() { showToast('Tautan disalin ✓', 's'); }, function() { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }); }
@@ -5529,7 +5544,7 @@ function requestNotifPermission() {
   if (Notification.permission === 'denied') { showToast('Notifikasi diblokir. Aktifkan di pengaturan browser.','e'); return; }
   Notification.requestPermission().then(p => {
     state.notifPermission = p;
-    if (p === 'granted') showToast('Notifikasi diaktifkan! ✓','s');
+    if (p === 'granted') { showToast('Notifikasi diaktifkan! ✓','s'); try { window.ikFunnelNotifCheck && ikFunnelNotifCheck(); } catch (e) {} }
     else showToast('Izin notifikasi ditolak','e');
     if(screenHistory[screenHistory.length-1]==='subs') renderSubscriptions();
   });
@@ -5752,11 +5767,66 @@ function ikLoadAnalyticsTracker(){
 }
 function ikStartAnalytics(){
   if(!state.user||state.user.role==='admin')return;
-  ikLoadAnalyticsTracker().then(function(){window.IKAnalytics.start();}).catch(function(){});
+  ikLoadAnalyticsTracker().then(function(){window.IKAnalytics.start();ikFlushFunnelEvents();}).catch(function(){});
 }
 function ikAnalyticsContext(){
   return {user:state.user,db:window.db,screen:screenHistory.length?screenHistory[screenHistory.length-1]:'home'};
 }
+/* Funnel pemasaran: sumber kunjungan (?src=), PWA terpasang, dan izin notif.
+   Disimpan dulu di perangkat (tamu tidak dicatat), lalu dikirim sekali saat
+   pengguna login. Contoh: infokajian.app/pasang?src=ig-bio */
+var IK_FUNNEL_SRC = 'ik_src_v1', IK_FUNNEL_Q = 'ik_funnel_q_v1', IK_FUNNEL_DONE = 'ik_funnel_done_v1';
+function ikFunnelClean(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 60); }
+function ikFunnelDevice() {
+  var ua = navigator.userAgent || '';
+  if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+  return /android/i.test(ua) ? 'android' : 'desktop';
+}
+function ikFunnelStandalone() {
+  try { return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true; } catch (e) { return false; }
+}
+function ikFunnelQueue(kind, target) {
+  try {
+    var done = JSON.parse(localStorage.getItem(IK_FUNNEL_DONE) || '{}');
+    if (done[kind]) return;
+    var q = JSON.parse(localStorage.getItem(IK_FUNNEL_Q) || '[]');
+    if (q.some(function(x) { return x[0] === kind; })) return;
+    q.push([kind, ikFunnelClean(target) || 'x']);
+    localStorage.setItem(IK_FUNNEL_Q, JSON.stringify(q.slice(0, 10)));
+  } catch (e) {}
+  ikFlushFunnelEvents();
+}
+function ikFlushFunnelEvents() {
+  if (!window.IKAnalytics || !state.user || state.user.role === 'admin') return;
+  try {
+    var q = JSON.parse(localStorage.getItem(IK_FUNNEL_Q) || '[]'), rest = [];
+    var done = JSON.parse(localStorage.getItem(IK_FUNNEL_DONE) || '{}');
+    q.forEach(function(x) {
+      if (done[x[0]]) return;
+      if (IKAnalytics.track(x[0], x[1])) done[x[0]] = 1; else rest.push(x);
+    });
+    localStorage.setItem(IK_FUNNEL_Q, JSON.stringify(rest));
+    localStorage.setItem(IK_FUNNEL_DONE, JSON.stringify(done));
+    if (q.length !== rest.length) IKAnalytics.flush();
+  } catch (e) {}
+}
+(function ikFunnelInit() {
+  if (typeof window === 'undefined' || !window.addEventListener || typeof document === 'undefined' || !document.addEventListener) return;
+  try {
+    var src = ikFunnelClean(new URLSearchParams(window.location.search).get('src'));
+    if (src && !localStorage.getItem(IK_FUNNEL_SRC)) localStorage.setItem(IK_FUNNEL_SRC, src);
+    var first = localStorage.getItem(IK_FUNNEL_SRC);
+    if (first) ikFunnelQueue('src', first);
+  } catch (e) {}
+  // Android/desktop: event appinstalled. iPhone tidak punya event ini, jadi
+  // pembukaan pertama dalam mode layar penuh (standalone) dihitung terpasang.
+  window.addEventListener('appinstalled', function() { ikFunnelQueue('install', ikFunnelDevice()); });
+  if (ikFunnelStandalone()) ikFunnelQueue('install', ikFunnelDevice());
+  function notifCheck() { try { if ('Notification' in window && Notification.permission === 'granted') ikFunnelQueue('notif', ikFunnelDevice() + (ikFunnelStandalone() ? '-app' : '-web')); } catch (e) {} }
+  notifCheck();
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) notifCheck(); });
+  window.ikFunnelNotifCheck = notifCheck;
+})();
 function setAdminTab(tab,btn) {
   state.adminTab=tab;
   document.querySelectorAll('#admin-tabs .tab').forEach(b=>b.classList.remove('active'));
@@ -6505,6 +6575,7 @@ async function requestNotifPermissionFCM() {
   state.notifPermission = perm;
   if (perm === 'granted') {
     showToast('Notifikasi diaktifkan! ✓', 's');
+    try { window.ikFunnelNotifCheck && ikFunnelNotifCheck(); } catch (e) {}
     if (!_fcmMessaging) await initFCM();
     await getFCMTokenAndSave();
   } else {
