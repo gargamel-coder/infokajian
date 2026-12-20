@@ -284,6 +284,48 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-sheet-b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
 .q-sheet-b button{padding:12px 6px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:12.5px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .q-sheet-b button svg{width:20px;height:20px}
+/* Setoran (Tilawa): kata yang sedang dibaca & catatan per kata */
+.qw{border-radius:6px;transition:background .2s,color .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.qw.qw-cur{background:#D7ECFA;color:#0E4C75;box-shadow:0 0 0 2px #D7ECFA}
+.qw.qw-sus{background:#FFF1C9}
+.qw.qw-tj{background:#FFE6CC;box-shadow:inset 0 -3px 0 #F08A24}
+.qw.qw-err{background:#FDE0E0;color:#A21D1D;box-shadow:inset 0 -3px 0 #D93636}
+.q-ay.qa-skip{box-shadow:inset 0 0 0 1.5px #E8A3A3;background:#FFF7F7}
+#qt-setor.on{background:#D93636;color:#fff}
+.q-sv-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:900;width:calc(100% - 28px);max-width:392px;background:#0E2A40;color:#fff;border-radius:18px;padding:10px 10px 10px 14px;display:none;align-items:center;gap:10px;box-shadow:0 8px 26px rgba(5,20,35,.32)}
+.q-sv-bar.on{display:flex;animation:t-in .2s ease}
+.q-sv-dot{width:12px;height:12px;border-radius:50%;background:#FF5A5A;flex-shrink:0;transition:transform .08s,opacity .2s}
+.q-sv-tx{flex:1;min-width:0;font-size:13px;font-weight:700;line-height:1.35}
+.q-sv-tx small{display:block;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.72)}
+.q-sv-bar button{padding:9px 14px;border-radius:12px;background:#fff;color:#0E2A40;font-weight:800;font-size:13px;flex-shrink:0}
+#scr-quran-read.q-sv-on #qr-sc{padding-bottom:170px!important}
+.qw.qw-flash{animation:qwFlash 1.6s ease}
+@keyframes qwFlash{0%,60%{background:#FBE3A0;box-shadow:0 0 0 3px #FBE3A0}}
+.q-sv-p{font-size:13.5px;color:var(--sub);line-height:1.6;margin-top:8px}
+.q-sv-row{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--text)}
+.q-sv-row select{padding:8px 10px;border-radius:10px;border:1px solid var(--border);font-family:var(--font);font-size:13.5px;background:#fff}
+.q-sv-tj{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 12px;border-radius:14px;background:var(--ps);cursor:pointer}
+.q-sv-tj input{width:18px;height:18px;margin-top:2px;accent-color:var(--p);flex-shrink:0}
+.q-sv-tj b{font-size:13.5px;color:var(--text)}
+.q-sv-tj span{display:block;font-size:12px;color:var(--muted);line-height:1.5;margin-top:2px}
+.q-sv-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:12px}
+.q-sv-note a{color:var(--acc)}
+.q-sv-go{width:100%;margin-top:14px;padding:14px;border-radius:14px;background:var(--p);color:#fff;font-weight:800;font-size:14.5px}
+.q-sv-go:disabled{opacity:.6}
+.q-sv-go2{width:100%;margin-top:8px;padding:12px;border-radius:14px;background:var(--pl);color:var(--acc);font-weight:700;font-size:13.5px}
+.q-sv-prog{height:8px;border-radius:4px;background:var(--pl);overflow:hidden;margin-top:14px}
+.q-sv-prog i{display:block;height:100%;width:0;background:var(--p);transition:width .2s}
+.q-sv-sum{display:flex;gap:8px;margin-top:12px}
+.q-sv-sum div{flex:1;border-radius:14px;padding:10px 8px;text-align:center;background:var(--ps);font-size:11.5px;font-weight:700;color:var(--sub)}
+.q-sv-sum div b{display:block;font-size:20px;color:var(--text)}
+.q-sv-list{margin-top:12px}
+.q-sv-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 2px;border-bottom:1px solid var(--border2)}
+.q-sv-it .ar{font-family:'UthmanicHafs','Amiri',serif;font-size:22px;color:var(--ink);direction:rtl;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-sv-it .tx{flex:1;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.q-sv-it .tx b{display:block;font-size:13.5px;color:var(--text)}
+.q-sv-it .tg{font-size:10.5px;font-weight:800;border-radius:6px;padding:2px 7px;flex-shrink:0}
+.q-sv-it .tg.h{background:#FDE0E0;color:#A21D1D}
+.q-sv-it .tg.t{background:#FFE6CC;color:#9A4F00}
 @media (prefers-reduced-motion:reduce){#gnav nav,.screen.active{animation:none}#gnav.nav-ready .nav-ind,#gnav.nav-ready .nav-item,#gnav.nav-ready .nav-item span{transition:none}}
 .notif-unread-highlight{animation:notifPulse 2s ease-in-out}
 @keyframes notifPulse{0%,100%{opacity:1}50%{opacity:0.7}}
@@ -1478,6 +1520,7 @@ function showBanner() {
       <button id="qr-playall" class="hdr-action" onclick="ikQPlayAll()" aria-label="Putar murottal" title="Putar murottal" style="background:var(--pl)"><svg class="q-ic-play" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><svg class="q-ic-stop" style="width:18px;height:18px" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg></button>
     </div>
     <div class="q-tools">
+      <button id="qt-setor" class="q-chip" onclick="ikSetorOpen()" style="display:none">🎙️ Setoran</button>
       <button id="qt-ms" class="q-chip" onclick="ikQSetMode()">📖 Mushaf</button>
       <button id="qt-lt" class="q-chip on" onclick="ikQToggle('lt')">Latin</button>
       <button id="qt-tr" class="q-chip on" onclick="ikQToggle('tr')">Terjemahan</button>
@@ -1487,6 +1530,7 @@ function showBanner() {
     </div>
     <div id="qr-sc" class="screen-content" style="padding:14px 16px" onscroll="ikQOnScroll()"><div id="qr-body"></div></div>
     <div id="q-sheet" class="q-sheet" onclick="if(event.target===this)ikQSheetClose()"><div class="q-sheet-in" id="q-sheet-in"></div></div>
+    <div id="q-sv-bar" class="q-sv-bar" role="status" aria-live="polite"><span class="q-sv-dot" id="q-sv-dot"></span><div class="q-sv-tx" id="q-sv-tx">Menyiapkan mikrofon…</div><button onclick="ikSetorStop()">Selesai</button></div>
   </div>
 
   <!-- ════ SCREEN: NOTIFICATIONS ════ -->
@@ -2633,7 +2677,7 @@ function updateNotificationBadge() {
 
 function onScreenEnter(name) {
   // Simpan posisi baca Qur'an dulu, supaya kartu "Terakhir dibaca" yang digambar di layar tujuan sudah terbaru.
-  if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); }
+  if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); ikSetorStop(true); }
   if (name==='home') renderHome();
   if (name==='kajian') renderKajianList();
   if (name==='prayer') renderPrayer();
@@ -5069,7 +5113,7 @@ async function openSurah(n, ayat) {
   var gl = ikQLast(), saved = (ikQPos()[n] | 0) || (gl && gl.s === n ? gl.a | 0 : 0);
   var resumed = !parseInt(ayat, 10) && saved > 1;
   ayat = parseInt(ayat, 10) || saved || 1;
-  ikQStopAudio();
+  ikQStopAudio(); ikSetorStop(true); ikSetorClear();
   var cur = screenHistory[screenHistory.length - 1];
   ikQSheetClose(); _q.cur = null;
   // Muat lukisan surat sejak awal, paralel dengan data ayat, supaya siap saat header digambar.
@@ -5094,7 +5138,7 @@ async function openSurah(n, ayat) {
     ((res[1] && res[1].verses) || []).forEach(function (v) { arMap[v.verse_key] = String(v.text_qpc_hafs || '').trim(); pgMap[v.verse_key] = v.page_number | 0; jzMap[v.verse_key] = v.juz_number | 0; });
     _q.cur = { n: n, l: d.namaLatin, arti: d.arti, ar: d.nama, j: d.jumlahAyat, t: d.tempatTurun,
       prev: d.suratSebelumnya || null, next: d.suratSelanjutnya || null,
-      ayat: d.ayat.map(function (a) { return { a: a.nomorAyat, ar: arMap[n + ':' + a.nomorAyat] || (ikQPlain(a.teksArab) + ' ' + ikQArNum(a.nomorAyat)), pg: pgMap[n + ':' + a.nomorAyat] || 0, jz: jzMap[n + ':' + a.nomorAyat] || 0, lt: ikQPlain(a.teksLatin), tr: ikQPlain(a.teksIndonesia), au: a.audio || {} }; }) };
+      ayat: d.ayat.map(function (a) { return { a: a.nomorAyat, qp: !!arMap[n + ':' + a.nomorAyat], ar: arMap[n + ':' + a.nomorAyat] || (ikQPlain(a.teksArab) + ' ' + ikQArNum(a.nomorAyat)), pg: pgMap[n + ':' + a.nomorAyat] || 0, jz: jzMap[n + ':' + a.nomorAyat] || 0, lt: ikQPlain(a.teksLatin), tr: ikQPlain(a.teksIndonesia), au: a.audio || {} }; }) };
     document.getElementById('qr-title').textContent = d.namaLatin;
     document.getElementById('qr-sub').textContent = d.arti + ' · ' + d.jumlahAyat + ' ayat';
     // Penanda "Terakhir dibaca" = posisi saat surat ini terakhir ditutup.
@@ -5147,7 +5191,7 @@ function ikQRenderReader(scrollTo) {
         + '<button class="q-ay-act" onclick="ikQPlay(' + i + ')" aria-label="Putar ayat ' + a.a + '">' + IK_Q_PLAY + '</button>'
         + '<button class="q-ay-act q-bm-btn" onclick="ikQToggleBm(' + i + ')" aria-label="Tandai ayat ' + a.a + '">' + IK_Q_RIB + '</button>'
         + '<button class="q-ay-act" onclick="ikQShare(' + i + ')" aria-label="Bagikan ayat ' + a.a + '">' + IK_Q_SHARE + '</button></div>'
-        + '<div class="q-ay-ar">' + ikEsc(a.ar) + '</div>'
+        + '<div class="q-ay-ar">' + ikQArHtml(a) + '</div>'
         + '<div class="q-ay-lt">' + ikEsc(a.lt) + '</div><div class="q-ay-tr">' + ikEsc(a.tr) + '</div></div>');
     });
     chunk = 30; firstN = Math.max((scrollTo | 0) + 12, 20);
@@ -5162,7 +5206,7 @@ function ikQRenderReader(scrollTo) {
     groups.forEach(function (g, gi) {
       var t = g.items.map(function (i) {
         var a = c.ayat[i];
-        return (c.lastA === a.a ? lastTag : '') + '<span class="q-ms qv' + (bms[a.a] ? ' bm' : '') + '" id="qa-' + a.a + '" onclick="ikQSheet(' + i + ')">' + ikEsc(a.ar) + '</span>';
+        return (c.lastA === a.a ? lastTag : '') + '<span class="q-ms qv' + (bms[a.a] ? ' bm' : '') + '" id="qa-' + a.a + '" onclick="ikQSheet(' + i + ')">' + ikQArHtml(a) + '</span>';
       }).join(' ');
       blocks.push('<div class="q-page">' + (g.pg ? '<div class="q-page-h"><span>' + ikEsc(c.l) + '</span><span>Juz ' + g.jz + '</span></div>' : '')
         + (gi === 0 ? bsm : '') + '<div class="q-mt">' + t + '</div>' + (g.pg ? '<div class="q-page-f">' + ikQArNum(g.pg) + '</div>' : '') + '</div>');
@@ -5176,7 +5220,7 @@ function ikQRenderReader(scrollTo) {
   // Surat panjang (Al-Baqarah 286 ayat) digambar bertahap: bagian yang terlihat
   // dulu, sisanya disusulkan supaya layar tidak membeku.
   body.innerHTML = h + blocks.slice(0, firstN).join('') + (firstN < blocks.length ? '<div id="qr-more"></div>' : pn);
-  ikQMarkPlaying();
+  ikQMarkPlaying(); ikSetorReapply();
   var sc = document.getElementById('qr-sc');
   if (scrollTo > 1) {
     var t = document.getElementById('qa-' + scrollTo);
@@ -5188,7 +5232,7 @@ function ikQRenderReader(scrollTo) {
     var m = document.getElementById('qr-more'); if (!m) return;
     if (i >= blocks.length) { m.outerHTML = pn; return; }
     m.insertAdjacentHTML('beforebegin', blocks.slice(i, i + chunk).join('')); i += chunk;
-    ikQMarkPlaying();
+    ikQMarkPlaying(); ikSetorReapply();
     requestAnimationFrame(function () { setTimeout(more, 0); });
   })();
 }
@@ -5260,6 +5304,7 @@ function ikQPlay(i, force) {
   if (!force && _q.playIdx === i && _q.audio && !_q.audio.paused) { ikQStopAudio(); return; }
   var a = c.ayat[i], p = ikQPref(), url = a.au[p.qari] || a.au['05'];
   if (!url) { showToast('Audio ayat ini tidak tersedia', 'w'); return; }
+  if (ikSetorActive()) { ikSetorStop(true); showToast('Setoran dihentikan karena murottal diputar', 'i'); }
   if (!_q.audio) {
     _q.audio = new Audio(); _q.audio.preload = 'auto';
     _q.audio.addEventListener('ended', function () {
@@ -5330,6 +5375,274 @@ function ikQShare(i) {
   if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done).catch(function () { showToast('Gagal menyalin', 'e'); }); return; }
   try { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); } catch (e) { showToast('Gagal menyalin', 'e'); }
 }
+
+// ══════════════════════════════════════════
+// SETORAN BACAAN (Tilawa, github.com/yazinsai/tilawa, MIT)
+// Mendengar bacaan lewat mikrofon dan memeriksanya di perangkat: audio tidak pernah dikirim.
+// Mesin dibundel di vendor/tilawa (scripts/build-tilawa.sh), dimuat hanya saat pengguna mengetuk Setoran.
+// Model (lite ±25 MB) & referensi dari tilawa.dev/v3, disimpan di Cache API; WASM onnxruntime dari jsDelivr.
+// ══════════════════════════════════════════
+var IK_SETOR_JS = '/vendor/tilawa/tilawa-web-2.5.1.min.js';
+var IK_SETOR_WASM = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/';
+var IK_SETOR_MB = 31;
+// Teks Tilawa (Tanzil) memisah "لَوْ مَا"/"مَا لِيَ" jadi 2 kata, mushaf QPC 1 kata: kata ke-m dan m+1 Tilawa = kata ke-m mushaf.
+var IK_SETOR_MERGE = { '15:7': 1, '27:20': 4, '36:22': 1 };
+var IK_SETOR_LBL = { wrong_word: ['Kata keliru', 'h'], omitted_word: ['Kata terlewat', 'h'], added_word: ['Ada kata tambahan', 'h'], skipped_passage: ['Bagian terlewat', 'h'],
+  short_vowel: ['Harakat', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
+var IK_SETOR_MK = /^[\u0660-\u0669\u06F0-\u06F9\u06D6-\u06DE\u06E90-9]+$/; // nomor ayat, ۞, ۩, tanda waqaf yang berdiri sendiri
+var IK_SETOR_PREF = 'ik_setor';
+var _sv = { T: null, loading: null, ses: null, view: null, mic: null, marks: {}, curW: null, curKey: '', n: 0, from: 1, ayah: 0, maxA: 0, tj: false };
+function ikSetorLbl(c) { return IK_SETOR_LBL[c] || (/^consonant_/.test(c) ? ['Makhraj huruf', 't'] : ['Catatan', 'h']); }
+function ikSetorPref() { try { var p = JSON.parse(localStorage.getItem(IK_SETOR_PREF) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
+function ikSetorSavePref(p) { try { localStorage.setItem(IK_SETOR_PREF, JSON.stringify(p)); } catch (e) {} }
+function ikSetorSupported() {
+  return typeof WebAssembly === 'object' && typeof AudioWorkletNode === 'function' && window.isSecureContext !== false
+    && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+}
+function ikSetorActive() { return !!_sv.ses; }
+// Teks Arab ayat per kata (span .qw) supaya kata yang dibaca bisa disorot. Teks cadangan (bukan QPC) tidak dipecah.
+function ikQArHtml(a) {
+  if (!a.qp) return ikEsc(a.ar);
+  var j = 0;
+  return String(a.ar).split(/\s+/).filter(Boolean).map(function (t) {
+    if (IK_SETOR_MK.test(t)) return ikEsc(t);
+    j++; return '<span class="qw" id="qw-' + a.a + '-' + j + '">' + ikEsc(t) + '</span>';
+  }).join(' ');
+}
+function ikSetorEl(w) {
+  if (!w || w.surah !== _sv.n) return null;
+  var m = IK_SETOR_MERGE[w.surah + ':' + w.ayah], k = w.word;
+  if (m && k > m) k--;
+  return document.getElementById('qw-' + w.ayah + '-' + k);
+}
+
+function ikSetorOpen() {
+  if (_sv.ses) { ikSetorStop(); return; }
+  var c = _q.cur, el = document.getElementById('q-sheet'), inn = document.getElementById('q-sheet-in'); if (!c || !el || !inn) return;
+  if (!ikSetorSupported()) { showToast('Browser ini belum mendukung setoran lewat mikrofon', 'w'); return; }
+  ikQSheetClose();
+  var p = ikSetorPref(), from = _q.visA || 1, opts = '';
+  if (from > c.ayat.length) from = 1;
+  for (var i = 1; i <= c.ayat.length; i++) opts += '<option value="' + i + '"' + (i === from ? ' selected' : '') + '>Ayat ' + i + '</option>';
+  var ready = !!(_sv.T || p.dl);
+  inn.innerHTML = '<div class="q-sheet-grip"></div><div class="q-sheet-t">🎙️ Setoran bacaan · ' + ikEsc(c.l) + '</div>'
+    + '<div class="q-sv-p">Baca dengan suara jelas seperti setoran ke guru. Kata yang sedang kamu baca akan menyala, kata yang keliru atau terlewat ditandai merah.</div>'
+    + '<div class="q-sv-row">Mulai dari <select id="q-sv-from" aria-label="Mulai dari ayat">' + opts + '</select><span style="font-weight:600;color:var(--muted)">sampai akhir surat</span></div>'
+    + '<label class="q-sv-tj"><input type="checkbox" id="q-sv-tj"' + (p.tj ? ' checked' : '') + '><div><b>Cek tajwid juga (latihan)</b><span>Harakat, tasydid, panjang mad, ghunnah, tebal-tipis huruf. Masih bisa keliru, jadi tetap setorkan ke guru.</span></div></label>'
+    + (ready ? '' : '<div class="q-sv-note">Pertama kali perlu unduh sekitar ' + IK_SETOR_MB + ' MB, sekali saja. Sebaiknya pakai Wi-Fi.</div>')
+    + '<div class="q-sv-note">🔒 Suaramu diproses di HP ini saja: tidak direkam dan tidak dikirim ke mana pun. Mesin pemeriksa: <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">Tilawa</a>, riwayat Hafs.</div>'
+    + '<div class="q-sv-prog" id="q-sv-prog" style="display:none"><i id="q-sv-pi"></i></div>'
+    + '<button class="q-sv-go" id="q-sv-go" onclick="ikSetorGo()">' + (ready ? '🎙️ Mulai setoran' : '⬇️ Unduh &amp; siapkan') + '</button>';
+  el.classList.add('open');
+}
+function ikSetorBtn(txt, dis) { var b = document.getElementById('q-sv-go'); if (b) { b.disabled = !!dis; b.textContent = txt; } }
+function ikSetorGo() {
+  var tjEl = document.getElementById('q-sv-tj'), frEl = document.getElementById('q-sv-from');
+  var p = ikSetorPref(); p.tj = !!(tjEl && tjEl.checked); ikSetorSavePref(p);
+  var from = frEl ? (parseInt(frEl.value, 10) || 1) : 1;
+  if (_sv.T || p.dl) {
+    // Mikrofon disiapkan langsung di dalam ketukan (syarat iOS Safari), baru mesin dimuat dari cache.
+    var prep; try { prep = ikSetorPrepareMic(); } catch (e) { ikSetorMicErr(e); return; }
+    ikSetorBtn('Menyiapkan…', true);
+    ikSetorLoad().then(function () { return ikSetorStart(from, p.tj, prep); }).catch(function (e) { prep.release(); ikSetorFail(e); });
+  } else {
+    ikSetorBtn('Mengunduh…', true);
+    ikSetorLoad().then(function () {
+      ikSetorBtn('🎙️ Mulai setoran', false);
+      var pr = document.getElementById('q-sv-prog'); if (pr) pr.style.display = 'none';
+      showToast('Siap. Ketuk "Mulai setoran"', 's');
+    }).catch(ikSetorFail);
+  }
+}
+function ikSetorPrepareMic() {
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { var er = new Error('Mikrofon tidak tersedia'); er.reason = 'unavailable'; throw er; }
+  var ctx = new AC(); try { ctx.resume().catch(function () {}); } catch (e) {}
+  var st = navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  st.catch(function () {});
+  var done = false;
+  return { context: ctx, stream: st, release: function () {
+    if (done) return; done = true;
+    st.then(function (s) { s.getTracks().forEach(function (t) { t.stop(); }); }, function () {});
+    try { ctx.close().catch(function () {}); } catch (e) {}
+  } };
+}
+function ikSetorLoad() {
+  if (_sv.T) return Promise.resolve(_sv.T);
+  if (_sv.loading) return _sv.loading;
+  var pr = document.getElementById('q-sv-prog'); if (pr) pr.style.display = '';
+  var st = { model: 0, reference: 0, warmup: 0 }, W = { model: 0.8, reference: 0.12, warmup: 0.08 };
+  _sv.loading = import(IK_SETOR_JS).then(function (m) {
+    return m.createTilawa({ telemetry: false, tier: 'lite', wasmPaths: IK_SETOR_WASM, onProgress: function (e) {
+      st[e.stage] = e.fraction || 0;
+      var pi = document.getElementById('q-sv-pi'); if (pi) pi.style.width = Math.round((st.model * W.model + st.reference * W.reference + st.warmup * W.warmup) * 100) + '%';
+      if (e.stage === 'model' && !e.fromCache && e.total > 0 && e.fraction < 1) ikSetorBtn('Mengunduh… ' + Math.round(e.loaded / 1048576) + ' / ' + Math.round(e.total / 1048576) + ' MB', true);
+    } });
+  }).then(function (T) { _sv.T = T; var p = ikSetorPref(); p.dl = 1; ikSetorSavePref(p); return T; });
+  _sv.loading.catch(function () { _sv.loading = null; });
+  return _sv.loading;
+}
+function ikSetorFail(e) {
+  try { console.warn('setoran:', e); } catch (x) {}
+  if (e && e.reason) { ikSetorMicErr(e); return; }
+  showToast('Gagal menyiapkan setoran. Periksa koneksi lalu coba lagi.', 'e', 4500);
+  var pr = document.getElementById('q-sv-prog'); if (pr) pr.style.display = 'none';
+  ikSetorBtn(_sv.T || ikSetorPref().dl ? '🎙️ Mulai setoran' : '⬇️ Unduh & siapkan', false);
+}
+function ikSetorMicErr(e) {
+  var r = e && e.reason;
+  showToast(r === 'denied' ? 'Izin mikrofon ditolak. Izinkan mikrofon untuk infokajian.app di pengaturan browser.'
+    : r === 'insecure-context' ? 'Mikrofon butuh koneksi aman (https).' : 'Mikrofon tidak tersedia di perangkat ini.', 'e', 5500);
+  ikSetorBtn('🎙️ Mulai setoran', false);
+}
+async function ikSetorStart(from, tj, prep) {
+  var c = _q.cur, T = _sv.T;
+  if (!c || !T || screenHistory[screenHistory.length - 1] !== 'quran-read') { prep.release(); return; }
+  ikQStopAudio(); ikQSheetClose(); ikSetorClear();
+  _sv.n = c.n; _sv.from = from; _sv.tj = !!tj; _sv.ayah = 0; _sv.maxA = 0;
+  var ses = T.startMemorization({ surah: c.n, fromAyah: from, toAyah: c.ayat.length }, { pronunciation: !!tj, confirm: { after: 'next-word' } });
+  _sv.ses = ses; _sv.view = ses;
+  ses.subscribe(function (e) { ikSetorEv(e, ses); });
+  ikSetorBar(true);
+  var t = document.getElementById('qa-' + from), sc = document.getElementById('qr-sc');
+  if (t && sc) { try { sc.scrollTo({ top: sc.scrollTop + t.getBoundingClientRect().top - sc.getBoundingClientRect().top - 6, behavior: 'smooth' }); } catch (x) {} }
+  var mic;
+  try {
+    mic = await T.listen(ses, { prepared: prep, onLevel: ikSetorLevel, onError: function (e) {
+      if (e && e.name === 'SessionEndedError') return;
+      try { console.warn('setoran:', e); } catch (x) {}
+      if (_sv.ses === ses) { showToast('Pemeriksaan terhenti. Coba mulai lagi.', 'e'); ikSetorStop(); }
+    } });
+  } catch (e) {
+    if (_sv.ses === ses) { _sv.ses = null; _sv.view = null; try { ses.dispose(); } catch (x) {} ikSetorBar(false); }
+    ikSetorMicErr(e); return;
+  }
+  if (_sv.ses !== ses) { mic.stop().catch(function () {}); return; } // sudah dihentikan selagi mikrofon dibuka
+  _sv.mic = mic;
+}
+function ikSetorEv(e, ses) {
+  if (ses !== _sv.view) return;
+  if (e.type === 'position') {
+    if (e.state === 'locked' && e.observed && e.observed[0]) {
+      var w = e.observed[0].word; if (!w || w.surah !== _sv.n) return;
+      var key = w.ayah + ':' + w.word;
+      if (key !== _sv.curKey && _sv.ses === ses) { _sv.curKey = key; _sv.curW = w; ikSetorMarkCur(true); }
+      if (w.ayah > _sv.maxA) _sv.maxA = w.ayah;
+      if (w.ayah !== _sv.ayah) { _sv.ayah = w.ayah; ikSetorBarTx(); }
+    } else if (e.state === 'lost' && _sv.ses === ses) ikSetorBarTx('Mencari posisi bacaan…');
+  } else if (e.type === 'checker' && e.location) {
+    var old = _sv.marks[e.id];
+    if (e.state === 'resolved' || e.state === 'uncertain') delete _sv.marks[e.id]; else _sv.marks[e.id] = e;
+    if (old) ikSetorPaint(ikSetorEl(old.location));
+    ikSetorPaint(ikSetorEl(e.location));
+    ikSetorBarTx();
+  }
+}
+function ikSetorPaint(el) {
+  if (!el) return;
+  var err = false, tj = false, sus = false;
+  Object.keys(_sv.marks).forEach(function (k) {
+    var m = _sv.marks[k]; if (ikSetorEl(m.location) !== el) return;
+    var kind = ikSetorLbl(m.errorClass)[1];
+    if (m.state === 'confirmed') { if (kind === 'h') err = true; else tj = true; }
+    else if (m.state === 'suspected' && kind === 'h') sus = true;
+  });
+  el.classList.toggle('qw-err', err);
+  el.classList.toggle('qw-tj', tj && !err);
+  el.classList.toggle('qw-sus', sus && !err && !tj);
+}
+function ikSetorReapply() {
+  if (!_sv.view) return;
+  Object.keys(_sv.marks).forEach(function (k) { ikSetorPaint(ikSetorEl(_sv.marks[k].location)); });
+  if (_sv.ses) ikSetorMarkCur(false);
+}
+function ikSetorMarkCur(scroll) {
+  var prev = document.querySelector('#qr-body .qw.qw-cur'), el = _sv.curW ? ikSetorEl(_sv.curW) : null;
+  if (prev && prev !== el) prev.classList.remove('qw-cur');
+  if (!el) return;
+  el.classList.add('qw-cur');
+  if (!scroll) return;
+  var sc = document.getElementById('qr-sc'); if (!sc) return;
+  var r = el.getBoundingClientRect(), s = sc.getBoundingClientRect();
+  if (r.top < s.top + 10 || r.bottom > s.bottom - 120) { try { sc.scrollTo({ top: sc.scrollTop + r.top - s.top - s.height * 0.3, behavior: 'smooth' }); } catch (x) {} }
+}
+function ikSetorCounts() {
+  var h = 0, t = 0;
+  Object.keys(_sv.marks).forEach(function (k) { var m = _sv.marks[k]; if (m.state !== 'confirmed') return; if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
+  return { h: h, t: t };
+}
+function ikSetorBarTx(msg) {
+  var tx = document.getElementById('q-sv-tx'); if (!tx || !_sv.ses) return;
+  var c = ikSetorCounts(), sub = (c.h || c.t) ? c.h + ' catatan hafalan' + (_sv.tj ? ' · ' + c.t + ' tajwid' : '') : 'Belum ada catatan';
+  tx.innerHTML = ikEsc(msg || (_sv.ayah ? 'Mendengarkan · Ayat ' + _sv.ayah : 'Silakan mulai membaca…')) + '<small>' + ikEsc(sub) + '</small>';
+}
+function ikSetorLevel(db) {
+  var d = document.getElementById('q-sv-dot'); if (!d) return;
+  var k = Math.max(0, Math.min(1, (db + 60) / 45));
+  d.style.transform = 'scale(' + (1 + k * 0.9).toFixed(2) + ')'; d.style.opacity = (0.55 + k * 0.45).toFixed(2);
+}
+function ikSetorBar(on) {
+  var b = document.getElementById('q-sv-bar'), scr = document.getElementById('scr-quran-read'), chip = document.getElementById('qt-setor');
+  if (b) b.classList.toggle('on', !!on);
+  if (scr) scr.classList.toggle('q-sv-on', !!on);
+  if (chip) { chip.classList.toggle('on', !!on); chip.textContent = on ? '⏹ Selesai setoran' : '🎙️ Setoran'; }
+  if (on) ikSetorBarTx();
+}
+// silent: berhenti tanpa ringkasan (pindah layar/surat). Tanpa silent: tampilkan hasil setoran.
+function ikSetorStop(silent) {
+  var ses = _sv.ses, mic = _sv.mic; if (!ses) return;
+  _sv.ses = null; _sv.mic = null;
+  ikSetorBar(false);
+  var cur = document.querySelector('#qr-body .qw.qw-cur'); if (cur) cur.classList.remove('qw-cur');
+  _sv.curW = null; _sv.curKey = '';
+  if (silent) {
+    _sv.view = null;
+    (mic ? mic.stop() : Promise.resolve()).catch(function () {}).then(function () { try { ses.dispose(); } catch (e) {} });
+    return;
+  }
+  showToast('Menyimpulkan hasil…', 'i', 1500);
+  (mic ? mic.stop() : ses.end()).catch(function () {}).then(function () {
+    if (_sv.view !== ses) { try { ses.dispose(); } catch (e) {} return; }
+    var list = []; try { list = ses.mistakes().slice(); } catch (e) {}
+    try { ses.dispose(); } catch (e) {}
+    _sv.marks = {}; list.forEach(function (m) { _sv.marks[m.id] = m; });
+    document.querySelectorAll('#qr-body .qw.qw-sus,#qr-body .qw.qw-err,#qr-body .qw.qw-tj').forEach(function (e) { e.classList.remove('qw-sus', 'qw-err', 'qw-tj'); });
+    ikSetorReapply();
+    if (screenHistory[screenHistory.length - 1] === 'quran-read') ikSetorSummary(list);
+  });
+}
+function ikSetorClear() {
+  _sv.view = null; _sv.marks = {};
+  document.querySelectorAll('#qr-body .qw.qw-sus,#qr-body .qw.qw-err,#qr-body .qw.qw-tj,#qr-body .qw.qw-cur').forEach(function (e) { e.classList.remove('qw-sus', 'qw-err', 'qw-tj', 'qw-cur'); });
+}
+function ikSetorSummary(list) {
+  var c = _q.cur, el = document.getElementById('q-sheet'), inn = document.getElementById('q-sheet-in'); if (!c || !el || !inn) return;
+  list = list.filter(function (m) { return m.location && m.location.surah === c.n; }).sort(function (a, b) { return (a.location.ayah - b.location.ayah) || (a.location.word - b.location.word); });
+  var h = 0, t = 0; list.forEach(function (m) { if (ikSetorLbl(m.errorClass)[1] === 'h') h++; else t++; });
+  var heard = _sv.maxA >= _sv.from, rng = !heard ? '–' : _sv.maxA > _sv.from ? _sv.from + '–' + _sv.maxA : String(_sv.from);
+  var rows = list.map(function (m) {
+    var L = ikSetorLbl(m.errorClass), w = ikSetorEl(m.location), wt = w ? w.textContent : '';
+    return '<button class="q-sv-it" onclick="ikSetorGoto(' + (m.location.ayah | 0) + ',' + (m.location.word | 0) + ')"><span class="tg ' + L[1] + '">' + (L[1] === 'h' ? 'Hafalan' : 'Tajwid') + '</span>'
+      + '<span class="tx"><b>' + ikEsc(L[0]) + '</b>Ayat ' + (m.location.ayah | 0) + ' · kata ke-' + (m.location.word | 0) + '</span><span class="ar">' + ikEsc(wt) + '</span></button>';
+  }).join('');
+  var msg = !heard ? '<div class="q-sv-p" style="text-align:center;margin-top:14px">Bacaan belum terdengar. Pastikan mikrofon tidak tertutup, lalu baca sedikit lebih keras.</div>'
+    : !list.length ? '<div class="q-sv-p" style="text-align:center;margin-top:14px">MasyaAllah, tidak ada catatan. Semoga Allah mudahkan dan jaga hafalanmu. 🤲</div>' : '';
+  inn.innerHTML = '<div class="q-sheet-grip"></div><div class="q-sheet-t">Hasil setoran · ' + ikEsc(c.l) + '</div>'
+    + '<div class="q-sv-sum"><div><b>' + rng + '</b>ayat dibaca</div><div><b>' + h + '</b>catatan hafalan</div>' + (_sv.tj ? '<div><b>' + t + '</b>catatan tajwid</div>' : '') + '</div>'
+    + msg + (rows ? '<div class="q-sv-list">' + rows + '</div>' : '')
+    + (_sv.tj && heard ? '<div class="q-sv-note">Catatan tajwid masih mode latihan dan bisa keliru. Pastikan ke guru ngaji.</div>' : '')
+    + '<button class="q-sv-go" onclick="ikSetorOpen()">🎙️ Ulangi setoran</button><button class="q-sv-go2" onclick="ikQSheetClose()">Tutup</button>';
+  el.classList.add('open');
+}
+function ikSetorGoto(ayah, word) {
+  ikQSheetClose();
+  var el = ikSetorEl({ surah: _sv.n, ayah: ayah, word: word }) || document.getElementById('qa-' + ayah), sc = document.getElementById('qr-sc');
+  if (!el || !sc) return;
+  try { sc.scrollTo({ top: sc.scrollTop + el.getBoundingClientRect().top - sc.getBoundingClientRect().top - sc.clientHeight * 0.3, behavior: 'smooth' }); } catch (x) {}
+  if (el.classList.contains('qw')) { el.classList.remove('qw-flash'); void el.offsetWidth; el.classList.add('qw-flash'); }
+}
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && _sv.ses) ikSetorStop(); });
+(function () { var b = document.getElementById('qt-setor'); if (b && ikSetorSupported()) b.style.display = ''; })();
 
 function ikEsc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }

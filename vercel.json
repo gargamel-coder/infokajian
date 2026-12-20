@@ -1,23 +1,56 @@
 {
   "rewrites": [
-    { "source": "/pasang", "destination": "/pasang.html" },
-    { "source": "/kajian/:id", "destination": "/api/halaman?jenis=kajian&id=:id" },
-    { "source": "/ustadz/:id", "destination": "/api/halaman?jenis=ustadz&id=:id" },
-    { "source": "/masjid/:id", "destination": "/api/halaman?jenis=masjid&id=:id" },
-    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
+    {
+      "source": "/pasang",
+      "destination": "/pasang.html"
+    },
+    {
+      "source": "/kajian/:id",
+      "destination": "/api/halaman?jenis=kajian&id=:id"
+    },
+    {
+      "source": "/ustadz/:id",
+      "destination": "/api/halaman?jenis=ustadz&id=:id"
+    },
+    {
+      "source": "/masjid/:id",
+      "destination": "/api/halaman?jenis=masjid&id=:id"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    }
   ],
   "headers": [
     {
       "source": "/firebase-messaging-sw.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
-        { "key": "Service-Worker-Allowed", "value": "/" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
       ]
     },
     {
       "source": "/img/og/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400, s-maxage=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, s-maxage=604800"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/tilawa/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]
