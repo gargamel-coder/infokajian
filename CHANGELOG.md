@@ -2,6 +2,23 @@
 
 ---
 
+## v1.10.0 — Jurnal: Cari Surat Pakai Nama & Ilustrasi Tiap Surat
+> Diperbarui dari v1.9.0 (Desember 2026)
+
+### 📖 Jurnal: sisipkan ayat lebih mudah
+- Tombol **Ayat** (ikon mushaf) kini berada paling depan di toolbar editor catatan.
+- Kolom surat menerima **nama surat**, tidak perlu hafal nomor. Saran muncul saat mengetik (nomor, nama Latin, arti, nama Arab), bisa dipilih dengan klik atau panah + Enter.
+- Pencarian toleran ejaan lokal: "baqoroh", "yaasiin", "thoha", "ikhlash", "ar rohman", "al kahfi", juga arti ("sapi" → Al-Baqarah) dan nomor ("18").
+- Kolom ayat dipisah: "Ayat" dan "Sampai ayat (opsional)", maksimal 10 ayat. Format lama "2:255" / "2:1-5" tetap bisa.
+- Validasi jumlah ayat per surat dengan pesan berbahasa Indonesia.
+
+### 🎨 Pembaca Al-Qur'an: ilustrasi sesuai nama/isi surat
+- Header surat yang tadinya biru polos berbintang kini berupa ilustrasi SVG untuk ke-114 surat (`quran-ilustrasi.js`, digambar kode, tanpa file gambar tambahan), lengkap dengan keterangan singkat.
+- Kaidah yang dijaga: tidak ada makhluk bernyawa (manusia/hewan), tidak ada wajah, tidak ada teks ayat sebagai hiasan. Surat bernama hewan digambarkan lewat simbol (mis. Al-Baqarah → Ka'bah/kiblat, An-Nahl → sarang madu, Al-'Ankabut → jaring saja, Al-Fil → Ka'bah di malam hari).
+- Rujukan ayat di keterangan hanya dicantumkan bila gambarnya memang merujuk ayat itu.
+
+---
+
 ## v1.9.0 — Siap Dipromosikan: SEO, Pratinjau Link & Halaman /pasang
 > Diperbarui dari v1.8.0 (Desember 2026)
 

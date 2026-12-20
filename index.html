@@ -106,6 +106,8 @@ if (location.protocol === 'file:') {
 <!-- Firebase Messaging SDK (diperlukan untuk FCM push notifications) -->
 <script defer src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"
   onload="_onFbLoad()" onerror="_onFbLoad()"></script>
+<!-- Ilustrasi kepala surat Al-Qur'an (SVG dari kode, tanpa makhluk bernyawa) -->
+<script defer src="/quran-ilustrasi.js"></script>
 <style>
 @font-face{
   font-family:'More Sugar';
@@ -216,6 +218,13 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-info-ar{font-family:'UthmanicHafs','Amiri',serif;font-size:34px;line-height:1.5}
 .q-info-l{font-size:18px;font-weight:800;margin-top:2px}
 .q-info-m{font-size:12.5px;color:rgba(255,255,255,.85);margin-top:4px;font-weight:600}
+.q-info.has-ill{background:#0B1D33;padding:96px 16px 14px;min-height:214px}
+.q-ill{position:absolute;inset:0;pointer-events:none}
+.q-ill svg{width:100%;height:100%;display:block}
+.q-info.has-ill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,26,0) 30%,rgba(5,14,26,.55) 62%,rgba(5,14,26,.82) 100%);pointer-events:none}
+.q-info-tx{position:relative;z-index:1}
+.q-info.has-ill .q-info-ar,.q-info.has-ill .q-info-l{text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.q-ill-cap{font-size:11px;color:rgba(255,255,255,.72);margin-top:6px;font-weight:500;font-style:italic}
 .q-bsm{font-family:'UthmanicHafs','Amiri',serif;font-size:27px;text-align:center;color:var(--ink);margin:4px 0 8px;line-height:2.1}
 .q-ay{padding:12px 8px 16px;margin:0 -8px;border-bottom:1px solid var(--border2);border-radius:16px;transition:background .3s,box-shadow .3s}
 .q-ay-top{display:flex;align-items:center;gap:4px;background:var(--ps);border-radius:12px;padding:5px 6px;transition:background .25s}
@@ -867,6 +876,17 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 .nt-sl small{font-size:11.5px;color:var(--muted)}
 
 .nt-ay-in{width:100%;min-height:78px;resize:vertical;margin-bottom:8px}
+.nt-b-ayat{color:var(--acc);background:var(--pl);gap:5px;font-size:13px}
+.nt-b-ayat svg{width:18px;height:18px}
+.nt-ss{display:none;margin-top:6px;border:1px solid var(--border);border-radius:12px;max-height:228px;overflow-y:auto;background:#fff}
+.nt-ss.on{display:block}
+.nt-ss button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border:0;border-bottom:1px solid var(--border);background:none;text-align:left;cursor:pointer;font:inherit;color:var(--text)}
+.nt-ss button:last-child{border-bottom:0}
+.nt-ss button:active,.nt-ss button.sel{background:var(--pl)}
+.nt-ss .n{min-width:28px;height:28px;border-radius:8px;background:var(--pl);color:var(--acc);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.nt-ss .t{flex:1;min-width:0}.nt-ss .t b{display:block;font-size:14px}.nt-ss .t span{display:block;font-size:12px;color:var(--muted)}
+.nt-ss .a{font-family:'UthmanicHafs','Amiri',serif;font-size:19px;color:var(--acc)}
+.nt-ss-empty{padding:12px;font-size:13px;color:var(--muted)}
 @media (max-width:360px){.nt-b{min-width:36px;padding:0 6px}.nt-title{font-size:21px}}
 @media print{#gnav,.nt-top,.nt-bar{display:none!important}}
 
@@ -1733,6 +1753,8 @@ function showBanner() {
     <div id="nt-pal-highlight" class="nt-pal"></div>
     <div id="nt-pal-color" class="nt-pal"></div>
     <div class="nt-bar-row">
+      <div class="nt-b nt-b-ayat" onclick="ntOpenAyat()" title="Sisipkan Ayat/Hadits" aria-label="Sisipkan ayat atau hadits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C9.9 4.7 7 4.4 3.6 5v8.6c3.4-.6 6.3-.3 8.4 1.2 2.1-1.5 5-1.8 8.4-1.2V5c-3.4-.6-6.3-.3-8.4 1.2z"/><path d="M12 6.2v8.6"/><path d="M7 16.6 17.5 21.5M17 16.6 6.5 21.5"/></svg><span>Ayat</span></div>
+      <div class="nt-sep"></div>
       <div class="nt-b" onclick="ntCmd('bold')" title="Tebal (Bold)"><b>B</b></div>
       <div class="nt-b" onclick="ntCmd('italic')" title="Miring (Italic)"><i>i</i></div>
       <div class="nt-b" onclick="ntCmd('underline')" title="Garis bawah"><u>U</u></div>
@@ -1750,7 +1772,6 @@ function showBanner() {
       <div class="nt-b" onclick="ntInsertCode()" title="Kode">&lt;/&gt;</div>
       <div class="nt-b" onclick="ntInsertDivider()" title="Garis pemisah">—</div>
       <div class="nt-sep"></div>
-      <div class="nt-b" onclick="ntOpenAyat()" title="Tempel Ayat/Hadits">☪</div>
       <div class="nt-b" onclick="ntOpenSlashFromBtn()" title="Lainnya (/)">/</div>
     </div>
   </div>
@@ -1796,7 +1817,11 @@ function showBanner() {
       <button id="ayat-tab-manual" class="tab" onclick="ntAyatTab('manual')" style="flex:1;text-align:center;background:var(--pl)">Tulis Manual</button>
     </div>
     <div id="ayat-quran-panel">
-      <div class="field"><label class="lbl">Surat : Ayat (contoh: 2:255 atau 2:1-5)</label><input id="ayat-ref" class="inp" placeholder="2:255" type="text" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" onfocus="ntKeepFieldVisible(this)"/></div>
+      <div class="field"><label class="lbl">Surat</label><input id="ayat-ref" class="inp" placeholder="Ketik nama surat, mis. Yasin atau Al-Kahfi" type="text" inputmode="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" oninput="ntAyatSuratInput()" onfocus="ntKeepFieldVisible(this);if(!_ntAyatSurat)ntAyatSuratInput()" onkeydown="ntAyatSuratKey(event)"/><div id="ayat-surat-list" class="nt-ss"></div></div>
+      <div style="display:flex;gap:10px">
+        <div class="field" style="flex:1"><label class="lbl" id="ayat-a1-lbl">Ayat</label><input id="ayat-a1" class="inp" placeholder="mis. 255" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" onfocus="ntKeepFieldVisible(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();ntFetchAyat();}"/></div>
+        <div class="field" style="flex:1"><label class="lbl">Sampai ayat (opsional)</label><input id="ayat-a2" class="inp" placeholder="mis. 257" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" onfocus="ntKeepFieldVisible(this)" onkeydown="if(event.key==='Enter'){event.preventDefault();ntFetchAyat();}"/></div>
+      </div>
       <button class="btn btn-o" style="margin-bottom:10px" onclick="ntFetchAyat()">Ambil Ayat</button>
       <div id="ayat-preview" style="font-size:13px;color:var(--muted);min-height:20px"></div>
     </div>
@@ -5084,7 +5109,12 @@ function ikQRenderReader(scrollTo) {
   var mushaf = ikQPref().m === 'mushaf', bms = {};
   ikQBms().forEach(function (x) { if (x.s === c.n) bms[x.a] = 1; });
   var lastTag = '<span class="q-lasttag">' + IK_Q_RIB.replace('<svg ', '<svg style="width:11px;height:11px" ') + 'Terakhir dibaca</span>';
-  var h = '<div class="q-info"><div class="ornament-bg" style="opacity:.06"></div><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div></div>';
+  // Kepala surat: ilustrasi sesuai nama/isi surat (quran-ilustrasi.js).
+  // Bila berkas belum termuat, tetap tampil latar biru seperti sebelumnya.
+  var ill = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(c.n)) || '';
+  var h = '<div class="q-info' + (ill ? ' has-ill' : '') + '">' + (ill ? '<div class="q-ill">' + ill + '</div>' : '<div class="ornament-bg" style="opacity:.06"></div>')
+    + '<div class="q-info-tx"><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div>'
+    + (ill ? '<div class="q-ill-cap">Ilustrasi: ' + ikEsc(IKQuranIlustrasi.caption(c.n)) + '</div>' : '') + '</div></div>';
   var bsm = (c.n !== 1 && c.n !== 9) ? '<div class="q-bsm">' + IK_Q_BSM + '</div>' : '';
   // blocks = potongan HTML yang digambar bertahap; at[i] = blok tempat ayat ke-i berada
   var blocks = [], at = [], chunk, firstN;
@@ -7775,7 +7805,7 @@ var NT_SLASH_ITEMS = [
   {k:'code', ic:'<>', label:'Kode', desc:'Blok kode monospace', run:function(){ ntInsertCode(); }},
   {k:'divider', ic:'—', label:'Pemisah', desc:'Garis pemisah bagian', run:function(){ ntInsertDivider(); }},
   {k:'callout', ic:'💡', label:'Catatan Penting', desc:'Kotak sorotan', run:function(){ ntInsertCallout(); }},
-  {k:'ayat', ic:'☪', label:'Ayat / Hadits', desc:'Tempel dari Al-Quran atau tulis manual', run:function(){ ntOpenAyat(); }},
+  {k:'ayat', ic:'📖', label:'Ayat / Hadits', desc:'Tempel dari Al-Quran atau tulis manual', run:function(){ ntOpenAyat(); }},
 ];
 function ntInsertCallout(){
   ntFocusBody();
@@ -7897,6 +7927,12 @@ function ntOpenAyat(){
   _ntAyatRange = r && body.contains(r.commonAncestorContainer) ? r.cloneRange() :
     (_ntSavedRange && body.contains(_ntSavedRange.commonAncestorContainer) ? _ntSavedRange.cloneRange() : null);
   document.getElementById('ayat-ref').value = '';
+  document.getElementById('ayat-a1').value = '';
+  document.getElementById('ayat-a2').value = '';
+  document.getElementById('ayat-a1-lbl').textContent = 'Ayat';
+  _ntAyatSurat = null; _ntAyatData = null;
+  ntAyatSuratHide();
+  if (typeof ikQLoadList === 'function') ikQLoadList().catch(function(){});
   document.getElementById('ayat-preview').innerHTML = '';
   document.getElementById('ayat-m-ar').value = '';
   document.getElementById('ayat-m-tr').value = '';
@@ -7914,7 +7950,81 @@ function ntAyatTab(which){
   document.getElementById('ayat-quran-panel').style.display = which==='quran' ? 'block' : 'none';
   document.getElementById('ayat-manual-panel').style.display = which==='manual' ? 'block' : 'none';
 }
-var _ntAyatData = null;
+var _ntAyatData = null, _ntAyatSurat = null, _ntAyatSel = 0;
+/* Cari surat berdasarkan nama Latin, arti, atau nomor. Toleran ejaan:
+   "al kahfi", "kahf", "yaasiin", "sapi" (arti Al-Baqarah) semua ketemu. */
+function ntAyatKey(s){
+  return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/(.)\1+/g,'$1')
+    .replace(/q/g,'k').replace(/th/g,'t').replace(/sy|sh|ts/g,'s').replace(/dz|dh|zh/g,'z').replace(/kh/g,'h').replace(/gh/g,'g').replace(/[aiu]+$/,'');
+}
+function ntAyatStrip(k){ return k.replace(/^(al|an|ar|as|at|ad|az)/,''); }
+// Kerangka konsonan: 'baqoroh' dan 'Al-Baqarah' sama-sama jadi 'bkrh'.
+function ntAyatSkel(k){ return k.replace(/[aiueo]/g,'').replace(/(.)\1+/g,'$1'); }
+function ntAyatSuratMeta(n){ return (_q.list||[]).find(function(s){ return s.n===n; }) || null; }
+function ntAyatSuratCari(q){
+  var list = _q.list || [];
+  q = String(q||'').trim(); if (!q || !list.length) return [];
+  if (/^\d{1,3}$/.test(q)) { var x = ntAyatSuratMeta(parseInt(q,10)); return x ? [x] : []; }
+  var k = ntAyatKey(q), ks = ntAyatStrip(k); if (!k) return [];
+  var out = [];
+  list.forEach(function(s){
+    var nk = ntAyatKey(s.l), ns = ntAyatStrip(nk), ak = ntAyatKey(s.arti), sc = 0;
+    if (nk === k || ns === k || (ks.length >= 3 && ns === ks)) sc = 100;
+    else if (nk.indexOf(k) === 0 || ns.indexOf(k) === 0 || (ks.length >= 3 && ns.indexOf(ks) === 0)) sc = 80;
+    else if (nk.indexOf(k) > -1 || (ks.length >= 3 && nk.indexOf(ks) > -1) || (ns.length >= 3 && k.indexOf(ns) > -1)) sc = 60;
+    else {
+      var qs = ntAyatSkel(ks), ss = ntAyatSkel(ns);
+      if (qs.length >= 2 && qs === ss) sc = 70;
+      else if (qs.length >= 3 && ss.indexOf(qs) === 0) sc = 50;
+      else if (k.length >= 3 && ak.indexOf(k) > -1) sc = 40;
+    }
+    if (sc) out.push({s:s, sc:sc});
+  });
+  out.sort(function(a,b){ return b.sc - a.sc || a.s.n - b.s.n; });
+  return out.slice(0,8).map(function(o){ return o.s; });
+}
+function ntAyatSuratHide(){ var el = document.getElementById('ayat-surat-list'); if (el) { el.classList.remove('on'); el.innerHTML = ''; } }
+function ntAyatSuratInput(){
+  var inp = document.getElementById('ayat-ref'), el = document.getElementById('ayat-surat-list');
+  var v = (inp.value||'').trim();
+  _ntAyatSurat = null; _ntAyatSel = 0;
+  document.getElementById('ayat-a1-lbl').textContent = 'Ayat';
+  if (!v || /:/.test(v)) { ntAyatSuratHide(); return; }
+  if (!_q.list) {
+    el.classList.add('on');
+    el.innerHTML = '<div class="nt-ss-empty">Memuat daftar surat...</div>';
+    ikQLoadList().then(function(){ if (document.getElementById('ayat-ref').value.trim() === v) ntAyatSuratInput(); })
+      .catch(function(){ el.innerHTML = '<div class="nt-ss-empty">Daftar surat belum bisa dimuat. Bisa juga ketik nomor surat, mis. 18.</div>'; });
+    return;
+  }
+  var hits = ntAyatSuratCari(v);
+  el.classList.add('on');
+  if (!hits.length) { el.innerHTML = '<div class="nt-ss-empty">Surat tidak ditemukan. Coba ejaan lain, mis. "Yasin" atau "Al-Kahf".</div>'; return; }
+  el.innerHTML = hits.map(function(s,i){
+    return '<button type="button" class="'+(i===0?'sel':'')+'" onmousedown="event.preventDefault()" onclick="ntAyatPilihSurat('+s.n+')"><span class="n">'+s.n+'</span><span class="t"><b>'+ikEsc(s.l)+'</b><span>'+ikEsc(s.arti)+' · '+s.j+' ayat</span></span><span class="a">'+ikEsc(s.ar)+'</span></button>';
+  }).join('');
+}
+function ntAyatSuratKey(e){
+  var el = document.getElementById('ayat-surat-list'), bs = el ? el.querySelectorAll('button') : [];
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    if (!bs.length) return; e.preventDefault();
+    _ntAyatSel = (_ntAyatSel + (e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length;
+    bs.forEach(function(b,i){ b.classList.toggle('sel', i === _ntAyatSel); });
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (bs.length) bs[_ntAyatSel].click(); else ntFetchAyat();
+  }
+}
+function ntAyatPilihSurat(n){
+  var s = ntAyatSuratMeta(n); if (!s) return;
+  _ntAyatSurat = n;
+  document.getElementById('ayat-ref').value = s.l + ' (' + n + ')';
+  document.getElementById('ayat-a1-lbl').textContent = 'Ayat (1–' + s.j + ')';
+  ntAyatSuratHide();
+  var a1 = document.getElementById('ayat-a1');
+  if (s.j === 1) a1.value = '1';
+  a1.focus();
+}
 /* ---------- Ambil ayat: pakai api.quran.com, BUKAN api.alquran.cloud ----------
    BUG sebelumnya: api.alquran.cloud edisi "quran-uthmani" menyisipkan lafal
    Basmalah otomatis di AYAT PERTAMA setiap surat (kecuali At-Tawbah) --
@@ -7928,11 +8038,30 @@ var _ntAyatData = null;
    UthmanicHafs (lihat IK_FONT_B64_UTHMANI di atas), jadi 1:1 sama. */
 async function ntFetchAyat(){
   var ref = (document.getElementById('ayat-ref').value || '').trim();
-  var m = ref.match(/^(\d{1,3})\s*:\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?$/);
+  var a1 = (document.getElementById('ayat-a1').value || '').trim();
+  var a2 = (document.getElementById('ayat-a2').value || '').trim();
   var prevEl = document.getElementById('ayat-preview');
-  if (!m) { prevEl.innerHTML = '<span style="color:var(--danger)">Format salah. Contoh: 2:255 atau 2:1-5</span>'; return; }
-  var surat = parseInt(m[1],10), ayatAwal = parseInt(m[2],10), ayatAkhir = m[3] ? parseInt(m[3],10) : ayatAwal;
-  if (ayatAkhir < ayatAwal || ayatAkhir - ayatAwal > 10) { prevEl.innerHTML = '<span style="color:var(--danger)">Maksimal 10 ayat sekaligus</span>'; return; }
+  var err = function(t){ prevEl.innerHTML = '<span style="color:var(--danger)">'+t+'</span>'; };
+  var surat = 0, ayatAwal = 0, ayatAkhir = 0;
+  // Tetap terima format lama "2:255" / "2:1-5" di kolom surat.
+  var m = ref.match(/^(\d{1,3})\s*:\s*(\d{1,3})(?:\s*-\s*(\d{1,3}))?$/);
+  if (m) { surat = parseInt(m[1],10); ayatAwal = parseInt(m[2],10); ayatAkhir = m[3] ? parseInt(m[3],10) : ayatAwal; }
+  else {
+    surat = _ntAyatSurat || 0;
+    var pm = ref.match(/\((\d{1,3})\)\s*$/); if (!surat && pm) surat = parseInt(pm[1],10);
+    if (!surat && ref) { var hit = ntAyatSuratCari(ref); if (hit.length) surat = hit[0].n; else if (/^\d{1,3}$/.test(ref)) surat = parseInt(ref,10); }
+    if (!surat) { err(ref ? 'Surat tidak ditemukan. Coba ketik nama lain, mis. Al-Baqarah.' : 'Pilih surat dulu, ketik namanya.'); return; }
+    var mm = a1.match(/^(\d{1,3})(?:\s*-\s*(\d{1,3}))?$/);
+    if (!mm) { err('Isi nomor ayat, mis. 255'); document.getElementById('ayat-a1').focus(); return; }
+    ayatAwal = parseInt(mm[1],10);
+    ayatAkhir = mm[2] ? parseInt(mm[2],10) : (/^\d{1,3}$/.test(a2) ? parseInt(a2,10) : ayatAwal);
+  }
+  if (!(surat >= 1 && surat <= 114)) { err('Nomor surat harus 1 sampai 114'); return; }
+  var meta = ntAyatSuratMeta(surat);
+  if (meta && (ayatAwal < 1 || ayatAkhir > meta.j)) { err(meta.l + ' hanya punya ' + meta.j + ' ayat'); return; }
+  if (ayatAwal < 1) { err('Nomor ayat dimulai dari 1'); return; }
+  if (ayatAkhir < ayatAwal) { err('"Sampai ayat" harus lebih besar dari ayat awal'); return; }
+  if (ayatAkhir - ayatAwal >= 10) { err('Maksimal 10 ayat sekaligus'); return; }
   prevEl.innerHTML = '<div class="spin spin-g" style="margin:10px auto"></div>';
   try {
     var chR = await fetch('https://api.quran.com/api/v4/chapters/'+surat+'?language=id');
@@ -7957,7 +8086,7 @@ async function ntFetchAyat(){
       + '</div>';
   } catch(e) {
     _ntAyatData = null;
-    prevEl.innerHTML = '<span style="color:var(--danger)">Gagal mengambil ayat. Periksa koneksi internet atau nomor surat/ayat.</span>';
+    prevEl.innerHTML = '<span style="color:var(--danger)">Gagal mengambil ayat. Periksa koneksi internet atau nomor ayatnya.</span>';
   }
 }
 function ntInsertAyat(){
