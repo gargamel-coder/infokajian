@@ -221,10 +221,11 @@ button.q-last:active{background:rgba(255,255,255,.26)}
 .q-info.has-ill{background:#0B1D33;padding:96px 16px 14px;min-height:214px}
 .q-ill{position:absolute;inset:0;pointer-events:none}
 .q-ill svg{width:100%;height:100%;display:block}
+.q-ill-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.q-ill-img.on{opacity:1}
 .q-info.has-ill::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,14,26,0) 30%,rgba(5,14,26,.55) 62%,rgba(5,14,26,.82) 100%);pointer-events:none}
 .q-info-tx{position:relative;z-index:1}
 .q-info.has-ill .q-info-ar,.q-info.has-ill .q-info-l{text-shadow:0 2px 10px rgba(0,0,0,.45)}
-.q-ill-cap{font-size:11px;color:rgba(255,255,255,.72);margin-top:6px;font-weight:500;font-style:italic}
 .q-bsm{font-family:'UthmanicHafs','Amiri',serif;font-size:27px;text-align:center;color:var(--ink);margin:4px 0 8px;line-height:2.1}
 .q-ay{padding:12px 8px 16px;margin:0 -8px;border-bottom:1px solid var(--border2);border-radius:16px;transition:background .3s,box-shadow .3s}
 .q-ay-top{display:flex;align-items:center;gap:4px;background:var(--ps);border-radius:12px;padding:5px 6px;transition:background .25s}
@@ -5104,6 +5105,7 @@ async function openSurah(n, ayat) {
   }
 }
 
+var IK_Q_GOUACHE = 0; // versi set lukisan surat; 0 = belum ada, pakai SVG
 function ikQRenderReader(scrollTo) {
   var c = _q.cur, body = document.getElementById('qr-body'); if (!c || !body) return;
   var mushaf = ikQPref().m === 'mushaf', bms = {};
@@ -5112,9 +5114,11 @@ function ikQRenderReader(scrollTo) {
   // Kepala surat: ilustrasi sesuai nama/isi surat (quran-ilustrasi.js).
   // Bila berkas belum termuat, tetap tampil latar biru seperti sebelumnya.
   var ill = (window.IKQuranIlustrasi && IKQuranIlustrasi.svg(c.n)) || '';
+  // Lukisan gouache (img/surat/NNN.webp) menutupi SVG; bila gagal dimuat, SVG tetap tampil.
+  if (ill && IK_Q_GOUACHE) ill += '<img class="q-ill-img" alt="" decoding="async" src="/img/surat/' + ('00' + c.n).slice(-3) + '.webp?v=' + IK_Q_GOUACHE + '" onload="this.classList.add(\'on\')" onerror="this.remove()">';
   var h = '<div class="q-info' + (ill ? ' has-ill' : '') + '">' + (ill ? '<div class="q-ill">' + ill + '</div>' : '<div class="ornament-bg" style="opacity:.06"></div>')
     + '<div class="q-info-tx"><div class="q-info-ar">' + ikEsc(c.ar) + '</div><div class="q-info-l">' + ikEsc(c.l) + '</div><div class="q-info-m">' + ikEsc(c.arti) + ' · ' + ikEsc(c.t) + ' · ' + c.j + ' ayat</div>'
-    + (ill ? '<div class="q-ill-cap">Ilustrasi: ' + ikEsc(IKQuranIlustrasi.caption(c.n)) + '</div>' : '') + '</div></div>';
+    + '</div></div>';
   var bsm = (c.n !== 1 && c.n !== 9) ? '<div class="q-bsm">' + IK_Q_BSM + '</div>' : '';
   // blocks = potongan HTML yang digambar bertahap; at[i] = blok tempat ayat ke-i berada
   var blocks = [], at = [], chunk, firstN;

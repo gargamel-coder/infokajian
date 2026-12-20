@@ -2,6 +2,15 @@
 
 ---
 
+## v1.10.1 — Header surat tanpa keterangan
+> Diperbarui dari v1.10.0 (Desember 2026)
+
+- Baris "Ilustrasi: …" di bawah nama surat dihapus.
+- Ilustrasi An-Nisa diganti: rumah-rumah berlampu → taman berpagar dengan air mancur.
+- Disiapkan pemuat lukisan gouache per surat (`img/surat/NNN.webp`, aktif lewat `IK_Q_GOUACHE`); bila gambar gagal dimuat, ilustrasi SVG tetap tampil.
+
+---
+
 ## v1.10.0 — Jurnal: Cari Surat Pakai Nama & Ilustrasi Tiap Surat
 > Diperbarui dari v1.9.0 (Desember 2026)
 
