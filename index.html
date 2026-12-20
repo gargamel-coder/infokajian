@@ -5388,11 +5388,11 @@ var IK_SETOR_MB = 31;
 // Teks Tilawa (Tanzil) memisah "لَوْ مَا"/"مَا لِيَ" jadi 2 kata, mushaf QPC 1 kata: kata ke-m dan m+1 Tilawa = kata ke-m mushaf.
 var IK_SETOR_MERGE = { '15:7': 1, '27:20': 4, '36:22': 1 };
 var IK_SETOR_LBL = { wrong_word: ['Kata keliru', 'h'], omitted_word: ['Kata terlewat', 'h'], added_word: ['Ada kata tambahan', 'h'], skipped_passage: ['Bagian terlewat', 'h'],
-  short_vowel: ['Harakat', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
+  short_vowel: ['Harakat', 't'], long_vowel: ['Huruf mad', 't'], vowel_length: ['Panjang-pendek bacaan', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
 var IK_SETOR_MK = /^[\u0660-\u0669\u06F0-\u06F9\u06D6-\u06DE\u06E90-9]+$/; // nomor ayat, ۞, ۩, tanda waqaf yang berdiri sendiri
 var IK_SETOR_PREF = 'ik_setor';
 var _sv = { T: null, loading: null, ses: null, view: null, mic: null, marks: {}, curW: null, curKey: '', n: 0, from: 1, ayah: 0, maxA: 0, tj: false };
-function ikSetorLbl(c) { return IK_SETOR_LBL[c] || (/^consonant_/.test(c) ? ['Makhraj huruf', 't'] : ['Catatan', 'h']); }
+function ikSetorLbl(c) { return IK_SETOR_LBL[c] || (/^consonant_/.test(c) ? ['Makhraj huruf', 't'] : ['Catatan tajwid', 't']); }
 function ikSetorPref() { try { var p = JSON.parse(localStorage.getItem(IK_SETOR_PREF) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
 function ikSetorSavePref(p) { try { localStorage.setItem(IK_SETOR_PREF, JSON.stringify(p)); } catch (e) {} }
 function ikSetorSupported() {

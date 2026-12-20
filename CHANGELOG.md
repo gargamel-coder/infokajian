@@ -2,6 +2,14 @@
 
 ---
 
+## v1.12.1 — Label catatan tajwid setoran
+> Diperbarui dari v1.12.0 (Desember 2026)
+
+- Catatan panjang-pendek vokal (`long_vowel`, `vowel_length`) kini berlabel dan dihitung sebagai tajwid, bukan hafalan.
+- Jenis catatan lain yang belum dikenal juga masuk kelompok tajwid (latihan), bukan hafalan.
+
+---
+
 ## v1.12.0 — Setoran hafalan dengan Tilawa
 > Diperbarui dari v1.11.1 (Desember 2026)
 
