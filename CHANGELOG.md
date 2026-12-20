@@ -2,6 +2,15 @@
 
 ---
 
+## v1.11.1 — Lukisan surat tanpa kedipan ilustrasi lama
+> Diperbarui dari v1.11.0 (Desember 2026)
+
+- Surat yang sudah punya lukisan tidak lagi menggambar ilustrasi SVG lama lebih dulu; selama lukisan dimuat tampil latar polos senada.
+- Lukisan mulai diunduh begitu surat dibuka (paralel dengan data ayat), dan langsung tampil tanpa animasi bila sudah siap.
+- Bila lukisan gagal dimuat (mis. offline), ilustrasi SVG dipakai sebagai cadangan.
+
+---
+
 ## v1.11.0 — Lukisan gouache untuk header surat 1–40
 > Diperbarui dari v1.10.1 (Desember 2026)
 
