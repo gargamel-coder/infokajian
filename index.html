@@ -5410,9 +5410,12 @@ var IK_SETOR_MB = 31;
 // Teks Tilawa (Tanzil) memisah "لَوْ مَا"/"مَا لِيَ" jadi 2 kata, mushaf QPC 1 kata: kata ke-m dan m+1 Tilawa = kata ke-m mushaf.
 var IK_SETOR_MERGE = { '15:7': 1, '27:20': 4, '36:22': 1 };
 var IK_SETOR_LBL = { wrong_word: ['Kata keliru', 'h'], omitted_word: ['Kata terlewat', 'h'], added_word: ['Ada kata tambahan', 'h'], skipped_passage: ['Bagian terlewat', 'h'],
-  short_vowel: ['Harakat', 't'], long_vowel: ['Huruf mad', 't'], vowel_length: ['Panjang-pendek bacaan', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
+  short_vowel: ['Harakat keliru', 'h'], long_vowel: ['Harakat panjang keliru', 'h'], vowel_length: ['Panjang-pendek bacaan', 't'], missing_shadda: ['Tasydid', 't'], madd_natural: ['Panjang mad', 't'], tafkheem: ['Tebal-tipis huruf', 't'], ghunna: ['Dengung (ghunnah)', 't'], qalqalah: ['Qalqalah', 't'] };
 var IK_SETOR_MK = /^[\u0660-\u0669\u06F0-\u06F9\u06D6-\u06DE\u06E90-9]+$/; // nomor ayat, ۞, ۩, tanda waqaf yang berdiri sendiri
 var IK_SETOR_PREF = 'ik_setor';
+// Salah harakat (mis. maliki → maliku) selalu dicek, juga tanpa mode tajwid: diuji 0 tanda palsu pada 25 bacaan qari.
+var IK_SETOR_HARAKAT = ['short_vowel', 'long_vowel'];
+var IK_SETOR_MEM = { wrong_word: 1, omitted_word: 1, added_word: 1, skipped_passage: 1 };
 var _sv = { pend: {}, T: null, loading: null, ses: null, view: null, mic: null, marks: {}, curW: null, curKey: '', n: 0, from: 1, ayah: 0, maxA: 0, tj: false };
 function ikSetorLbl(c) { return IK_SETOR_LBL[c] || (/^consonant_/.test(c) ? ['Makhraj huruf', 't'] : ['Catatan tajwid', 't']); }
 function ikSetorPref() { try { var p = JSON.parse(localStorage.getItem(IK_SETOR_PREF) || '{}'); return p && typeof p === 'object' ? p : {}; } catch (e) { return {}; } }
@@ -5450,7 +5453,7 @@ function ikSetorOpen() {
   inn.innerHTML = '<div class="q-sheet-grip"></div><div class="q-sheet-t">🎙️ Setoran bacaan · ' + ikEsc(c.l) + '</div>'
     + '<div class="q-sv-p">Baca dengan suara jelas seperti setoran ke guru. Kata yang sedang kamu baca akan menyala, kata yang keliru atau terlewat ditandai merah.</div>'
     + '<div class="q-sv-row">Mulai dari <select id="q-sv-from" aria-label="Mulai dari ayat">' + opts + '</select><span style="font-weight:600;color:var(--muted)">sampai akhir surat</span></div>'
-    + '<label class="q-sv-tj"><input type="checkbox" id="q-sv-tj"' + (p.tj ? ' checked' : '') + '><div><b>Cek tajwid juga (latihan)</b><span>Harakat, tasydid, panjang mad, ghunnah, tebal-tipis huruf. Masih bisa keliru, jadi tetap setorkan ke guru.</span></div></label>'
+    + '<label class="q-sv-tj"><input type="checkbox" id="q-sv-tj"' + (p.tj ? ' checked' : '') + '><div><b>Cek tajwid juga (latihan)</b><span>Tasydid, panjang mad, makhraj huruf, ghunnah, tebal-tipis. (Salah kata &amp; harakat selalu dicek.) Masih bisa keliru, jadi tetap setorkan ke guru.</span></div></label>'
     + (ready ? '' : '<div class="q-sv-note">Pertama kali perlu unduh sekitar ' + IK_SETOR_MB + ' MB, sekali saja. Sebaiknya pakai Wi-Fi.</div>')
     + '<div class="q-sv-note">🔒 Suaramu diproses di HP ini saja: tidak direkam dan tidak dikirim ke mana pun. Mesin pemeriksa: <a href="https://github.com/yazinsai/tilawa" target="_blank" rel="noopener">Tilawa</a>, riwayat Hafs.</div>'
     + '<div class="q-sv-prog" id="q-sv-prog" style="display:none"><i id="q-sv-pi"></i></div>'
@@ -5522,7 +5525,7 @@ async function ikSetorStart(from, tj, prep) {
   if (!c || !T || screenHistory[screenHistory.length - 1] !== 'quran-read') { prep.release(); return; }
   ikQStopAudio(); ikQSheetClose(); ikSetorClear();
   _sv.n = c.n; _sv.from = from; _sv.tj = !!tj; _sv.ayah = 0; _sv.maxA = 0; _sv.pend = {};
-  var ses = T.startMemorization({ surah: c.n, fromAyah: from, toAyah: c.ayat.length }, { pronunciation: !!tj, confirm: { after: 'next-word' } });
+  var ses = T.startMemorization({ surah: c.n, fromAyah: from, toAyah: c.ayat.length }, { pronunciation: tj ? true : { classes: IK_SETOR_HARAKAT }, confirm: { after: 'next-word' } });
   _sv.ses = ses; _sv.view = ses;
   ses.subscribe(function (e) { ikSetorEv(e, ses); });
   ikSetorBar(true);
@@ -5558,7 +5561,7 @@ function ikSetorEv(e, ses) {
     var old = _sv.marks[e.id];
     // Dugaan salah hafalan yang ditarik mesin, padahal pembaca belum melewati kata itu dengan benar (mis. berhenti tepat
     // setelah salah), disimpan dulu; bila sampai setoran selesai kata itu tidak terlewati, ditampilkan sebagai "perlu dicek".
-    if (e.state === 'resolved' && old && old.state === 'suspected' && ikSetorLbl(e.errorClass)[1] === 'h') _sv.pend[e.id] = Object.assign({}, e, { state: 'uncertain' });
+    if (e.state === 'resolved' && old && old.state === 'suspected' && IK_SETOR_MEM[e.errorClass]) _sv.pend[e.id] = Object.assign({}, e, { state: 'uncertain' });
     if (e.state === 'resolved' || (e.state === 'uncertain' && !ikSetorCek(e))) delete _sv.marks[e.id]; else _sv.marks[e.id] = e;
     if (old) ikSetorPaint(ikSetorEl(old.location));
     ikSetorPaint(ikSetorEl(e.location));
@@ -5567,7 +5570,7 @@ function ikSetorEv(e, ses) {
 }
 // Mesin menandai 'uncertain' bila ragu (mis. posisi bacaan hilang setelah kata yang keliru, atau setoran dihentikan tepat
 // setelahnya). Untuk hafalan tetap ditampilkan kuning sebagai "perlu dicek"; untuk tajwid diabaikan.
-function ikSetorCek(m) { return m.state === 'uncertain' && ikSetorLbl(m.errorClass)[1] === 'h'; }
+function ikSetorCek(m) { return m.state === 'uncertain' && !!IK_SETOR_MEM[m.errorClass]; }
 function ikSetorPaint(el) {
   if (!el) return;
   var err = false, tj = false, sus = false;
