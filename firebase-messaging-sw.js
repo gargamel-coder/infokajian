@@ -51,6 +51,23 @@ messaging.onBackgroundMessage((payload) => {
   const kajianId = d.kajianId || "";
   const origin   = self.location.origin;
 
+  // Waktu sholat. Browser tidak mendukung suara khusus pada push, jadi adzan
+  // diputar oleh aplikasi setelah notifikasi ini diketuk (adzan.js → bukaNotif).
+  if (d.type === "adzan") {
+    return self.registration.showNotification(title, {
+      body,
+      icon : `${origin}/icons/icon-192.png`,
+      badge: `${origin}/icons/badge-72.png`,
+      tag  : `notif-${d.id}`,
+      vibrate: [400, 200, 400, 200, 400],
+      data : { type: "adzan", sholat: d.sholat || "", jam: d.jam || "", ts: d.ts || "" },
+      actions: [
+        { action: "open_adzan", title: d.bisu === "1" ? "Buka" : "Dengarkan adzan" },
+        { action: "dismiss", title: "Tutup" },
+      ],
+    });
+  }
+
   const notificationOptions = {
     body  : body || "Ada kajian baru yang menarik untukmu!",
     icon  : `${origin}/icons/icon-192.png`,
@@ -91,7 +108,10 @@ self.addEventListener("notificationclick", (event) => {
   const nd = event.notification.data || {};
   const kajianId = nd.kajianId || "";
   const tipe = nd.push ? String(nd.type || "").replace(/[^a-z_]/g, "") : "";   // untuk statistik dibuka
-  const url = kajianId
+  const adzan = nd.type === "adzan" && nd.sholat ? { sholat: String(nd.sholat), jam: String(nd.jam || ""), ts: String(nd.ts || "") } : null;
+  const url = adzan
+    ? `${self.location.origin}/?adzan=${encodeURIComponent(adzan.sholat)}&jam=${encodeURIComponent(adzan.jam)}&ts=${encodeURIComponent(adzan.ts)}`
+    : kajianId
     ? `${self.location.origin}/?kajian=${encodeURIComponent(kajianId)}&dari=notif${tipe ? "&tipe=" + tipe : ""}`  // deep link format yang dikenali klien
     : self.location.origin;
 
@@ -103,7 +123,7 @@ self.addEventListener("notificationclick", (event) => {
         if (u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html")) {
           // App sudah terbuka: kirim pesan ke halaman (bukan navigate —
           // navigasi URL yang hanya beda hash tidak memicu apa pun)
-          c.postMessage({ type: "NOTIF_CLICK", kajianId, tipe });
+          c.postMessage(adzan ? { type: "NOTIF_CLICK", ...adzan } : { type: "NOTIF_CLICK", kajianId, tipe });
           return c.focus();
         }
       }

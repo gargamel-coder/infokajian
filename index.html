@@ -109,7 +109,9 @@ if (location.protocol === 'file:') {
 <!-- Ilustrasi kepala surat Al-Qur'an (SVG dari kode, tanpa makhluk bernyawa) -->
 <script defer src="/quran-ilustrasi.js"></script>
 <!-- Dzikir, doa, kalender hijriah, Semua Menu -->
-<script defer src="/ibadah.js?v=1161" onerror="window._ikIbadahGagal=true"></script>
+<script defer src="/ibadah.js?v=1190" onerror="window._ikIbadahGagal=true"></script>
+<!-- Notifikasi adzan dan pilihan suara -->
+<script defer src="/adzan.js?v=1190" onerror="window._ikAdzanGagal=true"></script>
 <style>
 @font-face{
   font-family:'More Sugar';
@@ -1521,6 +1523,13 @@ function showBanner() {
     </div>
     <div class="screen-content" style="padding:16px"><div id="doa-body"></div></div>
   </div>
+  <div id="scr-adzan" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Notifikasi Adzan</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="adzan-body"></div></div>
+  </div>
   <div id="scr-hijri" class="screen">
     <div class="hdr">
       <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -1975,7 +1984,7 @@ function showBanner() {
 // melihat pesan error mentah.
 // Sekarang: cukup catat ke console, dan pakai pelindung agar handler ini
 // tidak pernah memicu dirinya sendiri.
-var IK_VERSI = '1.18.0';
+var IK_VERSI = '1.19.0';
 // Penyimpanan masih kosong saat pertama dibuka layar penuh = aplikasi baru saja dipasang (iPhone).
 var _ikAwal = {kosong:false, notif:''};
 try { _ikAwal.kosong = localStorage.length === 0; } catch (e) {}
@@ -2218,6 +2227,8 @@ async function fsLoadCollection(collection) {
   if (!db) return [];
   try { var snap = await db.collection(collection).get(); return snap.docs.map(function(d){ var obj=d.data(); obj.id=d.id; return obj; }); } catch(e) { console.warn('Firestore read error:', e); return []; }
 }
+// Pengaturan adzan dari akun; disimpan dulu bila adzan.js belum selesai dimuat.
+function ikAdzanAkun(d) { window._ikAdzanAkun = d; if (window.IKAdzan) { IKAdzan.dariAkun(d); IKAdzan.sinkron(); } }
 async function fsSaveUserData() {
   if (!db || !state.user) return;
   // GUARD anti-timpa: state yang BELUM dimuat dari Firestore tidak boleh
@@ -2254,6 +2265,7 @@ async function fsLoadUserData(uid) {
     }
     // Jika fresh user (doc tidak exist), state sudah diinisialisasi default di awal
     _userDataLoaded = true;
+    ikAdzanAkun(doc.exists && doc.data().adzan || null);
     updateNotificationBadge();
   } catch(e) { console.warn('Load user data error:', e); /* Tetap terkunci bila pemuatan gagal. */ }
 }
@@ -2379,6 +2391,7 @@ function startUserDataListener(uid) {
       if (Array.isArray(d.reminders))   state.reminders   = d.reminders;
       if (Array.isArray(d.attendances)) state.attendances = d.attendances;
       if (d.subscriptions)              state.subscriptions = d.subscriptions;
+      if (d.adzan && _userDataLoaded)   ikAdzanAkun(d.adzan);
       // Notifikasi: GABUNGKAN (merge by id) server + lokal, sort terbaru dulu.
       // Urutan WAJIB: set state dulu, BARU apply read flags (flags membaca
       // state.notifications), baru badge/nav.
@@ -2706,7 +2719,8 @@ function ikTutupLapisan() {
   const buka = document.querySelectorAll('.overlay.open');
   if (!buka.length) return false;
   const el = buka[buka.length-1];
-  if (el.id === 'modal-ics-copy') el.remove(); else el.classList.remove('open');
+  if (el.id === 'modal-adzan' && window.IKAdzan) IKAdzan.tutup();
+  else if (el.id === 'modal-ics-copy') el.remove(); else el.classList.remove('open');
   return true;
 }
 (function () {
@@ -2805,6 +2819,8 @@ function onScreenEnter(name) {
   if (name==='speaker') renderSpeakerProfile();
   if (name==='mosque') renderMosqueProfile();
   if (IK_LAYAR_IBADAH.indexOf(name)>-1) ikBukaIbadah(name);
+  if (window.IKAdzan) IKAdzan.layar(name);
+  else if (name==='adzan' && window._ikAdzanGagal) document.getElementById('adzan-body').innerHTML = emptyStateHTML('alert','Belum bisa dimuat','Periksa koneksi internet, lalu muat ulang aplikasi','Muat Ulang','location.reload()');
   ntSyncKeyboard();
 }
 
@@ -3116,7 +3132,7 @@ function getLocation(silent) {
 function ikLokasiSelesai() {
   updateLocUI(); renderHome();
   var cur = screenHistory[screenHistory.length-1];
-  if (['prayer','qibla','mosques','kajian'].indexOf(cur) > -1) onScreenEnter(cur);
+  if (['prayer','qibla','mosques','kajian','adzan'].indexOf(cur) > -1) onScreenEnter(cur);
 }
 function ikNamaLokasi() {
   var l = state.location; if (!l) return '';
@@ -4958,7 +4974,7 @@ function renderPrayer() {
     if (usang()) return;
     const r = p.rows[T];
     if (!bulan && !r) throw new Error('Hari ini tidak ada di jadwal');
-    content.innerHTML = tabs + (bulan ? ikPrayerBulanHTML(p, ym, T) : ikPrayerHariHTML(r))
+    content.innerHTML = tabs + (bulan ? ikPrayerBulanHTML(p, ym, T) : (window.IKAdzan ? IKAdzan.ringkas() : '') + ikPrayerHariHTML(r))
       + `<p style="text-align:center;font-size:12px;color:var(--muted);line-height:1.6;padding:0 8px 16px">${ikSumberJadwal(p)}</p>`;
   }).catch(function() {
     if (usang()) return;
@@ -6377,6 +6393,7 @@ function renderSubscriptions() {
     <div><p style="font-weight:700;font-size:14px">Notifikasi Browser</p><p style="font-size:12px;color:${permColor};font-weight:600;margin-top:2px">${permStatus}</p></div>
     ${state.notifPermission!=='granted'?`<button class="btn btn-p btn-xs" onclick="requestNotifPermission()">Aktifkan</button>`:''}
   </div>`;
+  if (window.IKAdzan) html += IKAdzan.ringkas();
 
   // Search box
   html += `<div style="position:relative;margin-bottom:14px">
@@ -7248,7 +7265,7 @@ function doLogout() {
   state.user=null;
   state.bookmarks=[]; state.reminders=[]; state.attendances=[];
   state.notes=[]; state.currentNoteId=null; _ntGuestLoaded=false;
-  _userDataLoaded=false;
+  _userDataLoaded=false; window._ikAdzanAkun=undefined; if (window.IKAdzan) IKAdzan.keluar();
   state.notifications=[{message:'Selamat datang di Info Kajian!',read:true,timestamp:new Date().toISOString()}];
   state.subscriptions={speakers:[],mosques:[],contributors:[]};
   showToast('Berhasil keluar','s'); goScreen('home'); renderHome(); renderProfile();
@@ -7314,6 +7331,7 @@ async function initFCM() {
       console.log('[FCM] Service Worker terdaftar:', _swRegistration.scope);
       // Handle klik notif dari SW → buka kajian
       navigator.serviceWorker.addEventListener('message', function(e) {
+        if (e.data && e.data.type === 'NOTIF_CLICK' && e.data.sholat) { if (window.IKAdzan) IKAdzan.bukaNotif(e.data); return; }
         if (e.data && e.data.type === 'NOTIF_CLICK' && e.data.kajianId) {
           ikCatatBukaNotif(e.data.tipe);
           openKajian(e.data.kajianId);
@@ -7341,6 +7359,8 @@ async function initFCM() {
         // dua notif berbeda untuk kajian yang sama tidak boleh saling buang.
         _fcmMessaging.onMessage(function(payload) {
           var n = payload.notification || {}, d = payload.data || {};
+          // Adzan: kartu di layar, tidak masuk kotak notifikasi.
+          if (d.type === 'adzan') { if (window.IKAdzan) IKAdzan.dariPush(d); return; }
           var title    = d.title || n.title || 'Info Kajian';
           var body     = d.body  || n.body  || '';
           var nid      = d.id || ikNewNotifId();

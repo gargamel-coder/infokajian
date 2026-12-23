@@ -257,6 +257,7 @@ function renderHijri() {
 var MENU = [
   ['Ibadah harian', [['prayer', 'Waktu Sholat', 'Jadwal hari ini, satu bulan, dan tanda sholat', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['quran', "Al-Qur'an", 'Mushaf, terjemah, dan hafalan', '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
     ['dzikir', 'Dzikir', 'Pagi, petang, dan setelah sholat', '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>'], ['doa', 'Kumpulan Doa', 'Doa sehari-hari dengan arti dan sumbernya', '<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>'],
+    ['adzan', 'Notifikasi Adzan', 'Pilih sholat dan suara adzan', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
     ['qibla', 'Arah Kiblat', 'Kompas menuju Ka\'bah', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
     ['hijri', 'Kalender Hijriah', 'Puasa sunnah, hari penting, utang puasa', '<path d="M20 13.500A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.500z"/>']]],
   ['Kajian', [['kajian', 'Jadwal Kajian', 'Semua kajian mendatang', '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/>'], ['mosques', 'Masjid Terdekat', 'Masjid yang terdaftar di sekitar Anda', '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'],

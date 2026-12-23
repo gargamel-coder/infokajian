@@ -2,6 +2,21 @@
 
 ---
 
+## v1.19.0 — Notifikasi adzan dan pilihan suara
+> Diperbarui dari v1.18.0 (Desember 2026)
+
+**Untuk pengguna**
+- Layar baru "Notifikasi Adzan" (dari Sholat, Langganan, atau Semua Menu): pilih sholat yang diberi tahu dan suara adzannya. Tersedia Mishary Rashid Alafasy (2 versi), Ahmad al-Nafees, Hafiz Mustafa Özcan, Mansour Al-Zahrani, dan adzan Subuh dari Doha. Semua bisa dicoba dulu.
+- Aplikasi terbuka: adzan pilihan diputar penuh, dengan doa sesudah adzan. Aplikasi tertutup: notifikasi dengan nada HP, adzan diputar setelah diketuk (browser belum mengizinkan suara khusus pada push).
+- Notifikasi saat aplikasi tertutup perlu login dan izin notifikasi. Bawaannya mati.
+
+**Teknis**
+- `adzan.js` (layar, pemutar, kartu), `scripts/kirim-adzan.cjs` (pengirim, tiap 3 menit, menunggu sampai menitnya tiba), cabang `adzan` di service worker.
+- Pengaturan di `userData/{uid}.adzan`: pilihan, nomor kota Kemenag atau koordinat dibulatkan ±11 km, dan zona waktu.
+- Rekaman di `audio/adzan/`: Islamic Network (boleh dipakai di aplikasi gratis) dan Internet Archive, item adhan.recordings.from.doha.qatar (Public Domain Mark). Dipotong dan disamakan kerasnya.
+
+---
+
 ## v1.18.0 — Analitik gaya insight dan aktivitas terbaru
 > Diperbarui dari v1.17.1 (Desember 2026)
 
