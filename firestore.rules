@@ -44,6 +44,52 @@ service cloud.firestore {
    allow read: if admin();
   }
 
+  // Statistik kunjungan, error, dan masukan boleh dikirim tamu, jadi bentuk dan
+  // ukurannya dibatasi ketat. Hanya admin yang bisa membaca.
+  function teks(d, k, maks) { return d[k] is string && d[k].size() <= maks; }
+  function waktuWajar(t) { return t is int && t > request.time.toMillis() - 604800000 && t < request.time.toMillis() + 3600000; }
+  function idAman(id) { return id.matches('^[a-z0-9-]{16,60}$'); }
+  function alat(d) { return d.dev in ['ios','android','desktop'] && d.br in ['inapp','samsung','edge','firefox','opera','chrome','safari','lain']; }
+  match /appVisits/{id} {
+   allow create: if idAman(id)
+     && request.resource.data.keys().hasOnly(['v','s','t','fd','dev','br','pwa','login','src','ev','q'])
+     && request.resource.data.keys().hasAll(['v','s','t','fd','dev','br','pwa','login','src','ev','q'])
+     && request.resource.data.v.matches('^[a-z0-9]{16}$') && request.resource.data.s.matches('^[a-z0-9]{10}$')
+     && waktuWajar(request.resource.data.t)
+     && request.resource.data.fd is int && request.resource.data.fd > 20000 && request.resource.data.fd < 60000
+     && alat(request.resource.data)
+     && request.resource.data.pwa is bool && request.resource.data.login is bool
+     && teks(request.resource.data, 'src', 60) && request.resource.data.src.matches('^[a-zA-Z0-9_-]*$')
+     && teks(request.resource.data, 'ev', 4000) && request.resource.data.ev.matches('^[a-z]+:[a-zA-Z0-9_-]+=[0-9]+(,[a-z]+:[a-zA-Z0-9_-]+=[0-9]+)*$')
+     && teks(request.resource.data, 'q', 400);
+   allow update, delete: if false;
+   allow read: if admin();
+  }
+  match /appErrors/{id} {
+   allow create: if idAman(id)
+     && request.resource.data.keys().hasOnly(['v','t','msg','at','scr','dev','br','ver'])
+     && request.resource.data.keys().hasAll(['v','t','msg','at','scr','dev','br','ver'])
+     && request.resource.data.v.matches('^[a-z0-9]{16}$') && waktuWajar(request.resource.data.t)
+     && teks(request.resource.data, 'msg', 220) && request.resource.data.msg.size() > 0
+     && teks(request.resource.data, 'at', 120) && teks(request.resource.data, 'scr', 40) && teks(request.resource.data, 'ver', 20)
+     && alat(request.resource.data);
+   allow update: if false;
+   allow read, delete: if admin();
+  }
+  match /feedback/{id} {
+   allow create: if idAman(id)
+     && request.resource.data.keys().hasOnly(['t','cat','text','ref','scr','size','dev','br','pwa','ver','status'])
+     && request.resource.data.keys().hasAll(['t','cat','text','ref','scr','size','dev','br','pwa','ver','status'])
+     && waktuWajar(request.resource.data.t)
+     && request.resource.data.cat in ['jadwal','tampilan','error','usul'] && request.resource.data.status == 'baru'
+     && teks(request.resource.data, 'text', 1000) && request.resource.data.text.size() >= 5
+     && teks(request.resource.data, 'ref', 100) && request.resource.data.ref.matches('^[a-zA-Z0-9_-]*$')
+     && teks(request.resource.data, 'scr', 40) && teks(request.resource.data, 'size', 20) && teks(request.resource.data, 'ver', 20)
+     && alat(request.resource.data) && request.resource.data.pwa is bool;
+   allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status in ['baru','diproses','selesai'];
+   allow read, delete: if admin();
+  }
+
   match /userData/{uid}/notes/{noteId} {
    allow read, delete: if owner(uid);
    allow create, update: if owner(uid) && request.resource.data.keys().hasOnly(['kajian_id','title','html','text','tags','mood','created_at','updated_at','pinned','snapshot']) && request.resource.data.html is string && request.resource.data.html.size() < 200000;

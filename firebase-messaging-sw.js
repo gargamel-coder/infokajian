@@ -89,7 +89,7 @@ self.addEventListener("notificationclick", (event) => {
 
   const kajianId = (event.notification.data || {}).kajianId || "";
   const url = kajianId
-    ? `${self.location.origin}/?kajian=${encodeURIComponent(kajianId)}`  // deep link format yang dikenali klien
+    ? `${self.location.origin}/?kajian=${encodeURIComponent(kajianId)}&dari=notif`  // deep link format yang dikenali klien
     : self.location.origin;
 
   event.waitUntil(

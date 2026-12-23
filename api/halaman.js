@@ -67,14 +67,22 @@ function page(o) {
     + '<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/>'
     + '<meta name="twitter:card" content="summary_large_image"/>' + ld
     + '<style>' + CSS + '</style>'
-    + (o.appUrl ? '<script>try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ik_")===0&&!/bot|crawl|spider|facebookexternalhit|WhatsApp/i.test(navigator.userAgent)){location.replace(' + JSON.stringify(o.appUrl).replace(/</g, '\\u003c') + ');break;}}}catch(e){}</script>' : '')
+    + (o.appUrl ? '<script>try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("ik_")===0&&k.indexOf("ik_an_")!==0&&!/bot|crawl|spider|facebookexternalhit|WhatsApp/i.test(navigator.userAgent)){location.replace(' + JSON.stringify(o.appUrl).replace(/</g, '\\u003c') + ');break;}}}catch(e){}</script>' : '')
     + '</head><body><div class="wrap">'
     + '<header><a href="/' + o.qs + '"><img src="/icons/logo.png" alt="Info Kajian" width="64" height="61"></a><a class="ig" href="https://www.instagram.com/infokajian.app/" rel="noopener">@infokajian.app</a></header>'
     + o.body
     + '<section class="card cta"><h2>Jangan sampai ketinggalan kajian</h2><p>Pasang Info Kajian di HP: gratis, dapat pengingat sebelum kajian dimulai, jadwal salat, dan Al-Qur\'an.</p>'
     + '<a class="btn btn-p" href="/pasang' + (o.qs || '') + '">Pasang aplikasi gratis</a></section>'
     + '<footer><a href="/' + o.qs + '">infokajian.app</a> · Jadwal kajian Islam di sekitarmu</footer>'
-    + '</div></body></html>';
+    + '</div>' + (o.catat ? statistik(o.catat) : '') + '</body></html>';
+}
+
+// Statistik anonim yang sama dengan aplikasi: tamu dari link WhatsApp/Instagram mendarat di sini.
+function statistik(c) {
+  return '<script>(function(){var c=' + jsonLd(c) + ';window.ikAnalyticsContext=function(){return{screen:"halaman-"+c.jenis,src:c.src}};'
+    + 'window._ikCatatQ=[[{kajian:"kajian",ustadz:"speaker",masjid:"mosque"}[c.jenis],c.id,0]];'
+    + 'function muat(u,f){var s=document.createElement("script");s.src=u;s.onload=f;document.head.appendChild(s)}'
+    + 'window.addEventListener("load",function(){muat("/analytics-core.js",function(){muat("/analytics-tracker.js",function(){IKAnalytics.start()})})})})()</script>';
 }
 
 const CSS = ':root{--p:#1A6A9F;--pd:#0F3F60;--pl:#E8F1F8;--ink:#1B2B36;--muted:#5B6F7D;--line:#DCE6EE}'
@@ -141,7 +149,7 @@ module.exports = async function handler(req, res) {
     const ended = !D.isUpcoming(k);
     const others = cat.kajian.filter(function (x) { return x.id !== k.id && D.isUpcoming(x) && ((k.speaker_id && x.speaker_id === k.speaker_id) || (k.mosque_id && x.mosque_id === k.mosque_id)); }).sort(sortUp).slice(0, 5);
     html = page({
-      title: k.title + (who ? ' · ' + who : '') + ' | Info Kajian', ogTitle: '📚 ' + k.title, ogType: 'article', desc: desc, url: url, qs: qs, appUrl: appQ('kajian'),
+      title: k.title + (who ? ' · ' + who : '') + ' | Info Kajian', ogTitle: '📚 ' + k.title, ogType: 'article', desc: desc, url: url, qs: qs, appUrl: appQ('kajian'), catat: { jenis: jenis, id: id, src: src },
       ld: Object.assign({ '@context': 'https://schema.org' }, eventLd(k, spk, msq, url)),
       body: '<section class="card">'
         + (k.topic ? '<span class="tag">' + esc(k.topic) + '</span>' : '') + (k.recurrence === 'weekly' ? '<span class="tag">↻ Rutin pekanan</span>' : '') + (ended ? '<span class="tag red">Sudah lewat</span>' : '')
@@ -177,7 +185,7 @@ module.exports = async function handler(req, res) {
     html = page({
       title: 'Jadwal Kajian ' + name + (place ? ' (' + (ent.city || place) + ')' : '') + ' | Info Kajian',
       ogTitle: (isU ? '🎙️ Jadwal kajian ' : '🕌 Jadwal kajian di ') + name, ogType: isU ? 'profile' : 'website',
-      desc: desc, url: url, qs: qs, appUrl: appQ(jenis), ld: ld,
+      desc: desc, url: url, qs: qs, appUrl: appQ(jenis), catat: { jenis: jenis, id: id, src: src }, ld: ld,
       body: '<section class="card"><span class="tag">' + (isU ? 'Ustadz' : 'Masjid') + '</span>' + (ent.verified ? '<span class="tag">✓ Terverifikasi</span>' : '')
         + '<h1>' + (isU ? 'Jadwal Kajian ' : '') + esc(name) + '</h1>'
         + (!isU && ent.address ? '<p class="sub">' + esc(ent.address) + '</p>' : '')
