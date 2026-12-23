@@ -8,7 +8,7 @@ const html=fs.readFileSync('index.html','utf8');
 // Ekstrak from 'function byNewest' sampai sebelum 'function adminApprove' —
 // mencakup byNewest, renderAdmin, dan setAdminTab dalam satu scope VM.
 const start=html.indexOf('function _ikItemCreatedMs(');
-const end=html.indexOf('function adminApprove(');
+const end=html.indexOf('async function adminApprove(');
 const src=html.slice(start,end);
 assert.ok(start>0&&end>start,'rentang byNewest..adminApprove harus ada');
 assert.ok(src.includes('setAdminTab'),'setAdminTab harus berada dalam rentang');
