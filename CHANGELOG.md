@@ -2,6 +2,25 @@
 
 ---
 
+## v1.17.0 — Analitik tamu, pencarian tanpa hasil, dan kotak Masukan
+> Diperbarui dari v1.16.2 (Desember 2026)
+
+**Untuk pengguna**
+- "Saran / Lapor Masalah" di Profil (tamu juga bisa) dan "Jadwal ini salah? Laporkan" di detail kajian. Terkirim tanpa nama.
+- Keterangan di Profil tentang apa yang dicatat.
+
+**Untuk admin**
+- Analitik kini mencakup tamu: perjalanan dari kunjungan sampai pasang, halaman dan tombol terbanyak, kata yang dicari tapi tidak ada, hambatan izin, kembali lagi, kecepatan, dan sumber. Bisa disaring 7/30 hari dan Android/iPhone/komputer.
+- Tab Masukan: laporan pengguna dengan status, dan error aplikasi yang digabung per pesan.
+- /pasang dan link kajian/ustadz/masjid yang dibagikan ikut tercatat.
+
+**Teknis**
+- Satu kunjungan ditulis sebagai satu dokumen (`appVisits`), dikirim saat aplikasi ditutup atau tiap 5 menit. Admin, robot, dan alamat uji tidak dicatat.
+- Aturan Firestore baru: `appVisits`, `appErrors`, `feedback` hanya bisa dibuat dengan bentuk dan ukuran tertentu, dan hanya admin yang bisa membaca.
+- Perbaikan: catatan sumber, pasang, dan izin notifikasi sejak v1.9.0 selalu ditolak server karena aturannya belum diterbitkan.
+
+---
+
 ## v1.16.2 — Tombol kembali tidak lagi tertutup bilah status
 > Diperbarui dari v1.16.1 (Desember 2026)
 

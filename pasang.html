@@ -169,6 +169,7 @@ h1{font-size:24px;line-height:1.25;color:var(--pd);margin:10px 0 6px}
       var chrome = $('btn-chrome');
       chrome.href = 'intent://' + here + '#Intent;scheme=https;package=com.android.chrome;end';
       chrome.hidden = false;
+      chrome.addEventListener('click', function () { catat('pasang', 'chrome'); });
       $('inapp-open').textContent = '"Buka di Chrome" atau "Buka di browser"';
       $('inapp-steps').querySelector('.ico').innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
     } else {
@@ -189,6 +190,19 @@ h1{font-size:24px;line-height:1.25;color:var(--pd);margin:10px 0 6px}
     show('s-desktop');
   }
 
+  // Statistik anonim: berapa yang membuka halaman ini, menekan tombol, dan jadi memasang.
+  window.ikAnalyticsContext = function () { return { screen: 'pasang' }; };
+  function catat(kind, target, sekali) {
+    if (window.IKAnalytics) IKAnalytics[sekali ? 'sekali' : 'track'](kind, target);
+    else (window._ikCatatQ = window._ikCatatQ || []).push([kind, target, sekali ? 1 : 0]);
+  }
+  catat('pasang', 'buka');
+  window.addEventListener('load', function () {
+    var a = document.createElement('script'); a.src = '/analytics-core.js';
+    a.onload = function () { var b = document.createElement('script'); b.src = '/analytics-tracker.js'; b.onload = function () { IKAnalytics.start(); }; document.head.appendChild(b); };
+    document.head.appendChild(a);
+  });
+
   // Tombol pasang bawaan Chrome/Edge (Android & komputer).
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) {
@@ -199,6 +213,7 @@ h1{font-size:24px;line-height:1.25;color:var(--pd);margin:10px 0 6px}
   });
   function install() {
     if (!deferred) return;
+    catat('pasang', 'klik');
     deferred.prompt();
     deferred.userChoice.then(function (r) {
       if (r && r.outcome === 'accepted') { $('btn-install').hidden = true; $('btn-install-desktop').hidden = true; show('install-ok'); }
@@ -209,14 +224,12 @@ h1{font-size:24px;line-height:1.25;color:var(--pd);margin:10px 0 6px}
   $('btn-install-desktop').addEventListener('click', install);
   window.addEventListener('appinstalled', function () {
     $('btn-install').hidden = true; show('install-ok');
-    try {
-      var q = JSON.parse(localStorage.getItem('ik_funnel_q_v1') || '[]');
-      if (!q.some(function (x) { return x[0] === 'install'; })) { q.push(['install', android ? 'android' : 'desktop']); localStorage.setItem('ik_funnel_q_v1', JSON.stringify(q)); }
-    } catch (e) {}
+    catat('install', android ? 'android' : 'desktop', true);
   });
 
   $('btn-copy').addEventListener('click', function () {
     var url = location.href, btn = this;
+    catat('pasang', 'salin');
     var ok = function () { btn.textContent = '✓ Link disalin. Tempel di Safari/Chrome'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { prompt('Salin link ini:', url); });
     else prompt('Salin link ini:', url);
