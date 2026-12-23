@@ -59,17 +59,14 @@ uji('Admin: gagal simpan mengembalikan nilai lama; gagal hapus tidak menghilangk
     ikSaveStrict=async()=>false;await adminApprove('z');const a=[k.status,k.approved_ms,kirim.length];fsDel=async()=>false;confirmDelete('kajian','z','Z');await executeDelete();const c=DB.kajian.length;
     ikSaveStrict=async()=>true;await adminApprove('z');const z=DB.kajian[0],d=[z.status,z.approved_ms>0,kirim.length];fsDel=async()=>true;confirmDelete('kajian','z','Z');await executeDelete();return {a,c,d,e:DB.kajian.length};});
   assert.deepEqual(r.a,['pending',undefined,0]);assert.equal(r.c,1);assert.deepEqual(r.d,['approved',true,3]);assert.equal(r.e,0);});
-uji('Dzikir, tasbih, doa, menu, dan tanda waqaf',async b=>{const p=await siap(b);
+uji('Dzikir, doa, menu, dan tanda waqaf',async b=>{const p=await siap(b);
   const r=await p.evaluate(async()=>{const jeda=t=>new Promise(r=>setTimeout(r,t)),o={};goScreen('dzikir');await jeda(700);o.dz=document.getElementById('scr-dzikir').innerText.length;o.waqaf=/\s[\u06D6-\u06DC]/.test([...document.querySelectorAll('#scr-dzikir .ib-ar')].map(x=>x.textContent).join('\n'));IKIbadah.dzKetuk(0);
-    goScreen('tasbih');await jeda(200);for(let i=0;i<34;i++)IKIbadah.tbKetuk();o.tb=[document.getElementById('tb-n').textContent,document.getElementById('tb-h').textContent];
     goScreen('doa');await jeda(300);o.doa=document.querySelectorAll('#scr-doa details').length;IKIbadah.doaTab('lengkap');await jeda(800);o.gagal=document.getElementById('scr-doa').innerText;
-    goScreen('ibadah');await jeda(200);o.menu=document.getElementById('scr-ibadah').innerText;return o;});
-  assert.ok(r.dz>500);assert.equal(r.waqaf,false);assert.deepEqual(r.tb,['1','34']);assert.ok(r.doa>=30);assert.match(r.gagal,/Belum bisa dimuat|koneksi/);assert.match(r.menu,/Zakat/);assert.deepEqual(p._err,[]);});
-uji('Hijriah dan zakat',async b=>{const p=await siap(b);
-  const r=await p.evaluate(()=>{const u=IKIbadah._uji;return {h:u.hijri('2026-12-23'),p:[u.puasa({d:1,m:10},1),u.puasa({d:13,m:12},4),u.puasa({d:9,m:12},1),u.puasa({d:14,m:7},4),u.puasa({d:2,m:7},4),u.puasa({d:3,m:7},5)].map(x=>x&&x[1]),
-    m:u.hitungMaal({tunai:3e8,emas:0,harga:25e5,dagang:0,utang:0}),k:u.hitungMaal({tunai:3e8,emas:0,harga:25e5,dagang:0,utang:1e8}),nol:u.hitungMaal({tunai:3e8,emas:0,harga:0,dagang:0,utang:0}).wajib,f:u.hitungFitrah({jiwa:4,beras:15000}),b:[u.bersih('1.250.000'),u.bersih('12,5'),u.bersih('')]};});
-  assert.deepEqual(r.h,{d:14,m:7,y:1448});assert.match(r.p[0],/haram/);assert.match(r.p[1],/Tasyrik/);assert.match(r.p[2],/Arafah/);assert.match(r.p[3],/Ayyamul/);assert.equal(r.p[4],'Puasa Kamis');assert.equal(r.p[5],null);
-  assert.equal(r.m.zakat,75e5);assert.equal(r.k.wajib,false);assert.equal(r.nol,false);assert.equal(r.f.kg,10);assert.equal(r.f.uang,150000);assert.deepEqual(r.b,[1250000,12.5,0]);});
+    goScreen('ibadah');await jeda(200);o.menu=document.getElementById('scr-ibadah').innerText;ikRenderShortcut();o.pintas=document.getElementById('ik-short').textContent;o.jml=document.querySelectorAll('.ik-short-i').length;o.sisa=document.querySelectorAll('#scr-tasbih,#scr-zakat').length;return o;});
+  assert.ok(r.dz>500);assert.equal(r.waqaf,false);assert.ok(r.doa>=30);assert.match(r.gagal,/Belum bisa dimuat|koneksi/);assert.match(r.menu,/Kalender Hijriah/);assert.doesNotMatch(r.menu+r.pintas,/Tasbih|Zakat/);assert.equal(r.jml,10);assert.equal(r.sisa,0);assert.deepEqual(p._err,[]);});
+uji('Hijriah dan puasa',async b=>{const p=await siap(b);
+  const r=await p.evaluate(()=>{const u=IKIbadah._uji;return {h:u.hijri('2026-12-23'),p:[u.puasa({d:1,m:10},1),u.puasa({d:13,m:12},4),u.puasa({d:9,m:12},1),u.puasa({d:14,m:7},4),u.puasa({d:2,m:7},4),u.puasa({d:3,m:7},5)].map(x=>x&&x[1])};});
+  assert.deepEqual(r.h,{d:14,m:7,y:1448});assert.match(r.p[0],/haram/);assert.match(r.p[1],/Tasyrik/);assert.match(r.p[2],/Arafah/);assert.match(r.p[3],/Ayyamul/);assert.equal(r.p[4],'Puasa Kamis');assert.equal(r.p[5],null);});
 uji('Banner pasang aplikasi tidak menutupi kepala halaman',async b=>{const p=await siap(b);
   const r=await p.evaluate(async()=>{document.body.insertAdjacentHTML('afterbegin','<div class="pwa-install-banner" id="tes">x</div>');await new Promise(r=>setTimeout(r,500));const a=document.getElementById('tes').getBoundingClientRect(),n=document.querySelector('#gnav').getBoundingClientRect();goScreen('prayer');return {top:a.top,bawah:a.bottom,nav:n.bottom,sembunyi:getComputedStyle(document.getElementById('tes')).display};});
   assert.ok(r.top>400);assert.ok(r.bawah<=r.nav-60);assert.equal(r.sembunyi,'none');});
