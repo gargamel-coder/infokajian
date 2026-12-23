@@ -2,6 +2,15 @@
 
 ---
 
+## v1.17.1 — Persentase notifikasi dibuka
+> Diperbarui dari v1.17.0 (Desember 2026)
+
+- Admin > Analitik: bagian "Notifikasi dibuka" (dibuka, terkirim, persen) untuk pengingat, kajian baru, dan status kiriman. Ikut di Ekspor CSV.
+- Pengirim pengingat dan Cloud Functions menyimpan jumlah terkirim di `pushStats` (angka saja, tanpa identitas, admin tidak dihitung). Hanya admin yang bisa membaca, hanya server yang bisa menulis.
+- Perbaikan: ketukan notifikasi saat yang terbuka hanya /pasang atau link yang dibagikan kini tetap membuka kajiannya.
+
+---
+
 ## v1.17.0 — Analitik tamu, pencarian tanpa hasil, dan kotak Masukan
 > Diperbarui dari v1.16.2 (Desember 2026)
 

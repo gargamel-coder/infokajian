@@ -15,6 +15,7 @@
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
  function fmt(n){return (typeof n==='number')?n.toLocaleString('id-ID'):'-';}
  function persen(a,b){return b?Math.round(a/b*100)+'%':'-';}
+ function persenBuka(r){return r.kirim?Math.min(100,Math.round(r.buka/r.kirim*100))+'%':'-';}
  function konteks(){return root.ikAnalyticsContext?root.ikAnalyticsContext():{};}
  function adminNih(c){return !!(c&&c.db&&c.user&&c.user.role==='admin');}
  function kartu(judul,isi,ket){return '<section class="card" style="padding:14px;margin-bottom:10px"><p style="font-weight:700;font-size:13px;margin-bottom:'+(ket?2:8)+'px">'+judul+'</p>'+(ket?'<p style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:8px">'+ket+'</p>':'')+isi+'</section>';}
@@ -59,10 +60,10 @@
   data=null;lastSummary=null;if(ex)ex.disabled=true;
   var sejak=Date.now()-60*DAY;
   function ambil(koleksi,kolom){return c.db.collection(koleksi).where(kolom,'>=',sejak).orderBy(kolom,'desc').limit(BATAS).get().then(function(snap){var a=[];snap.forEach(function(d){a.push(d.data());});return a;});}
-  return Promise.resolve().then(function(){return Promise.all([ambil('appVisits','t'),ambil('analyticsEvents','clientTime')]);}).then(function(h){
+  return Promise.resolve().then(function(){return Promise.all([ambil('appVisits','t'),ambil('analyticsEvents','clientTime'),ambil('pushStats','t').catch(function(){return null;})]);}).then(function(h){
    if(!adminNih(konteks())||!document.getElementById('ik-an-body')||document.getElementById('ik-an-body')!==body)return;
    if(!root.IKAnalyticsCore){status.textContent='Pustaka ringkasan belum termuat.';return;}
-   data={visits:h[0],events:root.IKAnalyticsCore.flatten(h[0]).concat(h[1]),partial:h[0].length>=BATAS||h[1].length>=BATAS};
+   data={visits:h[0],push:h[2],events:root.IKAnalyticsCore.flatten(h[0]).concat(h[1]),partial:h[0].length>=BATAS||h[1].length>=BATAS};
    tampil();
    status.textContent='Dimuat: '+fmt(h[0].length)+' catatan kunjungan dan '+fmt(h[1].length)+' data lama. Terakhir: '+new Date().toLocaleTimeString('id-ID');
    if(ex)ex.disabled=false;
@@ -76,6 +77,8 @@
   var hari=document.getElementById('ik-an-hari'),alat=document.getElementById('ik-an-alat'),c=konteks();
   var o={now:Date.now(),days:hari&&hari.value==='7'?7:30,dev:alat&&alat.value||'',partial:data.partial};
   var s=lastSummary=root.IKAnalyticsCore.summarize(data.events,o);s.kataKosong=root.IKAnalyticsCore.terms(data.visits,o);
+  // Jumlah terkirim tidak punya jenis perangkat, jadi persentase hanya untuk semua perangkat.
+  s.push=data.push&&!o.dev?root.IKAnalyticsCore.push(data.push,s.bukaPush,o):null;
   s.top.forEach(function(t){t.nama=c.nama&&c.nama(t.kind,t.target)||t.target;});
   function stat(l,v){return '<div class="admin-stat" style="min-width:88px"><p style="font-size:20px;font-weight:800;color:#fff">'+esc(v)+'</p><p style="font-size:10px;color:rgba(255,255,255,.75);font-weight:700">'+l+'</p></div>';}
   var layar=s.fitur.filter(function(r){return r.kind==='pageview';}),tombol=s.fitur.filter(function(r){return r.kind==='fitur';});
@@ -94,6 +97,8 @@
    +kartu('Pencarian',(cAda+cKosong?'<p style="font-size:12px;margin-bottom:8px">'+fmt(cAda+cKosong)+' pencarian, <b>'+persen(cKosong,cAda+cKosong)+'</b> tidak menemukan hasil.</p>':'')+tabel(['Dicari tapi tidak ada','Orang'],s.kataKosong.map(function(r){return [r.kata,r.orang];}))
      +(s.filter.length?'<div style="margin-top:10px">'+tabel(['Filter dipakai','Kali'],s.filter.map(function(r){return [punya(FILTER,r.target)||r.target,r.count];}))+'</div>':''),'Bahan untuk menambah kajian yang memang dicari orang.')
    +kartu('Konten teratas',tabel(['Judul/nama','Dibuka','Orang'],s.top.map(function(t){return [punya(KONTEN,t.kind)+': '+t.nama,t.count,t.orang];})))
+   +kartu('Notifikasi dibuka',o.dev?'<p style="font-size:12px;color:var(--muted)">Pilih "Semua perangkat" untuk melihat persentasenya.</p>':!s.push?'<p style="font-size:12px;color:var(--muted)">Jumlah terkirim gagal dimuat. Tekan Muat Data untuk mencoba lagi.</p>'
+     :tabel(['Jenis','Dibuka','Terkirim','Persen'],s.push.map(function(r){return [r.nama,r.buka,r.kirim,persenBuka(r)];})),'Dihitung per perangkat sejak v1.17.1, admin tidak termasuk. "Terkirim" berarti diterima layanan notifikasi, belum tentu terlihat di layar.')
    +kartu('Hambatan',tabel(['Kejadian','Perangkat'],[['Izin lokasi ditolak',h.gpsTolak],['... di antaranya tetap membuka kajian',h.gpsTolakLanjut],['Lokasi gagal didapat',h.gpsGagal],['Izin notifikasi ditolak',h.notifTolak],['Gagal masuk (login)',h.loginGagal]]))
    +kartu('Yang membuat tamu diminta masuk',tabel(['Dari halaman','Kali','Orang'],s.pemicuLogin.map(function(r){var k=r.target.slice(6);return [punya(LAYAR,k)||punya(FITUR,k)||k,r.count,r.orang];})))
    +kartu('Kembali lagi',tabel(['Sejak kunjungan pertama','Kembali','Dari'],s.kembali.map(function(k){return ['Setelah '+k.hari+' hari atau lebih',persen(k.kembali,k.dari),k.dari];})),'Dari perangkat yang tercatat 60 hari terakhir. iPhone bisa menghapus tanda pengenal situs yang lama tidak dibuka, jadi angka aslinya bisa lebih tinggi.')
@@ -113,6 +118,7 @@
   blok(['konten','jenis','jumlah','orang'],s.top.map(function(t){return [t.nama||t.target,t.kind,t.count,t.orang];}));
   blok(['sumber','orang','login','pasang'],s.source.map(function(t){return [t.target,t.count,t.login,t.pasang];}));
   blok(['hambatan','perangkat'],Object.keys(s.hambatan).map(function(k){return [k,s.hambatan[k]];}));
+  if(s.push)blok(['notifikasi','dibuka','terkirim','gagal','persen_dibuka'],s.push.map(function(r){return [r.nama,r.buka,r.kirim,r.gagal,persenBuka(r)];}));
   blok(['kembali_setelah_hari','kembali','dari'],s.kembali.map(function(k){return [k.hari,k.kembali,k.dari];}));
   blok(['trend_tanggal','pageview'],s.trend.map(function(r){return [r.date,r.pageviews];}));
   return rows.map(function(r){return r.map(csvSel).join(',');}).join('\n');

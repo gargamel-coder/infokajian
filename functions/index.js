@@ -195,6 +195,7 @@ async function saveNotificationsToFirestore(uids, payload) {
 async function sendMulticast(tokens, message, tokenToUid) {
   let totalSuccess = 0;
   let totalFail    = 0;
+  const hasil      = [];   // [uid, berhasil] per perangkat, untuk catatPush
 
   for (let i = 0; i < tokens.length; i += FCM_BATCH) {
     const chunk = tokens.slice(i, i + FCM_BATCH);
@@ -204,16 +205,34 @@ async function sendMulticast(tokens, message, tokenToUid) {
       const response = await fcm.sendEachForMulticast(msg);
       totalSuccess += response.successCount;
       totalFail    += response.failureCount;
+      response.responses.forEach((r, idx) => hasil.push([tokenToUid.get(chunk[idx]), !!r.success]));
 
       if (response.failureCount > 0) {
         await cleanupInvalidTokens(response, chunk, tokenToUid);
       }
     } catch (err) {
       logger.error("[FCM] sendEachForMulticast error:", err);
+      chunk.forEach(token => hasil.push([tokenToUid.get(token), false]));
     }
   }
 
   logger.info(`[FCM] Sent: ${totalSuccess} success, ${totalFail} fail.`);
+  return hasil;
+}
+
+// ─── Helper: jumlah push terkirim untuk Admin > Analitik ─────────────────────
+// Hanya angka, tanpa identitas. Admin tidak dihitung karena kliknya juga tidak
+// dicatat. Gagal mencatat tidak boleh mengganggu pengiriman.
+// Bentuk dokumen SAMA dengan catatPush di scripts/kirim-pengingat.cjs.
+async function catatPush(id, kajianId, type, hasil) {
+  try {
+    const snap  = await db.collection("users").where("role", "==", "admin").select().get();
+    const admin = new Set(snap.docs.map(d => d.id));
+    const h     = hasil.filter(([uid]) => !admin.has(uid));
+    if (!h.length) return;
+    const sent = h.filter(x => x[1]).length;
+    await db.collection("pushStats").doc(id).set({ t: Date.now(), type, kajianId: String(kajianId), sent, failed: h.length - sent });
+  } catch (e) { logger.warn("[FCM] statistik push tidak tersimpan:", e); }
 }
 
 // ─── Core: proses kajian dan kirim notif ─────────────────────────────────────
@@ -294,7 +313,8 @@ async function processKajian(kajianId, kajianData) {
       webpush: { headers: { Urgency: "high", TTL: "86400" } },
     };
 
-    await sendMulticast(tokens, message, tokenToUid);
+    const hasil = await sendMulticast(tokens, message, tokenToUid);
+    await catatPush(notifId, kajianId, "new_kajian", hasil);
   }
 
   // 4. Tandai kajian sudah diproses
@@ -354,10 +374,11 @@ async function notifyContributorServer({ kajianId, submittedBy, status }) {
   const tokenToUid = await fetchTokenMap([submittedBy]);
   const tokens = [...tokenToUid.keys()];
   if (tokens.length) {
-    await sendMulticast(tokens, {
+    const hasil = await sendMulticast(tokens, {
       data: { id, title, body, kajianId: kajianId, type: notif.type },
       webpush: { headers: { Urgency: "high", TTL: "86400" } },
     }, tokenToUid);
+    await catatPush(id, kajianId, notif.type, hasil);
   }
   logger.info(`[FCM] contributor notified: ${submittedBy} status=${status}`);
 }
