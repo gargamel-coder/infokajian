@@ -2,6 +2,14 @@
 
 ---
 
+## v1.16.1 — Menu Tasbih dan Zakat dihapus
+> Diperbarui dari v1.16.0 (Desember 2026)
+
+- Menu, layar, dan kode Tasbih serta Kalkulator Zakat dihapus dari beranda, Semua Menu, dan tautan langsung.
+- Pintasan beranda kini 10 menu dalam dua baris berisi lima.
+
+---
+
 ## v1.16.0 — Keterangan kajian terupdate, menu ibadah, dan audit fungsi
 > Diperbarui dari v1.15.0 (Desember 2026)
 

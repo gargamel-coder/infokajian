@@ -1,4 +1,4 @@
-/* Info Kajian — alat ibadah harian: dzikir, doa, tasbih, kalender hijriah, zakat.
+/* Info Kajian — alat ibadah harian: dzikir, doa, kalender hijriah, dan Semua Menu.
    Dimuat terpisah dari index.html; memakai pembantu global di sana
    (ikEsc, today, addDays, fmtDateShort, fmtDateLong, showToast, emptyStateHTML, goScreen).
    Teks dzikir/doa bawaan: /data/doa.json. Semua catatan pengguna hanya di perangkat. */
@@ -10,7 +10,6 @@ function baca(k, bawaan) { try { var v = JSON.parse(localStorage.getItem(k) || '
 function tulis(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 function el(id) { return document.getElementById(id); }
 function getar(p) { if (navigator.vibrate) { try { navigator.vibrate(p); } catch (e) {} } }
-function angka(n) { return Number(n || 0).toLocaleString('id-ID'); }
 
 var CSS = '\
 .ib-ar{font-family:"Amiri","Scheherazade New","Traditional Arabic",serif;font-size:25px;line-height:2.05;text-align:right;direction:rtl;color:var(--ink);overflow-wrap:anywhere}\
@@ -35,10 +34,6 @@ var CSS = '\
 .ib-d[open] summary svg{transform:rotate(90deg)}\
 .ib-d>div{padding:0 16px 16px}\
 .ib-h{font-size:12.5px;font-weight:800;color:var(--muted);margin:18px 2px 8px}\
-.ib-tb{width:230px;height:230px;border-radius:50%;margin:18px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--p);color:var(--onp);box-shadow:0 10px 30px rgba(26,106,159,.28);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .08s}\
-.ib-tb:active{transform:scale(.97)}\
-.ib-tb b{font-size:68px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}\
-.ib-tb span{font-size:14px;font-weight:700;opacity:.85;margin-top:8px}\
 .ib-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}\
 .ib-cal .h{font-size:11px;font-weight:700;color:var(--muted);padding:4px 0}\
 .ib-c{border-radius:10px;padding:6px 0 5px;border:1.5px solid transparent;min-height:46px}\
@@ -194,44 +189,6 @@ function salin(btn) {
   navigator.clipboard.writeText(t).then(function () { showToast('Doa disalin', 's'); }, function () { showToast('Gagal menyalin', 'e'); });
 }
 
-// ══ TASBIH ══
-var BACAAN = [
-  ['Subhanallah', 'سُبْحَانَ اللَّهِ', 'Mahasuci Allah'],
-  ['Alhamdulillah', 'الْحَمْدُ لِلَّهِ', 'Segala puji bagi Allah'],
-  ['Allahu Akbar', 'اللَّهُ أَكْبَرُ', 'Allah Mahabesar'],
-  ['Laa ilaaha illallah', 'لَا إِلَٰهَ إِلَّا اللَّهُ', 'Tidak ada ilah yang berhak disembah selain Allah'],
-  ['Astaghfirullah', 'أَسْتَغْفِرُ اللَّهَ', 'Aku memohon ampun kepada Allah'],
-  ['Shalawat', 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', 'Ya Allah, limpahkanlah shalawat kepada Muhammad']
-];
-var K_TB = 'ik_tasbih_v1';
-function tb() {
-  var s = Object.assign({ b: 0, t: 33, n: 0, d: today(), h: 0 }, baca(K_TB, {}));
-  if (s.d !== today()) { s.d = today(); s.h = 0; }
-  if (!BACAAN[s.b]) s.b = 0;
-  return s;
-}
-function tbTeks(s) {
-  if (!s.t) return ['' + s.n, 'ketuk untuk menghitung'];
-  var r = s.n % s.t, p = Math.floor(s.n / s.t);
-  return ['' + (r || (s.n ? s.t : 0)), 'dari ' + s.t + (p ? ' · putaran ' + (r ? p + 1 : p) : '')];
-}
-function renderTasbih() {
-  var b = el('tasbih-body'); if (!b) return;
-  hurufArab();
-  var s = tb(), x = BACAAN[s.b], t = tbTeks(s);
-  b.innerHTML = '<div class="tabs">' + BACAAN.map(function (y, i) { return '<button class="ib-chip ' + (i === s.b ? 'on' : '') + '" onclick="IKIbadah.tbSet(\'b\',' + i + ')">' + y[0] + '</button>'; }).join('') + '</div>'
-    + '<div style="text-align:center;margin-top:18px"><p class="ib-ar" lang="ar" style="text-align:center;font-size:32px;line-height:1.8">' + x[1] + '</p><p style="font-size:13px;color:var(--muted)">' + x[2] + '</p></div>'
-    + '<button class="ib-tb" onclick="IKIbadah.tbKetuk()" aria-label="Hitung satu"><b id="tb-n">' + t[0] + '</b><span id="tb-t">' + t[1] + '</span></button>'
-    + '<div style="display:flex;justify-content:center;gap:8px;margin-bottom:14px">' + [33, 99, 100, 0].map(function (v) { return '<button class="ib-chip ' + (s.t === v ? 'on' : '') + '" onclick="IKIbadah.tbSet(\'t\',' + v + ')">' + (v || 'Bebas') + '</button>'; }).join('') + '</div>'
-    + '<div class="card" style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between"><p style="font-size:14px;color:var(--sub)">Total hari ini <b id="tb-h" style="color:var(--ink)">' + angka(s.h) + '</b></p><button onclick="IKIbadah.tbNol()" style="font-size:13px;font-weight:700;color:var(--acc);padding:6px 0">Mulai dari nol</button></div>';
-}
-function tbKetuk() {
-  var s = tb(); s.n++; s.h++; tulis(K_TB, s);
-  var t = tbTeks(s);
-  el('tb-n').textContent = t[0]; el('tb-t').textContent = t[1]; el('tb-h').textContent = angka(s.h);
-  getar(s.t && s.n % s.t === 0 ? [80, 60, 80] : 12);
-}
-
 // ══ KALENDER HIJRIAH ══
 var BULAN_H = ['Muharram', 'Safar', 'Rabiul Awal', 'Rabiul Akhir', 'Jumadil Awal', 'Jumadil Akhir', 'Rajab', 'Syakban', 'Ramadhan', 'Syawal', 'Zulkaidah', 'Zulhijjah'];
 var hj = { mulai: '' }, _fmtH = null;
@@ -296,69 +253,12 @@ function renderHijri() {
     + '<p class="ib-src">Kalender memakai hitungan Ummul Qura. Awal bulan di Indonesia bisa berbeda satu hari. Untuk Ramadhan, Idul Fitri, dan Idul Adha, ikuti pengumuman resmi pemerintah, lalu sesuaikan di sini.</p></div>';
 }
 
-// ══ ZAKAT ══
-var zk = { tab: 'maal' };
-var NISHAB_GRAM = 85;
-function bersih(v) { var n = parseFloat(String(v == null ? '' : v).replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '')); return isFinite(n) ? n : 0; }
-function hitungMaal(o) {
-  var harta = o.tunai + o.emas * o.harga + o.dagang, bersihnya = Math.max(0, harta - o.utang), nishab = NISHAB_GRAM * o.harga;
-  return { harta: bersihnya, nishab: nishab, wajib: nishab > 0 && bersihnya >= nishab, zakat: nishab > 0 && bersihnya >= nishab ? bersihnya * 0.025 : 0 };
-}
-function hitungHasil(o) {
-  var total = o.gaji + o.lain, nishab = NISHAB_GRAM * o.harga / 12;
-  return { harta: total, nishab: nishab, wajib: nishab > 0 && total >= nishab, zakat: nishab > 0 && total >= nishab ? total * 0.025 : 0 };
-}
-function hitungFitrah(o) { return { kg: o.jiwa * 2.5, liter: o.jiwa * 3.5, uang: o.jiwa * 2.5 * o.beras }; }
-var ISIAN = {
-  maal: [['harga', 'Harga emas per gram hari ini (Rp)', 'Lihat di situs Antam atau Pegadaian'], ['tunai', 'Tabungan, deposito, dan uang tunai (Rp)', ''], ['emas', 'Emas simpanan (gram)', 'Boleh pakai koma, misalnya 12,5'], ['dagang', 'Barang dagangan, saham, dan piutang lancar (Rp)', ''], ['utang', 'Utang yang jatuh tempo (Rp)', '']],
-  hasil: [['harga', 'Harga emas per gram hari ini (Rp)', 'Lihat di situs Antam atau Pegadaian'], ['gaji', 'Penghasilan per bulan (Rp)', ''], ['lain', 'Penghasilan lain bulan ini (Rp)', '']],
-  fitrah: [['jiwa', 'Jumlah orang yang ditanggung', ''], ['beras', 'Harga beras per kg yang biasa dimakan (Rp)', '']]
-};
-function rp(n) { return 'Rp' + angka(Math.round(n)); }
-function zkBaris(v) {
-  if (v === '' || v == null) return '';
-  var m = String(v).replace(/[^\d,]/g, '').split(','), a = m[0].replace(/^0+(?=\d)/, '');
-  return (a ? a.replace(/\B(?=(\d{3})+$)/g, '.') : '') + (m.length > 1 ? ',' + m[1].slice(0, 2) : '');
-}
-function zkHasil() {
-  var w = el('zk-hasil'); if (!w) return;
-  var s = baca('ik_zakat_v1', {}), o = {};
-  ISIAN[zk.tab].forEach(function (f) { o[f[0]] = bersih(s[f[0]]); });
-  if (zk.tab === 'fitrah') {
-    var f = hitungFitrah(o);
-    w.innerHTML = o.jiwa ? '<p>Zakat fitrah untuk ' + angka(o.jiwa) + ' orang</p><b class="v">' + f.kg.toLocaleString('id-ID') + ' kg beras</b><p>atau ' + f.liter.toLocaleString('id-ID') + ' liter' + (o.beras ? ', setara uang <b>' + rp(f.uang) + '</b>' : '') + '</p>' : '<p>Isi jumlah orang untuk melihat hasilnya.</p>';
-    return;
-  }
-  if (!o.harga) { w.innerHTML = '<p>Isi harga emas hari ini untuk menghitung nishab.</p>'; return; }
-  var r = zk.tab === 'maal' ? hitungMaal(o) : hitungHasil(o);
-  w.innerHTML = '<p>' + (r.wajib ? 'Zakat yang perlu dikeluarkan' : 'Belum mencapai nishab') + '</p><b class="v">' + (r.wajib ? rp(r.zakat) : 'Belum wajib zakat') + '</b><p>' + (zk.tab === 'maal' ? 'Harta bersih ' : 'Penghasilan ') + rp(r.harta) + '<br>Nishab ' + rp(r.nishab) + (zk.tab === 'maal' ? ' (85 gram emas)' : ' per bulan (85 gram emas dibagi 12)') + '</p>';
-}
-function renderZakat() {
-  var b = el('zakat-body'); if (!b) return;
-  var s = baca('ik_zakat_v1', {});
-  b.innerHTML = tabHTML(zk.tab, [['maal', 'Harta'], ['hasil', 'Penghasilan'], ['fitrah', 'Fitrah']], 'zkTab')
-    + '<div class="card" style="padding:16px;margin-bottom:12px">' + ISIAN[zk.tab].map(function (f) {
-      return '<div class="field"><label class="lbl" for="zk-' + f[0] + '">' + f[1] + '</label><input class="inp" id="zk-' + f[0] + '" inputmode="' + (f[0] === 'emas' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="0" value="' + ikEsc(zkBaris(s[f[0]])) + '" oninput="IKIbadah.zkIsi(\'' + f[0] + '\',this)">' + (f[2] ? '<p style="font-size:12px;color:var(--muted);margin-top:4px">' + f[2] + '</p>' : '') + '</div>';
-    }).join('') + '<div class="ib-hs" id="zk-hasil" aria-live="polite"></div></div>'
-    + '<p class="ib-src" style="padding:0 4px 16px">' + {
-      maal: 'Zakat harta 2,5% bila harta bersih mencapai nishab dan sudah dimiliki satu tahun hijriah. Emas perhiasan yang dipakai wajar diperselisihkan ulama.',
-      hasil: 'Zakat penghasilan 2,5% mengikuti cara BAZNAS: penghasilan sebulan dibandingkan dengan nishab setahun dibagi 12. Sebagian ulama menghitungnya setelah setahun.',
-      fitrah: 'Takaran 2,5 kg atau 3,5 liter makanan pokok per orang, dibayar sebelum sholat Idul Fitri. Besaran uang mengikuti ketetapan BAZNAS atau amil setempat.'
-    }[zk.tab] + (zk.tab === 'fitrah' ? '' : ' BAZNAS menetapkan nilai nishab resmi tiap tahun, jadi angkanya bisa berbeda dari hitungan harga emas harian.') + ' Angka yang Anda isi hanya tersimpan di perangkat ini.</p>';
-  zkHasil();
-}
-function zkIsi(f, i) {
-  var s = baca('ik_zakat_v1', {});
-  if (f !== 'emas') i.value = i.value.replace(/,/g, '');
-  i.value = zkBaris(i.value); s[f] = i.value; tulis('ik_zakat_v1', s); zkHasil();
-}
-
 // ══ SEMUA MENU ══
 var MENU = [
   ['Ibadah harian', [['prayer', 'Waktu Sholat', 'Jadwal hari ini, satu bulan, dan tanda sholat', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'], ['quran', "Al-Qur'an", 'Mushaf, terjemah, dan hafalan', '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'],
     ['dzikir', 'Dzikir', 'Pagi, petang, dan setelah sholat', '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>'], ['doa', 'Kumpulan Doa', 'Doa sehari-hari dengan arti dan sumbernya', '<path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11z"/>'],
-    ['tasbih', 'Tasbih', 'Penghitung dzikir', '<circle cx="12" cy="5" r="2.2"/><circle cx="18" cy="9.5" r="2.2"/><circle cx="16" cy="17" r="2.2"/><circle cx="8" cy="17" r="2.2"/><circle cx="6" cy="9.5" r="2.2"/>'], ['qibla', 'Arah Kiblat', 'Kompas menuju Ka\'bah', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
-    ['hijri', 'Kalender Hijriah', 'Puasa sunnah, hari penting, utang puasa', '<path d="M20 13.500A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.500z"/>'], ['zakat', 'Kalkulator Zakat', 'Harta, penghasilan, dan fitrah', '<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16.500h.01M12 16.500h.01M16 16.500h.01"/>']]],
+    ['qibla', 'Arah Kiblat', 'Kompas menuju Ka\'bah', '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'],
+    ['hijri', 'Kalender Hijriah', 'Puasa sunnah, hari penting, utang puasa', '<path d="M20 13.500A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.500z"/>']]],
   ['Kajian', [['kajian', 'Jadwal Kajian', 'Semua kajian mendatang', '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.500h18M8 2.500v4M16 2.500v4"/>'], ['mosques', 'Masjid Terdekat', 'Masjid yang terdaftar di sekitar Anda', '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'],
     ['reminders', 'Pengingat', 'Kajian yang Anda minta diingatkan', '<circle cx="12" cy="13" r="8"/><path d="M12 9.500V13l2.5 1.500M5 3 2.5 5.500M19 3l2.5 2.5"/>'], ['subs', 'Langganan', 'Ustadz dan masjid yang Anda ikuti', '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'],
     ['notes', 'Jurnal Kajian', 'Catatan kajian Anda', '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>'], ['attendance', 'Kehadiran', 'Riwayat kajian yang dihadiri', '<path d="M22 11v1a10 10 0 1 1-6-9.1"/><path d="m22 4-10 10-3-3"/>'], ['leaderboard', 'Papan Peringkat', '', '<path d="M6 20v-7M12 20V5M18 20v-10"/>'], ['badges', 'Badge', '', '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/>']]]
@@ -372,7 +272,7 @@ function renderMenu() {
   }).join('');
 }
 
-var LAYAR = { ibadah: renderMenu, dzikir: renderDzikir, doa: renderDoa, tasbih: renderTasbih, hijri: renderHijri, zakat: renderZakat };
+var LAYAR = { ibadah: renderMenu, dzikir: renderDzikir, doa: renderDoa, hijri: renderHijri };
 window.IKIbadah = {
   render: function (n) { siapkan(); if (n === 'hijri') hj.mulai = ''; return LAYAR[n] && LAYAR[n](); },
   dzTab: function (t) { dz.tab = t; renderDzikir(); },
@@ -382,15 +282,10 @@ window.IKIbadah = {
   doaTab: function (t) { doa.tab = t; renderDoa(); },
   doaCari: function (q) { doa.q = q; doaDaftar(); },
   salin: salin,
-  tbKetuk: tbKetuk,
-  tbSet: function (f, v) { var s = tb(); if (s[f] !== v) { s[f] = v; s.n = 0; tulis(K_TB, s); } renderTasbih(); },
-  tbNol: function () { var s = tb(); s.n = 0; tulis(K_TB, s); renderTasbih(); },
   hjGeser: function (x) { hj.mulai = x > 0 ? awalBulan(addDays(hj.mulai, 32)) : awalBulan(addDays(hj.mulai, -1)); renderHijri(); },
   hjAtur: function (g) { tulis('ik_hijri_geser', g); hj.mulai = ''; renderHijri(); },
   utang: function (x) { tulis('ik_utang_puasa', Math.max(0, (parseInt(baca('ik_utang_puasa', 0), 10) || 0) + x)); renderHijri(); },
-  zkTab: function (t) { zk.tab = t; renderZakat(); },
-  zkIsi: zkIsi,
-  _uji: { puasa: puasa, hijri: hijri, hitungMaal: hitungMaal, hitungHasil: hitungHasil, hitungFitrah: hitungFitrah, bersih: bersih, format: zkBaris, tbTeks: tbTeks }
+  _uji: { puasa: puasa, hijri: hijri }
 };
 // Layar sudah terbuka sebelum berkas ini selesai dimuat.
 try { var kini = screenHistory[screenHistory.length - 1]; if (LAYAR[kini]) window.IKIbadah.render(kini); } catch (e) {}

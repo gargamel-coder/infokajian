@@ -108,8 +108,8 @@ if (location.protocol === 'file:') {
   onload="_onFbLoad()" onerror="_onFbLoad()"></script>
 <!-- Ilustrasi kepala surat Al-Qur'an (SVG dari kode, tanpa makhluk bernyawa) -->
 <script defer src="/quran-ilustrasi.js"></script>
-<!-- Dzikir, doa, tasbih, kalender hijriah, zakat -->
-<script defer src="/ibadah.js?v=1160" onerror="window._ikIbadahGagal=true"></script>
+<!-- Dzikir, doa, kalender hijriah, Semua Menu -->
+<script defer src="/ibadah.js?v=1161" onerror="window._ikIbadahGagal=true"></script>
 <style>
 @font-face{
   font-family:'More Sugar';
@@ -819,7 +819,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 @keyframes hsIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 /* Pintasan bulat */
-.ik-short{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:2px 0 2px}
+.ik-short{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:2px 0 2px}
 .ik-short{row-gap:14px}
 .pr-cek{width:30px;height:30px;border-radius:50%;border:2px solid #9DB6C9;display:flex;align-items:center;justify-content:center;color:transparent;background:#fff;flex-shrink:0}
 .pr-cek svg{width:15px;height:15px}
@@ -1516,26 +1516,12 @@ function showBanner() {
     </div>
     <div class="screen-content" style="padding:16px"><div id="doa-body"></div></div>
   </div>
-  <div id="scr-tasbih" class="screen">
-    <div class="hdr">
-      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="hdr-title">Tasbih</div>
-    </div>
-    <div class="screen-content" style="padding:16px"><div id="tasbih-body"></div></div>
-  </div>
   <div id="scr-hijri" class="screen">
     <div class="hdr">
       <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
       <div class="hdr-title">Kalender Hijriah</div>
     </div>
     <div class="screen-content" style="padding:16px"><div id="hijri-body"></div></div>
-  </div>
-  <div id="scr-zakat" class="screen">
-    <div class="hdr">
-      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="hdr-title">Kalkulator Zakat</div>
-    </div>
-    <div class="screen-content" style="padding:16px"><div id="zakat-body"></div></div>
   </div>
 
   <!-- ════ SCREEN: REMINDERS ════ -->
@@ -2768,8 +2754,8 @@ function onScreenEnter(name) {
   ntSyncKeyboard();
 }
 
-// Layar ibadah (dzikir, doa, tasbih, hijriah, zakat, semua menu) ada di ibadah.js.
-var IK_LAYAR_IBADAH = ['ibadah','dzikir','doa','tasbih','hijri','zakat'];
+// Layar ibadah (dzikir, doa, hijriah, semua menu) ada di ibadah.js.
+var IK_LAYAR_IBADAH = ['ibadah','dzikir','doa','hijri'];
 function ikBukaIbadah(name) {
   if (window.IKIbadah) { window.IKIbadah.render(name); return; }
   const el = document.getElementById(name + '-body');
@@ -2781,7 +2767,7 @@ function ikBukaIbadah(name) {
 // tersembunyi, jadi dipasang lagi ketika kembali terlihat. Di browser tanpa dukungan, layar berperilaku seperti biasa.
 var _ikWake = { want: false, lock: null, pending: false };
 function ikWakeSync(name) {
-  _ikWake.want = name === 'quran' || name === 'quran-read' || name === 'dzikir' || name === 'tasbih';
+  _ikWake.want = name === 'quran' || name === 'quran-read' || name === 'dzikir';
   if (_ikWake.want) ikWakeOn(); else ikWakeOff();
 }
 function ikWakeOn() {
@@ -3481,9 +3467,7 @@ function ikRenderShortcut(){
     {l:'Kehadiran',  s:'attendance',  p:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/>'},
     {l:'Dzikir',     s:'dzikir',      p:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>'},
     {l:'Doa',        s:'doa',         p:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'},
-    {l:'Tasbih',     s:'tasbih',      p:'<circle cx="12" cy="4.5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="14.5" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="6" cy="14.5" r="2"/><circle cx="6" cy="8" r="2"/><path d="M12 20v2.5"/>'},
     {l:'Hijriah',    s:'hijri',       p:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/>'},
-    {l:'Zakat',      s:'zakat',       p:'<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15h.01M12 15h.01M16 15h.01M8 18.3h4"/>'},
     {l:'Semua',      s:'ibadah',      p:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'},
   ];
   el.innerHTML=items.map(function(it){
@@ -5282,7 +5266,7 @@ function ikHandleExtraLinks() {
     return;
   }
   var h = (window.location.hash || '').replace(/^#\/?/, '');
-  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1, ibadah: 1, dzikir: 1, doa: 1, tasbih: 1, hijri: 1, zakat: 1};
+  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1, ibadah: 1, dzikir: 1, doa: 1, hijri: 1};
   if (allowed[h]) goScreen(h);
 }
 
@@ -6870,7 +6854,7 @@ function renderProfile() {
       <span class="menu-label" style="color:var(--danger)">Keluar</span>
     </button>
   </div>
-  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.16.0 · Made with ❤️ for the Ummah</p>`;
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.16.1 · Made with ❤️ for the Ummah</p>`;
   injectNavs();
 }
 
