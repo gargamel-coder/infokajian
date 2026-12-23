@@ -131,6 +131,8 @@ if (location.protocol === 'file:') {
   --font:'Plus Jakarta Sans',sans-serif;
   --r16:16px;--r12:12px;--r10:10px;
   --shadow:0 4px 20px rgba(20,40,58,.06);
+  /* Batas aman atas: bilah status + zona kabur iOS (memudar sampai ±14px di bawahnya). 0 di HP tanpa poni. */
+  --atas:calc(env(safe-area-inset-top,0px) + min(env(safe-area-inset-top,0px),14px));
   --shadow2:0 10px 32px rgba(20,40,58,.10);
 }
 /* height:100dvh (dynamic viewport height) — SELALU mengikuti tinggi
@@ -429,7 +431,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 @media(max-width:374px){
   .nav-item{padding:7px 2px 5px;font-size:9px}
   .nav-item svg{width:20px;height:20px}
-  .hdr{min-height:48px;padding:0 12px}
+  .hdr{min-height:48px;padding-left:12px;padding-right:12px}
   .hdr-title{font-size:15px}
   .btn{padding:12px 16px;font-size:14px}
   .section-title{font-size:15px}
@@ -843,7 +845,9 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 @media (max-width:380px){.ik-short-l{font-size:9.2px;letter-spacing:-.25px}}
 
 /* Tombol back melayang (layar tanpa header) */
-.scr-back-float{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:38px;height:38px;border-radius:11px;background:var(--pl);color:var(--acc);display:none;align-items:center;justify-content:center;z-index:95;box-shadow:var(--shadow);border:1px solid var(--border)}
+.btn-balik{position:absolute;top:calc(14px + var(--atas));left:14px;width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--onp);z-index:2}
+.btn-balik::after{content:'';position:absolute;inset:-6px}
+.scr-back-float{position:absolute;top:calc(14px + var(--atas));left:14px;width:38px;height:38px;border-radius:11px;background:var(--pl);color:var(--acc);display:none;align-items:center;justify-content:center;z-index:95;box-shadow:var(--shadow);border:1px solid var(--border)}
 .scr-back-float:active{transform:scale(.94)}
 
 /* ═══════════ JURNAL / CATATAN KAJIAN (editor ala Notion) ═══════════ */
@@ -1398,9 +1402,9 @@ function showBanner() {
 
   <!-- ════ SCREEN: DETAIL ════ -->
   <div id="scr-detail" class="screen">
-    <div id="detail-hero" style="background:linear-gradient(160deg,#2A80B9 0%,var(--p) 55%,#155A88 100%);padding:calc(48px + env(safe-area-inset-top,0px)) 20px 24px;position:relative;color:var(--onp)">
+    <div id="detail-hero" style="background:linear-gradient(160deg,#2A80B9 0%,var(--p) 55%,#155A88 100%);padding:calc(62px + var(--atas)) 20px 24px;position:relative;color:var(--onp)">
       <div class="ornament-bg" style="opacity:.05"></div>
-      <button onclick="goBack()" style="position:absolute;top:14px;left:14px;width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--onp)">
+      <button class="btn-balik" onclick="goBack()" aria-label="Kembali" title="Kembali">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <div id="detail-tags" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"></div>
@@ -1457,8 +1461,8 @@ function showBanner() {
 
   <!-- ════ SCREEN: PRAYER ════ -->
   <div id="scr-prayer" class="screen">
-    <div id="prayer-hero" style="background:var(--p);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center;position:relative">
-      <button onclick="goBack()" aria-label="Kembali" title="Kembali" style="position:absolute;top:14px;left:14px;width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--onp)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div id="prayer-hero" style="background:var(--p);padding:calc(14px + var(--atas)) 56px 24px;text-align:center;position:relative">
+      <button class="btn-balik" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
       <p style="font-size:13px;color:rgba(255,255,255,.8)">Waktu Sholat</p>
       <p id="prayer-loc" style="font-size:20px;font-weight:800;color:var(--onp);margin-top:4px">Memuat lokasi...</p>
       <p id="prayer-date" style="font-size:13px;color:rgba(255,255,255,.8);margin-top:3px"></p>
@@ -1471,8 +1475,8 @@ function showBanner() {
 
   <!-- ════ SCREEN: QIBLA ════ -->
   <div id="scr-qibla" class="screen">
-    <div style="background:var(--p);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center;position:relative">
-      <button onclick="goBack()" aria-label="Kembali" title="Kembali" style="position:absolute;top:14px;left:14px;width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--onp)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
+    <div style="background:var(--p);padding:calc(14px + var(--atas)) 56px 24px;text-align:center;position:relative">
+      <button class="btn-balik" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
       <p style="font-size:13px;color:rgba(255,255,255,.8)">Arah Kiblat</p>
       <p id="qibla-loc" style="font-size:20px;font-weight:800;color:var(--onp);margin-top:4px">Memuat lokasi...</p>
     </div>
@@ -6854,7 +6858,7 @@ function renderProfile() {
       <span class="menu-label" style="color:var(--danger)">Keluar</span>
     </button>
   </div>
-  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.16.1 · Made with ❤️ for the Ummah</p>`;
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.16.2 · Made with ❤️ for the Ummah</p>`;
   injectNavs();
 }
 

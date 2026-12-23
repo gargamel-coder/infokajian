@@ -2,6 +2,15 @@
 
 ---
 
+## v1.16.2 — Tombol kembali tidak lagi tertutup bilah status
+> Diperbarui dari v1.16.1 (Desember 2026)
+
+- Detail kajian, Waktu Sholat, Arah Kiblat, dan Masuk: tombol kembali turun ke bawah jam/baterai HP berponi beserta zona kaburnya.
+- Nama kota yang panjang di Waktu Sholat dan Arah Kiblat tidak lagi menimpa tombol kembali.
+- Layar sangat sempit: kepala halaman tetap menjaga jarak dari bilah status.
+
+---
+
 ## v1.16.1 — Menu Tasbih dan Zakat dihapus
 > Diperbarui dari v1.16.0 (Desember 2026)
 
