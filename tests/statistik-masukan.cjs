@@ -51,7 +51,7 @@ uji('Admin: Analitik terbaca dan tab Masukan aman dari teks jahat, status tersim
     const snap=a=>({size:a.length,forEach:f=>a.forEach(x=>f({id:x.id,data:()=>x}))});
     const q=k=>({where(){return this},orderBy(){return this},limit(){return this},get:async()=>snap(isi[k]||[]),onSnapshot(){return ()=>{}},doc:id=>({update:async d=>{_ubah.push([k,id,d]);},get:async()=>({exists:false}),set:async()=>{}})});
     window.db=db={collection:q};state.user={id:'adm',role:'admin',full_name:'Admin'};goScreen('admin');});
-  await p.waitForTimeout(500);await p.evaluate(()=>setAdminTab('analytics',document.querySelectorAll('#admin-tabs .tab')[4]));await p.locator('#ik-an-refresh').waitFor();await p.waitForTimeout(500);if(/Belum dimuat/.test(await p.locator('#ik-an-status').innerText()))await p.locator('#ik-an-refresh').click();await p.waitForTimeout(500);
+  await p.waitForTimeout(500);await p.evaluate(()=>setAdminTab('analytics',document.querySelectorAll('#admin-tabs .tab')[4]));await p.locator('#ik-an-rinci summary').click();await p.waitForTimeout(300);
   const t=await p.locator('#ik-an-body').innerText();for(const x of ['Perjalanan pengunjung','parenting','Kajian: Fiqih Sholat','Beranda','Bagikan kajian','ig-bio','Link kajian yang dibagikan','Notifikasi dibuka','75%'])assert.ok(t.includes(x),x+'\n'+t.slice(0,900));
   if(FOTO){await p.setViewportSize({width:390,height:2900});await p.waitForTimeout(300);await foto(p,'analitik');await p.setViewportSize({width:390,height:844});}
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

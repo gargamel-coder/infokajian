@@ -1,11 +1,13 @@
 /* Statistik pemakaian Info Kajian.
-   Mencatat tamu dan pengguna login, tanpa nama, email, atau lokasi. Admin tidak dicatat.
+   Kunjungan tamu dan pengguna login dicatat tanpa nama, email, atau lokasi. Admin tidak dicatat.
+   Khusus tindakan tertentu saat login (lihat aktivitas) disimpan bersama id akunnya.
    Hemat kuota: aktivitas dikumpulkan di perangkat lalu ditulis sebagai satu dokumen
    saat aplikasi ditutup/disembunyikan (atau tiap 5 menit). Isi Jurnal tidak pernah dicatat.
    Dipakai juga oleh pasang.html dan api/halaman.js, jadi file ini tidak bergantung pada SDK Firebase. */
 (function(root){
  'use strict';
- var PROYEK='infokajian-6e053',K_ID='ik_an_id_v1',K_ADMIN='ik_an_admin',K_TUNDA='ik_an_tunda_v1',K_SEKALI='ik_an_sekali_v1',K_ERR='ik_an_err_v1';
+ var PROYEK='infokajian-6e053',K_ID='ik_an_id_v1',K_ADMIN='ik_an_admin',K_TUNDA='ik_an_tunda_v1',K_SEKALI='ik_an_sekali_v1',K_ERR='ik_an_err_v1',K_AKT='ik_an_akt_v1';
+ var AKSI=['install','notif','ingatkan','follow','hadir','bagikan','kalender'];
  var JEDA=300000,MAKS_TUNDA=10;
  var collector=null,timer=null,flushing=null,pending=null,kata=[],mulai=false,errN=0,errSesi={},vital={};
  function context(){try{return root.ikAnalyticsContext?root.ikAnalyticsContext():{};}catch(e){return {};}}
@@ -40,7 +42,7 @@
  function robot(){return !root.IK_AN_PAKSA&&(!!(root.navigator&&root.navigator.webdriver)||/bot|crawl|spider|headless|lighthouse|preview/i.test(ua()));}
  function admin(){
   var u=context().user;
-  if(u&&u.role==='admin'){simpan(K_ADMIN,1);return true;}
+  if(u&&(u.role==='admin'||u.tanpa_statistik===true)){simpan(K_ADMIN,1);return true;}
   return !!baca(K_ADMIN,0); // perangkat admin tetap tidak dihitung saat admin keluar
  }
  function perangkatId(){
@@ -95,6 +97,20 @@
   var s=baca(K_SEKALI,{});if(s[kind])return false;
   if(!track(kind,value))return false;
   s[kind]=1;simpan(K_SEKALI,s);return true;
+ }
+ /* Tindakan pemilik akun: tampil bernama di panel admin. Satu dokumen per akun, tindakan, dan
+    sasaran (id tetap), jadi menekan berulang kali tidak menambah catatan. baru=false: sudah
+    terjadi sebelum sempat dicatat, waktunya tidak diketahui. */
+ function aktivitas(k,sasaran,baru){
+  var c=context(),r=target(sasaran);
+  if(AKSI.indexOf(k)<0||!r||!c.user||!c.user.id||!c.db||!siap())return Promise.resolve(false);
+  var id=c.user.id+'_'+k+'_'+r,sudah=baca(K_AKT,[]);
+  if(!Array.isArray(sudah))sudah=[];if(sudah.indexOf(id)>=0)return Promise.resolve(false);
+  function tandai(){var s=baca(K_AKT,[]);if(!Array.isArray(s))s=[];if(s.indexOf(id)<0)s.push(id);simpan(K_AKT,s.slice(-200));}
+  try{
+   return c.db.collection('aktivitas').doc(id).set({u:c.user.id,k:k,r:r,t:Date.now(),b:baru!==false}).then(function(){tandai();return true;},
+    function(e){if(e&&e.code==='permission-denied')tandai();return false;}); // ditolak: sudah tercatat dari perangkat lain
+  }catch(e){return Promise.resolve(false);}
  }
  function bersih(q){
   q=String(q||'').toLowerCase().trim();
@@ -158,7 +174,7 @@
   mulai=true;
   if(!root.IK_AN_TANPA_LAYAR)track('pageview',context().screen||'home');
   // Yang terjadi sebelum file ini selesai dimuat.
-  (root._ikCatatQ||[]).splice(0).forEach(function(x){if(x[0]==='cari?')cari(x[1],x[2]);else if(x[2])sekali(x[0],x[1]);else track(x[0],x[1]);});
+  (root._ikCatatQ||[]).splice(0).forEach(function(x){if(x[0]==='cari?')cari(x[1],x[2]);else if(x[0]==='akt?')aktivitas(x[1],x[2],x[3]);else if(x[2])sekali(x[0],x[1]);else track(x[0],x[1]);});
   (root._ikErrQ||[]).splice(0).forEach(function(x){error(x[0],x[1],x[2],x[3]);});
   pantauVital();
   timer=root.setInterval(function(){if(collector.size()||pending.length)flush();},JEDA);
@@ -175,5 +191,5 @@
    error('Promise: '+m,(/(https?:\/\/[^\s)]+)/.exec(r&&r.stack||'')||[])[1]||'');
   });
  }
- root.IKAnalytics={track:track,sekali:sekali,cari:cari,error:error,saran:saran,start:start,flush:flush,idBaru:function(){return 'f'+acak(19);},_collector:function(){return collector;},_pendingSize:function(){return (pending||[]).length;},_bersih:bersih,_sensor:sensor};
+ root.IKAnalytics={track:track,sekali:sekali,aktivitas:aktivitas,cari:cari,error:error,saran:saran,start:start,flush:flush,idBaru:function(){return 'f'+acak(19);},_collector:function(){return collector;},_pendingSize:function(){return (pending||[]).length;},_bersih:bersih,_sensor:sensor};
 })(typeof globalThis!=='undefined'?globalThis:this);

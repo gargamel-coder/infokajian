@@ -90,6 +90,22 @@ service cloud.firestore {
    allow read, delete: if admin();
   }
 
+  // Tindakan pemilik akun (pasang, notifikasi, pengingat, mengikuti, hadir, bagikan, kalender) untuk
+  // "Aktivitas terbaru" di panel admin. Id tetap: satu catatan per akun, tindakan, dan sasaran.
+  match /aktivitas/{id} {
+   allow create: if signedIn()
+     && request.resource.data.keys().hasOnly(['u','k','r','t','b']) && request.resource.data.keys().hasAll(['u','k','r','t','b'])
+     && request.resource.data.u == request.auth.uid
+     && request.resource.data.k in ['install','notif','ingatkan','follow','hadir','bagikan','kalender']
+     && teks(request.resource.data, 'r', 100) && request.resource.data.r.matches('^[a-zA-Z0-9_-]+$')
+     && id == request.resource.data.u + '_' + request.resource.data.k + '_' + request.resource.data.r
+     && waktuWajar(request.resource.data.t) && request.resource.data.b is bool;
+   allow update: if false;
+   allow read, delete: if admin();
+  }
+  // Pengaturan panel admin, mis. perangkat pengelola yang tidak dihitung.
+  match /adminSettings/{id} { allow read, write: if admin(); }
+
   // Jumlah notifikasi terkirim: ditulis server (Admin SDK) saja.
   match /pushStats/{id} { allow read: if admin(); allow write: if false; }
 
