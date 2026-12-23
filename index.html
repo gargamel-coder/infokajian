@@ -1975,7 +1975,7 @@ function showBanner() {
 // melihat pesan error mentah.
 // Sekarang: cukup catat ke console, dan pakai pelindung agar handler ini
 // tidak pernah memicu dirinya sendiri.
-var IK_VERSI = '1.17.0';
+var IK_VERSI = '1.17.1';
 /* Statistik pemakaian: catat nama fitur saja, jangan pernah isi Jurnal atau posisi.
    Sebelum pencatat selesai dimuat, kejadian antre di _ikCatatQ. */
 function ikCatat(kind, target, sekali) {
@@ -1983,6 +1983,11 @@ function ikCatat(kind, target, sekali) {
     if (window.IKAnalytics) { if (sekali) IKAnalytics.sekali(kind, target); else IKAnalytics.track(kind, target); return; }
     var q = window._ikCatatQ = window._ikCatatQ || []; if (q.length < 30) q.push([kind, target, sekali ? 1 : 0]);
   } catch (e) {}
+}
+// Tipe diisi service worker hanya untuk push dari server, supaya bisa dibandingkan dengan jumlah terkirim.
+function ikCatatBukaNotif(tipe) {
+  ikCatat('fitur', 'buka-notif');
+  if (['reminder', 'new_kajian', 'kajian_approved', 'kajian_rejected'].indexOf(tipe) > -1) ikCatat('fitur', 'push-' + tipe);
 }
 var _ikErrSedangJalan = false;
 window.onerror = function(msg, url, line, col, error) {
@@ -7287,7 +7292,7 @@ async function initFCM() {
       // Handle klik notif dari SW → buka kajian
       navigator.serviceWorker.addEventListener('message', function(e) {
         if (e.data && e.data.type === 'NOTIF_CLICK' && e.data.kajianId) {
-          ikCatat('fitur', 'buka-notif');
+          ikCatatBukaNotif(e.data.tipe);
           openKajian(e.data.kajianId);
         }
       });
@@ -9272,10 +9277,12 @@ function toggleReminder() {
   // Jika URL mengandung ?kajian=ID (dari link yang dibagikan),
   // otomatis navigasi ke halaman detail kajian tersebut.
   (function handleDeepLink() {
-    var _id, _notif;
-    try { var _qs = new URLSearchParams(window.location.search); _id = _qs.get('kajian'); _notif = _qs.get('dari') === 'notif'; } catch(e) {}
+    var _id, _notif, _tipe;
+    try { var _qs = new URLSearchParams(window.location.search); _id = _qs.get('kajian'); _notif = _qs.get('dari') === 'notif'; _tipe = _qs.get('tipe'); } catch(e) {}
     if (!_id) return;
-    if (_notif) ikCatat('fitur', 'buka-notif');
+    // Muat ulang halaman yang sama bukan ketukan notifikasi baru.
+    var _nav = window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (_notif && !(_nav && (_nav.type === 'reload' || _nav.type === 'back_forward'))) ikCatatBukaNotif(_tipe);
     ikCatat('kajian', _id);
     var _tries = 0;
     function _tryNav() {

@@ -82,7 +82,7 @@ async function sendOne(k, diffMs) {
   // 2) Push data-only (SW yang menampilkan, satu kali)
   const tokens = [...tokenToUid.keys()];
   const ttl = String(Math.max(60, Math.round(diffMs / 1000)));
-  let ok = 0, fail = 0; const bad = [];
+  let ok = 0, fail = 0; const bad = [], hasil = [];
   for (let i = 0; i < tokens.length; i += 500) {
     const chunk = tokens.slice(i, i + 500);
     const r = await fcm.sendEachForMulticast({
@@ -92,6 +92,7 @@ async function sendOne(k, diffMs) {
     });
     ok += r.successCount; fail += r.failureCount;
     r.responses.forEach((x, j) => {
+      hasil.push([tokenToUid.get(chunk[j]), !!x.success]);
       const c = x.error && x.error.code;
       if (c === "messaging/registration-token-not-registered" || c === "messaging/invalid-registration-token" || c === "messaging/invalid-argument") bad.push(chunk[j]);
     });
@@ -100,6 +101,20 @@ async function sendOne(k, diffMs) {
     await db.collection("userData").doc(tokenToUid.get(t)).update({ fcmTokens: FieldValue.arrayRemove(t) }).catch(() => {});
   }
   console.log(`  push: ${ok} berhasil, ${fail} gagal, ${bad.length} token kedaluwarsa dibersihkan`);
+  await catatPush(nid, k.id, hasil);
+}
+
+// Jumlah terkirim untuk Admin > Analitik (persentase dibuka). Hanya angka, tanpa
+// identitas. Admin tidak dihitung karena kliknya juga tidak dicatat.
+// Gagal mencatat tidak boleh mengganggu pengiriman.
+async function catatPush(id, kajianId, hasil) {
+  try {
+    const admin = new Set((await db.collection("users").where("role", "==", "admin").select().get()).docs.map(d => d.id));
+    const h = hasil.filter(([uid]) => !admin.has(uid));
+    if (!h.length) return;
+    const sent = h.filter(x => x[1]).length;
+    await db.collection("pushStats").doc(id).set({ t: Date.now(), type: "reminder", kajianId: String(kajianId), sent, failed: h.length - sent });
+  } catch (e) { console.log(`  statistik push tidak tersimpan: ${e.message}`); }
 }
 
 (async () => {

@@ -60,7 +60,7 @@
   var trend=Array.from({length:30},function(_,i){return {date:date(start-(29-i)*day),pageviews:0};}),hariKe=Object.create(null);
   trend.forEach(function(r){hariKe[r.date]=r;});
   var hours=Array.from({length:24},function(_,i){return {hour:i,pageviews:0};});
-  var views=0,actions=Object.create(null),top=new Map(),pakai=new Map(),orang=new Map(),jejak=Object.create(null);
+  var views=0,actions=Object.create(null),top=new Map(),pakai=new Map(),orang=new Map(),bukaPush=Object.create(null),jejak=Object.create(null);
   function tambah(map,kind,target,n,uid){var key=kind+':'+target,r=map.get(key);if(!r)map.set(key,r={kind:kind,target:target,count:0,orang:new Set()});r.count+=n;r.orang.add(uid);}
   function daftar(map,maks,kinds){return Array.from(map.values()).filter(function(r){return !kinds||kinds.includes(r.kind);}).map(function(r){return {kind:r.kind,target:r.target,count:r.count,orang:r.orang.size};}).sort(function(a,b){return b.count-a.count||b.orang-a.orang;}).slice(0,maks);}
   (events||[]).forEach(function(e){
@@ -76,6 +76,8 @@
    if(t<start-(days-1)*day)return;
    var p=orang.get(e.uid);if(!p)orang.set(e.uid,p={kunci:Object.create(null),pwa:false,login:false,src:'',dev:e.dev||'',inapp:false});
    p.kunci[e.kind]=1;p.kunci[e.kind+':'+e.target]=1;if(e.pwa)p.pwa=true;if(e.login||!e.dev)p.login=true;if(e.br==='inapp')p.inapp=true;if(e.src)p.src=e.src;if(e.kind==='src')p.src=e.target;
+   // Push yang dibuka punya bagian sendiri; tombol 'buka-notif' sudah menghitungnya di daftar fitur.
+   if(e.kind==='fitur'&&e.target.indexOf('push-')===0){var jp=e.target.slice(5);bukaPush[jp]=(bukaPush[jp]||0)+e.count;return;}
    if(['kajian','speaker','mosque'].includes(e.kind))tambah(top,e.kind,e.target,e.count,e.uid);
    if(['follow','bookmark','maps','install','notif'].includes(e.kind))actions[e.kind]=(actions[e.kind]||0)+e.count;
    if(e.kind==='follow')tambah(pakai,'fitur','ikuti',e.count,e.uid);
@@ -96,10 +98,20 @@
    orang:semua.length,fitur:daftar(pakai,60,['pageview','fitur']),cari:daftar(pakai,2,['cari']),filter:daftar(pakai,15,['filter']),vital:daftar(pakai,9,['vital']),
    pemicuLogin:daftar(pakai,10,['login']).filter(function(r){return r.target.indexOf('minta-')===0;}),
    hambatan:{gpsTolak:hitung(ada('izin:gps-ditolak')),gpsTolakLanjut:hitung(function(p){return p.kunci['izin:gps-ditolak']&&p.kunci.kajian;}),gpsGagal:hitung(ada('izin:gps-gagal')),notifTolak:hitung(ada('izin:notif-ditolak')),loginGagal:hitung(ada('login:gagal')),inapp:hitung(function(p){return p.inapp;})},
-   funnel:langkah(semua),pasang:{buka:hitung(ada('pasang:buka')),klik:hitung(ada('pasang:klik')),jadi:hitung(function(p){return p.kunci['pasang:buka']&&(p.kunci.install||p.pwa);})},
+   bukaPush:bukaPush,funnel:langkah(semua),pasang:{buka:hitung(ada('pasang:buka')),klik:hitung(ada('pasang:klik')),jadi:hitung(function(p){return p.kunci['pasang:buka']&&(p.kunci.install||p.pwa);})},
    kembali:[1,7,30].map(function(n){var layak=alat.filter(function(o){return hariIni-o.fd>=n;});return {hari:n,dari:layak.length,kembali:layak.filter(function(o){return o.akhir-o.fd>=n;}).length};}),
    source:Object.keys(asal).map(function(k){return asal[k];}).sort(function(a,b){return b.count-a.count;}).slice(0,30),duration:null,guests:null,region:null,newReturning:null};
  }
- var api={createCollector:createCollector,summarize:summarize,encode:encode,flatten:flatten,terms:terms,hariWIB:hariWIB};
+ // Push terkirim (dokumen pushStats dari server) dibandingkan dengan yang dibuka pada rentang yang sama.
+ var PUSH=[['Pengingat kajian',['reminder']],['Kajian baru',['new_kajian']],['Status kiriman',['kajian_approved','kajian_rejected']]];
+ function push(stats,buka,options){
+  var mulai=(hariWIB(options.now)-(options.days||30)+1)*DAY-WIB,k=Object.create(null);
+  (stats||[]).forEach(function(d){
+   if(!d||typeof d.type!=='string'||!(d.t>=mulai&&d.t<=options.now)||!Number.isInteger(d.sent)||d.sent<0)return;
+   var r=k[d.type]||(k[d.type]={kirim:0,gagal:0});r.kirim+=d.sent;if(Number.isInteger(d.failed)&&d.failed>0)r.gagal+=d.failed;
+  });
+  return PUSH.map(function(p){var r={nama:p[0],kirim:0,gagal:0,buka:0};p[1].forEach(function(t){if(k[t]){r.kirim+=k[t].kirim;r.gagal+=k[t].gagal;}r.buka+=buka&&buka[t]||0;});return r;}).filter(function(r){return r.kirim||r.gagal||r.buka;});
+ }
+ var api={push:push,createCollector:createCollector,summarize:summarize,encode:encode,flatten:flatten,terms:terms,hariWIB:hariWIB};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.IKAnalyticsCore=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

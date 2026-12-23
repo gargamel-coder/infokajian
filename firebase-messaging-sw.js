@@ -63,6 +63,7 @@ messaging.onBackgroundMessage((payload) => {
     data  : {
       kajianId,
       type: d.type || "",
+      push: true,   // pembeda dari notifikasi lokal (index.html → sendBrowserNotif)
     },
     actions: [
       {
@@ -87,18 +88,22 @@ self.addEventListener("notificationclick", (event) => {
   // "Tutup" → tidak buka apa-apa
   if (event.action === "dismiss") return;
 
-  const kajianId = (event.notification.data || {}).kajianId || "";
+  const nd = event.notification.data || {};
+  const kajianId = nd.kajianId || "";
+  const tipe = nd.push ? String(nd.type || "").replace(/[^a-z_]/g, "") : "";   // untuk statistik dibuka
   const url = kajianId
-    ? `${self.location.origin}/?kajian=${encodeURIComponent(kajianId)}&dari=notif`  // deep link format yang dikenali klien
+    ? `${self.location.origin}/?kajian=${encodeURIComponent(kajianId)}&dari=notif${tipe ? "&tipe=" + tipe : ""}`  // deep link format yang dikenali klien
     : self.location.origin;
 
   event.waitUntil(
     clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
       for (const c of list) {
-        if (new URL(c.url).origin === self.location.origin) {
+        // Hanya halaman aplikasi: /pasang dan link yang dibagikan tidak mengenali pesan ini
+        const u = new URL(c.url);
+        if (u.origin === self.location.origin && (u.pathname === "/" || u.pathname === "/index.html")) {
           // App sudah terbuka: kirim pesan ke halaman (bukan navigate —
           // navigasi URL yang hanya beda hash tidak memicu apa pun)
-          c.postMessage({ type: "NOTIF_CLICK", kajianId });
+          c.postMessage({ type: "NOTIF_CLICK", kajianId, tipe });
           return c.focus();
         }
       }
