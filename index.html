@@ -108,6 +108,8 @@ if (location.protocol === 'file:') {
   onload="_onFbLoad()" onerror="_onFbLoad()"></script>
 <!-- Ilustrasi kepala surat Al-Qur'an (SVG dari kode, tanpa makhluk bernyawa) -->
 <script defer src="/quran-ilustrasi.js"></script>
+<!-- Dzikir, doa, tasbih, kalender hijriah, zakat -->
+<script defer src="/ibadah.js?v=1160" onerror="window._ikIbadahGagal=true"></script>
 <style>
 @font-face{
   font-family:'More Sugar';
@@ -485,7 +487,6 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 .role-pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);color:#fff}
 
 /* QR PATTERN */
-.qr-svg{display:block;margin:0 auto}
 
 /* ══ ISLAMIC ORNAMENT ══ */
 .ornament-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.07}
@@ -561,12 +562,19 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 <body>
   <style>
   /* ===== PWA INSTALL BANNER STYLES ===== */
+  /* Di bawah, tepat di atas menu, dan hanya di beranda: di posisi atas banner
+     menutupi kepala halaman dan tombol kembali. */
+  body:has(#scr-home):not(:has(#scr-home.active)) .pwa-install-banner { display: none; }
+  body:has(.pwa-install-banner) #scr-home .screen-content { padding-bottom: calc(var(--nav-h, 0px) + 100px) !important; }
   .pwa-install-banner {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 99999;
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    left: 12px;
+    right: 12px;
+    max-width: 406px;
+    margin: 0 auto;
+    border-radius: 16px;
+    z-index: 150;
     background: #1a1a1a;
     color: #ffffff;
     padding: 12px 16px;
@@ -581,7 +589,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
  
   @keyframes pwa-slide-down {
     from {
-      transform: translateY(-100%);
+      transform: translateY(60%);
       opacity: 0;
     }
     to {
@@ -596,7 +604,7 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
       opacity: 1;
     }
     to {
-      transform: translateY(-100%);
+      transform: translateY(60%);
       opacity: 0;
     }
   }
@@ -812,11 +820,27 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 
 /* Pintasan bulat */
 .ik-short{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:2px 0 2px}
+.ik-short{row-gap:14px}
+.pr-cek{width:30px;height:30px;border-radius:50%;border:2px solid #9DB6C9;display:flex;align-items:center;justify-content:center;color:transparent;background:#fff;flex-shrink:0}
+.pr-cek svg{width:15px;height:15px}
+.pr-cek.ok{background:#2E7D32;border-color:#2E7D32;color:#fff}
+.pr-cek:disabled{opacity:.35}
+.pr-cek-kosong{width:30px;flex-shrink:0}
+.pr-kecil{padding-top:9px!important;padding-bottom:9px!important}
+.pr-tabel{width:100%;border-collapse:collapse;font-size:11.5px;text-align:center;font-variant-numeric:tabular-nums}
+.pr-tabel th{padding:9px 2px;font-size:10px;font-weight:700;color:var(--muted);background:var(--ps)}
+.pr-tabel td{padding:8px 2px;border-top:1px solid var(--border)}
+.pr-tabel tr.kini td{background:var(--p);color:#fff!important;font-weight:700}
+.ik-upd{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:var(--pl);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:16px;font-family:var(--font)}
+.ik-upd-t{width:8px;height:8px;border-radius:50%;background:#2E7D32;flex-shrink:0}
+.ik-upd b{display:block;font-size:13px;font-weight:700;color:var(--ink);line-height:1.4}
+.ik-upd span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
 .ik-short-i{min-width:0;text-align:center;cursor:pointer}
 .ik-short-c{width:50px;height:50px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:var(--pl);border:1.5px solid var(--border);color:var(--acc);transition:transform .15s,box-shadow .15s}
 .ik-short-i:active .ik-short-c{transform:scale(.94);box-shadow:var(--shadow2)}
 .ik-short-c svg{width:22px;height:22px;stroke-width:1.9}
 .ik-short-l{font-size:10.5px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.ik-short-l{font-size:9.2px;letter-spacing:-.25px}}
 
 /* Tombol back melayang (layar tanpa header) */
 .scr-back-float{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:14px;width:38px;height:38px;border-radius:11px;background:var(--pl);color:var(--acc);display:none;align-items:center;justify-content:center;z-index:95;box-shadow:var(--shadow);border:1px solid var(--border)}
@@ -1293,6 +1317,7 @@ function showBanner() {
       </div>
       <!-- Nearby -->
       <div style="padding:20px 16px 0">
+        <button id="home-updated" class="ik-upd" style="display:none" onclick="goScreen('kajian')"></button>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
           <div id="nearby-title" class="section-title">Kajian Hari Ini</div>
           <button onclick="goScreen('kajian')" style="font-size:13px;font-weight:700;color:var(--acc);display:flex;align-items:center;gap:3px">
@@ -1365,6 +1390,7 @@ function showBanner() {
       <div class="tabs" id="topic-tabs"></div>
     </div>
     <div class="screen-content" style="padding:14px 16px 0">
+      <p id="kajian-updated" style="display:none;font-size:12px;color:var(--muted);margin-bottom:12px"></p>
       <div id="kajian-list"></div>
     </div>
     <div id="bnav2"></div>
@@ -1431,7 +1457,7 @@ function showBanner() {
 
   <!-- ════ SCREEN: PRAYER ════ -->
   <div id="scr-prayer" class="screen">
-    <div id="prayer-hero" style="background:var(--p);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;position:relative">
+    <div id="prayer-hero" style="background:var(--p);padding:calc(20px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center;position:relative">
       <button onclick="goBack()" aria-label="Kembali" title="Kembali" style="position:absolute;top:14px;left:14px;width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--onp)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
       <p style="font-size:13px;color:rgba(255,255,255,.8)">Waktu Sholat</p>
       <p id="prayer-loc" style="font-size:20px;font-weight:800;color:var(--onp);margin-top:4px">Memuat lokasi...</p>
@@ -1467,6 +1493,50 @@ function showBanner() {
     </div>
   </div>
 
+
+  <!-- ════ SCREEN: IBADAH HARIAN (isi dibuat ibadah.js) ════ -->
+  <div id="scr-ibadah" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Semua Menu</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="ibadah-body"></div></div>
+  </div>
+  <div id="scr-dzikir" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Dzikir</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="dzikir-body"></div></div>
+  </div>
+  <div id="scr-doa" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Kumpulan Doa</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="doa-body"></div></div>
+  </div>
+  <div id="scr-tasbih" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Tasbih</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="tasbih-body"></div></div>
+  </div>
+  <div id="scr-hijri" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Kalender Hijriah</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="hijri-body"></div></div>
+  </div>
+  <div id="scr-zakat" class="screen">
+    <div class="hdr">
+      <button class="hdr-back" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="hdr-title">Kalkulator Zakat</div>
+    </div>
+    <div class="screen-content" style="padding:16px"><div id="zakat-body"></div></div>
+  </div>
 
   <!-- ════ SCREEN: REMINDERS ════ -->
   <div id="scr-reminders" class="screen">
@@ -1651,75 +1721,11 @@ function showBanner() {
           <svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:28px;height:28px"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
         <h2 style="font-size:20px;font-weight:800;color:var(--acc);margin-bottom:8px">Dukung Info Kajian</h2>
-        <p style="font-size:14px;color:var(--muted);margin-bottom:4px">Informasi penerima donasi belum diverifikasi.</p>
-        <p style="font-size:13px;color:var(--muted);line-height:1.7">Donasi Anda membantu menjaga platform ini gratis, memperluas jangkauan kajian ke seluruh Indonesia, dan mendukung pengembangan fitur baru.</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">Info Kajian gratis dipakai. Dukungan terbaik saat ini: bagikan jadwal kajian ke keluarga dan teman.</p>
       </div>
       <div class="card" style="padding:24px;text-align:center;margin-bottom:16px">
         <p style="font-weight:700;font-size:15px;color:var(--acc);margin-bottom:16px">Donasi belum tersedia</p>
-        <!-- QRIS SVG -->
-        <svg class="qr-svg" id="qr-svg" viewBox="0 0 230 230" width="200" height="200" style="border:2px solid var(--border);border-radius:16px;padding:12px;margin-bottom:16px">
-          <!-- Finder pattern TL -->
-          <rect x="10" y="10" width="70" height="70" rx="8" fill="#1A6A9F"/>
-          <rect x="20" y="20" width="50" height="50" rx="4" fill="#fff"/>
-          <rect x="30" y="30" width="30" height="30" rx="3" fill="#1A6A9F"/>
-          <!-- Finder pattern TR -->
-          <rect x="150" y="10" width="70" height="70" rx="8" fill="#1A6A9F"/>
-          <rect x="160" y="20" width="50" height="50" rx="4" fill="#fff"/>
-          <rect x="170" y="30" width="30" height="30" rx="3" fill="#1A6A9F"/>
-          <!-- Finder pattern BL -->
-          <rect x="10" y="150" width="70" height="70" rx="8" fill="#1A6A9F"/>
-          <rect x="20" y="160" width="50" height="50" rx="4" fill="#fff"/>
-          <rect x="30" y="170" width="30" height="30" rx="3" fill="#1A6A9F"/>
-          <!-- Timing pattern -->
-          <rect x="90" y="10" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="106" y="10" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="122" y="10" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="138" y="10" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="10" y="90" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="10" y="106" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="10" y="122" width="8" height="8" fill="#1A6A9F"/>
-          <rect x="10" y="138" width="8" height="8" fill="#1A6A9F"/>
-          <!-- Data modules -->
-          <rect x="90" y="90" width="50" height="50" rx="6" fill="#1A6A9F"/>
-          <rect x="98" y="98" width="34" height="34" rx="4" fill="#fff"/>
-          <rect x="106" y="106" width="18" height="18" rx="3" fill="#1A6A9F"/>
-          <!-- Scattered data -->
-          <rect x="92" y="150" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="108" y="150" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="124" y="150" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="150" y="90" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="166" y="90" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="182" y="90" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="198" y="90" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="150" y="106" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="182" y="106" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="150" y="122" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="166" y="122" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="198" y="122" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="150" y="138" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="198" y="138" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="150" y="166" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="166" y="150" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="182" y="166" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="198" y="166" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="166" y="182" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="198" y="182" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="140" y="162" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="92" y="168" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="92" y="184" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="108" y="168" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="124" y="184" width="8" height="8" rx="1" fill="#1A6A9F"/>
-          <rect x="140" y="150" width="8" height="8" rx="1" fill="#1A6A9F"/>
-        </svg>
-        <p style="font-size:13px;color:var(--muted);margin-bottom:20px">Gambar ini hanya ilustrasi, bukan kode pembayaran. Jangan digunakan untuk transfer.</p>
-        <button class="btn btn-p" onclick="downloadQR()" style="display:flex;align-items:center;justify-content:center;gap:8px">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Unduh Ilustrasi
-        </button>
-      </div>
-      <div style="background:var(--pl);border-radius:14px;padding:16px">
-        <p style="font-size:13px;font-weight:700;color:var(--acc);margin-bottom:8px">Catatan:</p>
-        <p style="font-size:13px;color:var(--muted);line-height:1.8">• Donasi bersifat sukarela, tidak ada nominal minimum<br>• Tidak ada pelacakan transaksi dari platform ini<br>• Donasi digunakan untuk biaya operasional platform</p>
+        <p style="font-size:13px;color:var(--muted);line-height:1.7">Donasi belum dibuka. Info Kajian belum punya rekening atau QRIS resmi. Bila ada pihak yang meminta transfer atas nama Info Kajian, mohon jangan dilayani.</p>
       </div>
     </div>
   </div>
@@ -2100,10 +2106,16 @@ function getDb()   { if (db)   return db;   try { db = firebase.firestore(); ret
 // ══════════════════════════════════════════
 // FIRESTORE HELPERS
 // ══════════════════════════════════════════
+/* Setiap perubahan kajian diberi cap waktu, dipakai keterangan "Diperbarui" di beranda. */
+function ikCapWaktu(collection, data) {
+  if (collection === 'kajian' && data && typeof data === 'object') data.updated_ms = Date.now();
+  return data;
+}
 async function fsSet(collection, id, data) {
-  if (!db) return;
-  try { await db.collection(collection).doc(id).set(data, {merge:true}); } catch(e) { console.warn('Firestore write error:', e); return; }
+  if (!db) return false;
+  try { await db.collection(collection).doc(id).set(ikCapWaktu(collection, data), {merge:true}); } catch(e) { console.warn('Firestore write error:', e); return false; }
   if (collection === 'users') await ikSyncPublicProfile(id, data);
+  return true;
 }
 /* Profil publik. Koleksi `users` berisi email dan token notifikasi, jadi hanya
    pemilik dan admin yang boleh membacanya. Nama, peran, dan foto (dipakai di
@@ -2151,7 +2163,7 @@ async function ikBackfillProfiles(users) {
    penolakan rules dulu tampil sebagai "berhasil" padahal tidak tersimpan. */
 async function ikSaveStrict(collection, id, data) {
   if (!db) { showToast('Belum tersambung ke server. Coba lagi.','e'); return false; }
-  try { await db.collection(collection).doc(id).set(data, {merge:true}); return true; }
+  try { await db.collection(collection).doc(id).set(ikCapWaktu(collection, data), {merge:true}); return true; }
   catch(e) {
     console.warn('Firestore write error:', e);
     showToast(e && e.code === 'permission-denied' ? 'Gagal menyimpan: akun Anda tidak punya izin untuk perubahan ini.' : 'Gagal menyimpan. Periksa koneksi lalu coba lagi.','e');
@@ -2159,8 +2171,8 @@ async function ikSaveStrict(collection, id, data) {
   }
 }
 async function fsDel(collection, id) {
-  if (!db) return;
-  try { await db.collection(collection).doc(id).delete(); } catch(e) { console.warn('Firestore delete error:', e); }
+  if (!db) return false;
+  try { await db.collection(collection).doc(id).delete(); return true; } catch(e) { console.warn('Firestore delete error:', e); return false; }
 }
 async function fsLoadCollection(collection) {
   if (!db) return [];
@@ -2374,16 +2386,26 @@ const today = () => {
   return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
 };
 const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
-/* Kajian belum lewat? Cek tanggal + jam (kajian hari ini yang jam mulainya
-   sudah terlewat dianggap lampau). Dipakai beranda & daftar kajian. */
+/* Kajian belum lewat? Kajian hari ini tetap tampil sampai 2 jam setelah jam mulai,
+   supaya yang baru mulai masih bisa dicari dan dikonfirmasi kehadirannya. */
+const IK_DURASI_MENIT = 120;
+function ikAdaJam(t){ return /^\d{1,2}:\d{2}/.test(t || ''); }
 function isUpcomingKajian(k){
   if(!k || !k.date) return true;
   const T = today();
   if(k.date > T) return true;
   if(k.date < T) return false;
+  if(!ikAdaJam(k.time)) return true;
   const now = new Date();
-  return ikMin(k.time) >= (now.getHours()*60 + now.getMinutes());
+  return ikTimeMin(k.time) + IK_DURASI_MENIT >= (now.getHours()*60 + now.getMinutes());
 }
+function ikSudahMulai(k){
+  if(!k || k.date !== today() || !ikAdaJam(k.time) || !isUpcomingKajian(k)) return false;
+  const now = new Date();
+  return ikTimeMin(k.time) <= now.getHours()*60 + now.getMinutes();
+}
+/* Boleh tampil ke umum: bukan yang menunggu review, bukan kiriman yang ditolak. */
+function ikPublik(k){ return !!k && k.status !== 'pending' && k.rejected !== true; }
 // T dihitung langsung via today() di titik penggunaan, BUKAN konstanta saat load:
 // PWA bisa dibiarkan terbuka lintas hari, sehingga konstanta T basi membuat
 // kajian yang sudah lewat tetap lolos filter "Kajian Terdekat".
@@ -2440,7 +2462,7 @@ function ikNextWeekly(k) {
   var d = k.date;
   var guard = 0;
   while (guard++ < 600) {
-    var passed = d < T || (d === T && ikTimeMin(k.time) < (new Date().getHours() * 60 + new Date().getMinutes()));
+    var passed = d < T || (d === T && ikAdaJam(k.time) && ikTimeMin(k.time) + IK_DURASI_MENIT < (new Date().getHours() * 60 + new Date().getMinutes()));
     if (!passed) break;
     d = addDays(d, 7);
   }
@@ -2512,7 +2534,7 @@ let state = {
   reminders: [],
   attendances: [],
   notifications: [
-    {message:"Selamat datang di Info Kajian! Temukan kajian di dekat Anda.",read:false,timestamp:new Date().toISOString()}
+    {message:"Selamat datang di Info Kajian! Temukan kajian di dekat Anda.",read:true,timestamp:new Date().toISOString()}
   ],
   searchDate: '',
   searchQ: '',
@@ -2529,7 +2551,6 @@ let state = {
   editKajianId: null,
   adminTab: 'kajian',
   qiblaHeading: null,
-  qiblaOrientHandler: null,
   notifPermission: (typeof Notification !== 'undefined' && Notification.permission) || 'default',
   subscriptions: { speakers: [], mosques: [], contributors: [] },
   notes: [],
@@ -2545,6 +2566,12 @@ const haversine = (la1,ln1,la2,ln2) => {
   var sd=Math.sin(dL/2),sd2=Math.sin(dl/2); const a=sd*sd+Math.cos(la1*Math.PI/180)*Math.cos(la2*Math.PI/180)*sd2*sd2;
   return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
 };
+// Jarak dari pengguna ke masjid (meter), atau null bila salah satu koordinat tidak ada.
+function ikJarak(m) {
+  if (!state.location || !m || m.lat == null || m.lng == null || m.lat === '' || m.lng === '') return null;
+  const d = haversine(state.location.lat, state.location.lng, +m.lat, +m.lng);
+  return isFinite(d) ? d : null;
+}
 var qiblaBearing = function(lat,lng) {
   var p1=lat*Math.PI/180, p2=21.4225*Math.PI/180, dl=(39.8262-lng)*Math.PI/180;
   return (Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))*180/Math.PI+360)%360;
@@ -2553,10 +2580,13 @@ const gantiAhad = s => s.replace(/Minggu/g,'Ahad');
 const fmtDateLong = s => gantiAhad(new Date(s+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
 const fmtDateShort = s => new Date(s+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
 // Tanggal Hijriah (kalender Islam) — fallback aman bila Intl tidak mendukung
+// Penyesuaian -1/0/+1 hari dari layar Kalender Hijriah (hasil rukyat bisa berbeda).
+const ikHijriGeser = () => { try { const n = parseInt(localStorage.getItem('ik_hijri_geser')||'0',10); return n===1||n===-1 ? n : 0; } catch(e) { return 0; } };
 const fmtHijri = s => {
   try {
+    const g = ikHijriGeser();
     return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'})
-      .format(new Date(s+'T12:00:00')).replace(/\s*H$/,'') + ' H';
+      .format(new Date((g ? addDays(s, g) : s)+'T12:00:00')).replace(/\s*H$/,'') + ' H';
   } catch(e) { return ''; }
 };
 const fmtDist = m => m<1000?`${Math.round(m)} m`:`${(m/1000).toFixed(1)} km`;
@@ -2614,13 +2644,46 @@ function goScreen(name) {
   if (!target) return;
   target.classList.add('active');
   target.scrollTop = 0;
-  if (screenHistory[screenHistory.length-1] !== name) screenHistory.push(name);
+  if (screenHistory[screenHistory.length-1] !== name) { screenHistory.push(name); ikHistPush(); }
   onScreenEnter(name);
   updateNav(name);
   if(typeof updateBackButtons==='function') updateBackButtons();
 }
+/* Tombol kembali ponsel mengikuti riwayat layar aplikasi. Tiap layar menambah satu
+   entri riwayat browser berisi kedalamannya; tanpa ini, tombol kembali Android
+   langsung menutup aplikasi. */
+var _ikLewatiPop = 0;
+function ikHistPush() { try { history.pushState({ikd: screenHistory.length}, ''); } catch (e) {} }
 function goBack() {
-  screenHistory.pop();
+  let entri = false;
+  try { entri = screenHistory.length > 1 && !!(history.state && history.state.ikd > 1); } catch (e) {}
+  ikMundur();
+  if (entri) { _ikLewatiPop++; history.back(); }
+}
+function ikTutupLapisan() {
+  const qs = document.getElementById('q-sheet');
+  if (qs && qs.classList.contains('open')) { ikQSheetClose(); return true; }
+  const buka = document.querySelectorAll('.overlay.open');
+  if (!buka.length) return false;
+  const el = buka[buka.length-1];
+  if (el.id === 'modal-ics-copy') el.remove(); else el.classList.remove('open');
+  return true;
+}
+(function () {
+  if (typeof window === 'undefined' || !window.addEventListener) return;
+  try { history.replaceState({ikd: 1}, ''); } catch (e) { return; }
+  window.addEventListener('popstate', function (e) {
+    if (_ikLewatiPop > 0) { _ikLewatiPop--; return; }
+    const d = e.state && e.state.ikd;
+    if (!d || d >= screenHistory.length) return;
+    if (ikTutupLapisan()) { ikHistPush(); return; }
+    if (screenHistory[screenHistory.length-1] === 'note' && typeof ntFlushSave === 'function') ntFlushSave();
+    while (screenHistory.length > d + 1) screenHistory.pop();
+    ikMundur();
+  });
+})();
+function ikMundur() {
+  if (screenHistory.length > 1) screenHistory.pop(); else screenHistory = ['home'];
   const prev = screenHistory[screenHistory.length-1] || 'home';
   const screens = document.querySelectorAll('.screen');
   screens.forEach(s => s.classList.remove('active'));
@@ -2628,6 +2691,7 @@ function goBack() {
   if (target) { target.classList.add('active'); target.scrollTop = 0; }
   onScreenEnter(prev);
   updateNav(prev);
+  updateBackButtons();
 }
 
 // ══════════════════════════════════════════
@@ -2680,6 +2744,7 @@ function onScreenEnter(name) {
   // Simpan posisi baca Qur'an dulu, supaya kartu "Terakhir dibaca" yang digambar di layar tujuan sudah terbaru.
   if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); ikSetorStop(true); }
   ikWakeSync(name);
+  if (name!=='qibla') ikKompasStop();
   if (name==='home') renderHome();
   if (name==='kajian') renderKajianList();
   if (name==='prayer') renderPrayer();
@@ -2699,14 +2764,24 @@ function onScreenEnter(name) {
   if (name==='notes') ntRenderList();
   if (name==='speaker') renderSpeakerProfile();
   if (name==='mosque') renderMosqueProfile();
+  if (IK_LAYAR_IBADAH.indexOf(name)>-1) ikBukaIbadah(name);
   ntSyncKeyboard();
+}
+
+// Layar ibadah (dzikir, doa, tasbih, hijriah, zakat, semua menu) ada di ibadah.js.
+var IK_LAYAR_IBADAH = ['ibadah','dzikir','doa','tasbih','hijri','zakat'];
+function ikBukaIbadah(name) {
+  if (window.IKIbadah) { window.IKIbadah.render(name); return; }
+  const el = document.getElementById(name + '-body');
+  if (el && !el.innerHTML.trim()) el.innerHTML = '<div style="display:flex;justify-content:center;padding:40px"><div class="spin spin-g"></div></div>';
+  if (window._ikIbadahGagal && el) el.innerHTML = emptyStateHTML('alert','Belum bisa dimuat','Periksa koneksi internet, lalu muat ulang aplikasi','Muat Ulang','location.reload()');
 }
 
 // Layar tetap menyala selama membuka/membaca Al-Qur'an (Screen Wake Lock API). Browser melepas kunci saat tab
 // tersembunyi, jadi dipasang lagi ketika kembali terlihat. Di browser tanpa dukungan, layar berperilaku seperti biasa.
 var _ikWake = { want: false, lock: null, pending: false };
 function ikWakeSync(name) {
-  _ikWake.want = name === 'quran' || name === 'quran-read';
+  _ikWake.want = name === 'quran' || name === 'quran-read' || name === 'dzikir' || name === 'tasbih';
   if (_ikWake.want) ikWakeOn(); else ikWakeOff();
 }
 function ikWakeOn() {
@@ -2850,14 +2925,16 @@ function onLocInput() {
   const opts = [];
   const seen = new Set();
   DB.mosques.forEach(m => {
-    if(m.city.toLowerCase().includes(ql) && !seen.has(m.city)) { seen.add(m.city); opts.push({v:m.city, s:'Kota (tersedia)'}); }
-    if(m.district.toLowerCase().includes(ql) && !seen.has(m.district)) { seen.add(m.district); opts.push({v:m.district, s:m.city}); }
+    const city = String(m.city||''), district = String(m.district||'');
+    if(city.toLowerCase().includes(ql) && !seen.has(city)) { seen.add(city); opts.push({v:city, s:'Kota (tersedia)'}); }
+    if(district.toLowerCase().includes(ql) && !seen.has(district)) { seen.add(district); opts.push({v:district, s:city}); }
   });
   INDO_CITIES.forEach(c => {
     if(c.v.toLowerCase().includes(ql) && !seen.has(c.v)) { seen.add(c.v); opts.push({v:c.v, s:c.s}); }
   });
   if(!opts.length) { if(ac) ac.classList.remove('open'); return; }
-  ac.innerHTML = opts.slice(0,5).map(o=>`<div class="ac-item" onclick="selLocFilter('${o.v.replace(/'/g,"\'")}')"><div style="font-weight:600">${o.v}</div><div class="ac-item-sub">${o.s}</div></div>`).join('');
+  ac.innerHTML = opts.slice(0,5).map(o=>`<div class="ac-item" data-loc="${ikEsc(o.v)}"><div style="font-weight:600">${ikEsc(o.v)}</div><div class="ac-item-sub">${ikEsc(o.s)}</div></div>`).join('');
+  ac.querySelectorAll('[data-loc]').forEach(el => { el.onclick = () => selLocFilter(el.getAttribute('data-loc')); });
   ac.classList.add('open');
 }
 function selLocFilter(v) {
@@ -2903,14 +2980,14 @@ function ikLoadCachedLocation() {
   return null;
 }
 function ikSaveCachedLocation(loc) {
-  try { localStorage.setItem(IK_LOC_KEY, JSON.stringify({lat:loc.lat,lng:loc.lng,city:loc.city,district:loc.district,ts:Date.now()})); } catch (e) {}
+  try { localStorage.setItem(IK_LOC_KEY, JSON.stringify({lat:loc.lat,lng:loc.lng,city:loc.city,district:loc.district,cc:loc.cc,kota:loc.kota,kab:loc.kab,ts:Date.now()})); } catch (e) {}
 }
 // Dipanggil saat boot: pakai cache dulu, minta GPS hanya bila izin memang
 // sudah "granted" (tanpa pop-up) atau bila belum pernah ditanya sama sekali.
 function ikInitLocation() {
   var cached = ikLoadCachedLocation();
   if (cached) {
-    state.location = {lat:cached.lat,lng:cached.lng,city:cached.city||'Kota',district:cached.district||'Kecamatan'};
+    state.location = {lat:cached.lat,lng:cached.lng,city:cached.city||'Kota',district:cached.district||'Kecamatan',cc:cached.cc,kota:cached.kota,kab:cached.kab};
     state.locationError = null;
     updateLocUI();
   }
@@ -2943,28 +3020,28 @@ function getLocation(silent) {
   function onGeoSuccess(pos) {
     var lat = pos.coords.latitude, lng = pos.coords.longitude;
     try {
-      fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lng+'&format=json')
+      fetch('https://nominatim.openstreetmap.org/reverse?lat='+lat+'&lon='+lng+'&format=json&accept-language=id')
         .then(function(res){return res.json();})
         .then(function(d){
           var addr = d.address || {};
           var district = addr.suburb||addr.city_district||addr.town||addr.village||'Kecamatan';
           var city = addr.city||addr.county||addr.state||'Kota';
-          state.location = {lat:lat,lng:lng,city:city,district:district}; ikSaveCachedLocation(state.location);
-          updateLocUI(); renderHome();
+          state.location = {lat:lat,lng:lng,city:city,district:district,cc:addr.country_code||'',kota:addr.city||'',kab:addr.county||''}; ikSaveCachedLocation(state.location);
+          ikLokasiSelesai();
         })
         .catch(function(){
           state.location = ikLocFallback(lat,lng); ikSaveCachedLocation(state.location);
-          updateLocUI(); renderHome();
+          ikLokasiSelesai();
         });
     } catch(e) {
       state.location = ikLocFallback(lat,lng); ikSaveCachedLocation(state.location);
-      updateLocUI(); renderHome();
+      ikLokasiSelesai();
     }
   }
 
   function ikLocFallback(lat,lng){
     var prev = state.location;
-    if (prev && prev.city && prev.city !== 'Kota' && haversine(prev.lat,prev.lng,lat,lng) < 3) return {lat:lat,lng:lng,city:prev.city,district:prev.district};
+    if (prev && prev.city && prev.city !== 'Kota' && haversine(prev.lat,prev.lng,lat,lng) < 3000) return {lat:lat,lng:lng,city:prev.city,district:prev.district,cc:prev.cc,kota:prev.kota,kab:prev.kab};
     return {lat:lat,lng:lng,city:'Kota',district:'Kecamatan'};
   }
 
@@ -2987,21 +3064,31 @@ function getLocation(silent) {
     else if (err && err.code === 2) msg = 'Lokasi tidak tersedia. Periksa koneksi internet.';
     else if (err && err.code === 3) msg = 'Waktu permintaan lokasi habis. Coba lagi.';
     state.locationError = msg;
-    updateLocUI();
-    renderHome();
+    ikLokasiSelesai();
   }
 
   state._geoRetried = false;
   navigator.geolocation.getCurrentPosition(onGeoSuccess, onGeoError, {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
 }
 
+// Lokasi baru didapat (atau gagal): gambar ulang beranda dan layar yang sedang dibuka.
+function ikLokasiSelesai() {
+  updateLocUI(); renderHome();
+  var cur = screenHistory[screenHistory.length-1];
+  if (['prayer','qibla','mosques','kajian'].indexOf(cur) > -1) onScreenEnter(cur);
+}
+function ikNamaLokasi() {
+  var l = state.location; if (!l) return '';
+  var a = [l.district !== 'Kecamatan' ? l.district : '', l.city !== 'Kota' ? l.city : ''].filter(Boolean);
+  return a.length ? a.join(', ') : 'Lokasi aktif';
+}
 function updateLocUI() {
   var loc = state.location, err = state.locationError;
   var locText = document.getElementById('home-loc-text');
   var locBtn = document.getElementById('home-loc-btn-wrap');
   var locVal = document.getElementById('home-loc-val');
   if (loc) {
-    if(locText) locText.textContent = loc.district + ', ' + loc.city;
+    if(locText) locText.textContent = ikNamaLokasi();
     if(locBtn) locBtn.style.display = 'none';
     if(locVal) { locVal.textContent = loc.district; locVal.classList.remove('empty'); }
   } else if (err) {
@@ -3035,7 +3122,7 @@ function kajianCardHTML(k, dist=null, showBm=true) {
       </button>`:''}
     </div>
     <div style="display:flex;flex-direction:column;gap:5px">
-      <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">${iconSVG('calendar','var(--muted)',13)}<span>${fmtDateShort(k.date)}, ${k.time}</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">${iconSVG('calendar','var(--muted)',13)}<span>${fmtDateShort(k.date)}${k.time?', '+k.time:''}</span></div>
       ${spk?`<div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">${iconSVG('book','var(--muted)',13)}<span>${spk.full_name}</span></div>`:''}
       ${msq?`<div style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">${iconSVG('pin','var(--muted)',13)}<span>${msq.name}${dist!=null?' · '+fmtDist(dist):''}</span></div>`:''}
     </div>
@@ -3069,7 +3156,6 @@ function openKajian(id) {
 // ══════════════════════════════════════════
 // HOME PRAYER MINI WIDGET
 // ══════════════════════════════════════════
-const PRAYER_NAMES = ['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
 const PRAYER_ICONS = [
   // Subuh — bulan sabit di atas garis ufuk (fajar)
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -3117,52 +3203,6 @@ const PRAYER_ICONS = [
     <circle cx="19.8" cy="6.2" r=".75"/>
   </svg>`
 ];
-function renderHomePrayerMini() {
-  const el = document.getElementById('home-prayer-cards');
-  if(!el) return;
-  // Dummy times (akan diganti fetch API jika lokasi ada)
-  const times = ['04:30','11:45','15:10','17:52','19:08'];
-  const now = new Date();
-  const nowMin = now.getHours()*60+now.getMinutes();
-  const toMin = t => { const [h,m]=t.split(':'); return parseInt(h)*60+parseInt(m); };
-  let nextIdx = times.findIndex(t=>toMin(t)>nowMin);
-  if(nextIdx<0) nextIdx=0;
-
-  el.innerHTML = PRAYER_NAMES.map((name,i)=>{
-    const isNext = i===nextIdx;
-    const isPast = toMin(times[i]) < nowMin && i!==nextIdx;
-    return `<div onclick="goScreen('prayer')" style="flex:1;min-width:62px;background:${isNext?'var(--p)':'#fff'};border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;border:1.5px solid ${isNext?'var(--acc)':'var(--border)'};box-shadow:${isNext?'0 4px 16px rgba(20,40,58,.25)':'var(--shadow)'};transition:all .2s;scroll-snap-align:start">
-      <div style="margin-bottom:6px;opacity:${isPast?'0.45':'1'}">${PRAYER_ICONS[i]}</div>
-      <div style="font-size:10px;font-weight:700;color:${isNext?'rgba(255,255,255,.8)':'var(--muted)'};letter-spacing:.2px;margin-bottom:2px">${name.toUpperCase()}</div>
-      <div style="font-size:13px;font-weight:800;color:${isNext?'#fff':isPast?'var(--muted)':'var(--text)'}">${times[i]}</div>
-      ${isNext?'<div style="font-size:9px;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:2px 5px;margin-top:4px;font-weight:700">Berikutnya</div>':''}
-    </div>`;
-  }).join('');
-
-  // Jika ada lokasi, fetch waktu sholat asli
-  if(state.location) {
-    const ts = Math.floor(Date.now()/1000);
-    fetch(`https://api.aladhan.com/v1/timings/${ts}?latitude=${state.location.lat}&longitude=${state.location.lng}&method=20`)
-      .then(r=>r.json()).then(d=>{
-        if(!d.data) return;
-        const t = d.data.timings;
-        const realTimes = [t.Fajr,t.Dhuhr,t.Asr,t.Maghrib,t.Isha].map(x=>x.split(' ')[0]);
-        const nowMin2 = new Date().getHours()*60+new Date().getMinutes();
-        let nxt = realTimes.findIndex(t=>toMin(t)>nowMin2);
-        if(nxt<0) nxt=0;
-        el.innerHTML = PRAYER_NAMES.map((name,i)=>{
-          const isN=i===nxt, isP=toMin(realTimes[i])<nowMin2&&i!==nxt;
-          return `<div onclick="goScreen('prayer')" style="flex:1;min-width:62px;background:${isN?'var(--p)':'#fff'};border-radius:16px;padding:12px 4px;text-align:center;cursor:pointer;border:1.5px solid ${isN?'var(--acc)':'var(--border)'};box-shadow:${isN?'0 4px 16px rgba(20,40,58,.25)':'var(--shadow)'};scroll-snap-align:start">
-            <div style="margin-bottom:6px;opacity:${isP?'0.45':'1'}">${PRAYER_ICONS[i]}</div>
-            <div style="font-size:10px;font-weight:700;color:${isN?'rgba(255,255,255,.8)':'var(--muted)'};letter-spacing:.2px;margin-bottom:2px">${name.toUpperCase()}</div>
-            <div style="font-size:13px;font-weight:800;color:${isN?'#fff':isP?'var(--muted)':'var(--text)'}">${realTimes[i]}</div>
-            ${isN?'<div style="font-size:9px;background:rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:2px 5px;margin-top:4px;font-weight:700">Berikutnya</div>':''}
-          </div>`;
-        }).join('');
-      }).catch(()=>{});
-  }
-}
-
 // ══════════════════════════════════════════
 // ══════════════════════════════════════════
 // v1.3.0 — Header jam/tanggal + countdown per detik
@@ -3223,6 +3263,8 @@ function ikTick(){
   if(hd) hd.textContent = fmtDateLong(today()) + ' · ' + fmtHijri(today());
 
   if(!ikTimesReady()){
+    // Ganti hari saat aplikasi terbuka, atau tadi gagal: coba lagi tiap menit.
+    if(state.location && Date.now()-_ikAmbilTerakhir>60000) ikFetchTimes();
     const put=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
     put('ik-count-h','Salat berikutnya');
     put('ik-count-n',state.location?'Jadwal belum tersedia':'Aktifkan lokasi dulu');
@@ -3234,7 +3276,7 @@ function ikTick(){
     return;
   }
   const nx=ikNext(), nextIdx=nx.idx;
-  const nextMin = ikMin(IK_TIMES[nextIdx]) + (nx.wrap?1440:0);
+  const nextMin = nx.wrap ? ikMin(IK_SUBUH_BESOK||IK_TIMES[0])+1440 : ikMin(IK_TIMES[nextIdx]);
   const curMin  = nm + now.getSeconds()/60;
   const sisaSec = Math.max(0, Math.round((nextMin-curMin)*60));
 
@@ -3274,23 +3316,162 @@ function ikTick(){
 
 }
 
+// ══════════════════════════════════════════
+// JADWAL SHOLAT BULANAN (dipakai beranda, layar Sholat, tabel bulanan)
+// Sumber utama: jadwal resmi Kemenag per kabupaten/kota (api.myquran.com).
+// Bila kota tidak dikenali atau sumber itu gagal: hitungan Aladhan metode Kemenag
+// ditambah ihtiyat (pengaman) yang diukur dari selisihnya dengan tabel Kemenag.
+// Tanpa pengaman, Maghrib tampil 3-4 menit lebih awal dari jadwal resmi.
+// ══════════════════════════════════════════
+const IK_JW_NAMA = ['Imsak','Subuh','Terbit','Dhuha','Dzuhur','Ashar','Maghrib','Isya'];
+const IK_JW_KMG  = ['imsak','subuh','terbit','dhuha','dzuhur','ashar','maghrib','isya'];
+const IK_JW_ALA  = ['Imsak','Fajr','Sunrise','','Dhuhr','Asr','Maghrib','Isha'];
+const IK_JW_IHTIYAT = [2,3,-4,0,4,3,4,3];
+const IK_JW_KEY = 'ik_jadwal_v1', IK_KOTA_KEY = 'ik_kota_kemenag_v1';
+var _ikJwMem = {}, _ikJwJalan = {};
+let IK_SUBUH_BESOK = '';
+
+function ikJam(t){ const m=/^\s*(\d{1,2}):(\d{2})/.exec(String(t||'')); if(!m||+m[1]>23||+m[2]>59) return ''; return ik2(+m[1])+':'+m[2]; }
+function ikAmbilJson(url, ms){
+  const ctl = typeof AbortController!=='undefined' ? new AbortController() : null;
+  let t=null;
+  const batas=new Promise(function(_,rej){ t=setTimeout(function(){ if(ctl) ctl.abort(); rej(new Error('Waktu habis')); }, ms||9000); });
+  const ambil=fetch(url, ctl?{signal:ctl.signal}:undefined).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+  return Promise.race([ambil,batas]).then(function(d){ clearTimeout(t); return d; }, function(e){ clearTimeout(t); throw e; });
+}
+function ikDiIndonesia(l){
+  if(l.cc) return String(l.cc).toLowerCase()==='id';
+  return l.lat>-11.5 && l.lat<6.5 && l.lng>94.5 && l.lng<141.5;
+}
+// Nama wilayah tanpa "Kota/Kabupaten" dan tanda baca, untuk dicocokkan.
+function ikNormKota(n){
+  return String(n||'').toUpperCase().replace(/^\s*(KOTA ADMINISTRASI|KOTA ADM\.?|KOTA|KABUPATEN|KAB\.?)\s+/,'').replace(/\s+(CITY|REGENCY)\s*$/,'').replace(/[^A-Z]/g,'');
+}
+/* Cari kabupaten/kota Kemenag. Nama seperti Bandung dan Bogor punya KOTA dan KAB,
+   jadi jenisnya ditentukan dari kata depan atau dari kolom alamat asalnya. */
+function ikKotaCocok(list, l){
+  const jenis=function(n,bawaan){ return /^\s*kota\s/i.test(n)?'KOTA':/^\s*(kab\.?|kabupaten)\s/i.test(n)?'KAB':bawaan; };
+  const calon=[];
+  if(l.kota && !(l.kab && ikNormKota(l.kab)===ikNormKota(l.kota))) calon.push([l.kota,jenis(l.kota,'KOTA')]);
+  if(l.kab) calon.push([l.kab,jenis(l.kab,'KAB')]);
+  if(!l.kota && !l.kab && l.city) calon.push([l.city,jenis(l.city,'KOTA')]);
+  for(let i=0;i<calon.length;i++){
+    const norm=ikNormKota(calon[i][0]);
+    if(!norm) continue;
+    if(/JAKARTA/.test(norm)){ const j=list.find(function(x){ return x[1]==='KOTA JAKARTA'; }); if(j) return j; }
+    const sama=list.filter(function(x){ return ikNormKota(x[1])===norm; });
+    const pas=sama.find(function(x){ return calon[i][1]==='KOTA' ? /^KOTA /.test(x[1]) : /^KAB/.test(x[1]); });
+    if(pas||sama[0]) return pas||sama[0];
+  }
+  return null;
+}
+function ikDaftarKota(){
+  try{ const c=JSON.parse(localStorage.getItem(IK_KOTA_KEY)||'null'); if(c&&Array.isArray(c.l)&&c.l.length>400&&Date.now()-c.ts<90*864e5) return Promise.resolve(c.l); }catch(e){}
+  return ikAmbilJson('https://api.myquran.com/v2/sholat/kota/semua').then(function(d){
+    const l=((d&&d.data)||[]).filter(function(x){ return x&&/^\w+$/.test(String(x.id))&&x.lokasi; }).map(function(x){ return [String(x.id),String(x.lokasi).toUpperCase()]; });
+    if(l.length<400) throw new Error('Daftar kota tidak lengkap');
+    try{ localStorage.setItem(IK_KOTA_KEY,JSON.stringify({ts:Date.now(),l:l})); }catch(e){}
+    return l;
+  });
+}
+function ikJwKemenag(l, ym){
+  if(!ikDiIndonesia(l)) return Promise.resolve(null);
+  return ikDaftarKota().then(function(list){
+    const k=ikKotaCocok(list,l); if(!k) return null;
+    return ikAmbilJson('https://api.myquran.com/v2/sholat/jadwal/'+k[0]+'/'+ym.slice(0,4)+'/'+ym.slice(5,7)).then(function(d){
+      const rows={};
+      ((d&&d.data&&d.data.jadwal)||[]).forEach(function(r){
+        const t=IK_JW_KMG.map(function(f){ return ikJam(r[f]); });
+        if(!t[3]&&t[2]) t[3]=ikFmt(ikMin(t[2])+29);
+        if(String(r.date||'').indexOf(ym)===0 && t.every(Boolean)) rows[r.date]=t;
+      });
+      if(Object.keys(rows).length<28) return null;
+      return {kota:k[1],rows:rows};
+    });
+  });
+}
+function ikJwAladhan(l, ym){
+  const url='https://api.aladhan.com/v1/calendar/'+ym.slice(0,4)+'/'+(+ym.slice(5,7))+'?latitude='+l.lat+'&longitude='+l.lng+'&method=20';
+  return ikAmbilJson(url).then(function(d){
+    const rows={}, id=ikDiIndonesia(l);
+    ((d&&Array.isArray(d.data)&&d.data)||[]).forEach(function(r,i){
+      const t=IK_JW_ALA.map(function(f){ return f&&r&&r.timings?ikJam(r.timings[f]):''; });
+      if(!t.every(function(x,n){ return x||n===3; })) return;
+      const asli=t.slice();
+      if(id) for(let n=0;n<8;n++) if(t[n]) t[n]=ikFmt(ikMin(t[n])+IK_JW_IHTIYAT[n]);
+      t[3]=ikFmt(ikMin(t[2])+(id?29:20));
+      rows[ym+'-'+ik2(i+1)]={t:t,asli:asli};
+    });
+    return Object.keys(rows).length?rows:null;
+  });
+}
+// Jadwal kota yang salah cocok akan menyimpang jauh dari hitungan koordinat pengguna.
+function ikJwWajar(kmg, ala){
+  return Object.keys(kmg).every(function(tgl){
+    const a=ala[tgl]&&ala[tgl].asli, k=kmg[tgl]; if(!a) return true;
+    return Math.abs(ikMin(k[1])-ikMin(a[1]))<=8 && Math.abs(ikMin(k[4])-ikMin(a[4]))<=8 && Math.abs(ikMin(k[6])-ikMin(a[6]))<=12;
+  });
+}
+function ikJwKunci(ym){ const l=state.location; return l ? ym+'|'+Number(l.lat).toFixed(2)+'|'+Number(l.lng).toFixed(2)+'|'+(l.kota||'')+'|'+(l.kab||'') : ''; }
+function ikJwSimpanan(){ try{ return JSON.parse(localStorage.getItem(IK_JW_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function ikJwTulis(key, pack){
+  _ikJwMem[key]=pack;
+  try{
+    const all=ikJwSimpanan(); all[key]=pack;
+    Object.keys(all).sort(function(a,b){ return (all[b].ts||0)-(all[a].ts||0); }).slice(6).forEach(function(k){ delete all[k]; });
+    localStorage.setItem(IK_JW_KEY,JSON.stringify(all));
+  }catch(e){}
+}
+// Tanpa internet: pakai jadwal tersimpan bulan yang sama dalam jarak 20 km.
+function ikJwDekat(ym, l){
+  const all=ikJwSimpanan(); let best=null, bd=20000;
+  Object.keys(all).forEach(function(k){
+    const p=all[k]; if(k.indexOf(ym+'|')!==0||!p||!p.rows||p.lat==null) return;
+    const d=haversine(l.lat,l.lng,p.lat,p.lng); if(d<bd){ bd=d; best=p; }
+  });
+  return best;
+}
+/* Paket jadwal satu bulan 'YYYY-MM' untuk lokasi pengguna:
+   {src:'kemenag'|'aladhan', kota, luar, rows:{'YYYY-MM-DD':[8 jam sesuai IK_JW_NAMA]}} */
+function ikJadwal(ym){
+  const l=state.location, key=ikJwKunci(ym);
+  if(!key) return Promise.reject(new Error('Lokasi belum ada'));
+  const ada=_ikJwMem[key]||ikJwSimpanan()[key];
+  if(ada&&ada.rows&&(ada.src==='kemenag'||ada.luar||Date.now()-ada.ts<6*36e5)){ _ikJwMem[key]=ada; return Promise.resolve(ada); }
+  if(_ikJwJalan[key]) return _ikJwJalan[key];
+  const diam=function(){ return null; };
+  const p=Promise.all([ikJwKemenag(l,ym).catch(diam), ikJwAladhan(l,ym).catch(diam)]).then(function(h){
+    let k=h[0]; const a=h[1];
+    if(k&&a&&!ikJwWajar(k.rows,a)) k=null;
+    if(!k&&!a){ const lama=ada||ikJwDekat(ym,l); if(lama&&lama.rows) return lama; throw new Error('Jadwal tidak tersedia'); }
+    const pack={ts:Date.now(),lat:l.lat,lng:l.lng,src:k?'kemenag':'aladhan',kota:k?k.kota:'',luar:!ikDiIndonesia(l),rows:k?k.rows:{}};
+    if(!k) Object.keys(a).forEach(function(t){ pack.rows[t]=a[t].t; });
+    ikJwTulis(key,pack);
+    return pack;
+  });
+  _ikJwJalan[key]=p;
+  const beres=function(){ delete _ikJwJalan[key]; };
+  p.then(beres,beres);
+  return p;
+}
+
+var _ikAmbilTerakhir=0;
 function ikFetchTimes(){
   if(!state.location) return;
-  const key=ikTimesKey();
-  const ts=Math.floor(Date.now()/1000);
-  return fetch('https://api.aladhan.com/v1/timings/'+ts+'?latitude='+state.location.lat+'&longitude='+state.location.lng+'&method=20')
-    .then(function(r){ if(!r.ok) throw new Error('Prayer API unavailable'); return r.json(); })
-    .then(function(d){
-      if(!(d.data&&d.data.timings) || key!==ikTimesKey()) return;
-      const tt=d.data.timings;
-      const arr=IK_KEYS.map(function(k){ return String(tt[k]||'').split(' ')[0]; });
-      if(arr.every(t=>/^([01]\d|2[0-3]):[0-5]\d$/.test(t))){ IK_TIMES=arr; IK_TIMES_KEY=key; ikTick(); }
-    }).catch(function(){});
+  const key=ikTimesKey(), T=today();
+  _ikAmbilTerakhir=Date.now();
+  return ikJadwal(T.slice(0,7)).then(function(p){
+    const r=p.rows[T];
+    if(!r || key!==ikTimesKey()) return;
+    const b=p.rows[T.slice(0,8)+ik2(+T.slice(8)+1)];
+    IK_SUBUH_BESOK=b?b[1]:'';
+    IK_TIMES=[r[1],r[2],r[4],r[5],r[6],r[7]]; IK_TIMES_KEY=key; ikTick();
+  }).catch(function(){});
 }
 
 function ikRenderShortcut(){
   const el=document.getElementById('ik-short'); if(!el) return;
-  // Satu baris ikon bulat. Peringkat & Badge tetap ada di menu Profil.
+  // Dua baris ikon bulat. Peringkat & Badge tetap ada di menu Profil.
   const items=[
     {l:'Kiblat',     s:'qibla',       p:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'},
     {l:'Masjid',     s:'mosques',     p:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'},
@@ -3298,6 +3479,12 @@ function ikRenderShortcut(){
     {l:'Pengingat',  s:'reminders',   p:'<circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.5"/><path d="M5 3 2.5 5.5"/><path d="M19 3l2.5 2.5"/>'},
     {l:'Langganan',  s:'subs',        p:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>'},
     {l:'Kehadiran',  s:'attendance',  p:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/>'},
+    {l:'Dzikir',     s:'dzikir',      p:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>'},
+    {l:'Doa',        s:'doa',         p:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'},
+    {l:'Tasbih',     s:'tasbih',      p:'<circle cx="12" cy="4.5" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="18" cy="14.5" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="6" cy="14.5" r="2"/><circle cx="6" cy="8" r="2"/><path d="M12 20v2.5"/>'},
+    {l:'Hijriah',    s:'hijri',       p:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/>'},
+    {l:'Zakat',      s:'zakat',       p:'<rect x="4.5" y="2.5" width="15" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15h.01M12 15h.01M16 15h.01M8 18.3h4"/>'},
+    {l:'Semua',      s:'ibadah',      p:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'},
   ];
   el.innerHTML=items.map(function(it){
     return '<div class="ik-short-i" role="button" tabindex="0" aria-label="'+it.l+'" onclick="goScreen(\''+it.s+'\')">'
@@ -3341,7 +3528,7 @@ function renderHomeExtras(){
   ikTick();
   ikFetchTimes();
   if(!window._ikTimer){
-    window._ikTimer=setInterval(function(){ try{ ikTick(); }catch(e){} }, 1000);
+    window._ikTimer=setInterval(function(){ try{ ikTick(); ikPrayerDetak(); }catch(e){} }, 1000);
   }
 }
 
@@ -3421,13 +3608,53 @@ function ikOpenMaps(lat,lng,name){
   window.open('https://www.google.com/maps/search/?api=1&query='+q,'_blank');
 }
 
+// ══════════════════════════════════════════
+// KETERANGAN "KAJIAN TERUPDATE"
+// Dari cap waktu asli tiap kajian: dibuat, disetujui admin, atau diubah.
+// Kajian yang masih menunggu persetujuan baru dihitung setelah tampil.
+// ══════════════════════════════════════════
+function ikWaktuKajian(k) { return Math.max(+k.created_ms||0, +k.approved_ms||0); }
+function ikKajianBaru(k) { const w = ikWaktuKajian(k), n = Date.now(); return w > 0 && w <= n + 6e5 && n - w < 864e5; }
+function ikInfoUpdate() {
+  const batas = Date.now() + 6e5;
+  let ms = 0, baru = 0;
+  DB.kajian.forEach(function(k) {
+    if (!ikPublik(k)) return;
+    [k.created_ms, k.approved_ms, k.updated_ms].forEach(function(v) { v = +v||0; if (v > ms && v <= batas) ms = v; });
+    if (k.status === 'approved' && isUpcomingKajian(k) && ikKajianBaru(k)) baru++;
+  });
+  return {ms:ms, baru:baru};
+}
+function ikWaktuWIB(ms) {
+  const d = new Date(ms), z = {timeZone:'Asia/Jakarta'};
+  const tgl = d.toLocaleDateString('id-ID', Object.assign({weekday:'long',day:'numeric',month:'long',year:'numeric'}, z));
+  const jam = d.toLocaleTimeString('id-ID', Object.assign({hour:'2-digit',minute:'2-digit',hour12:false}, z)).replace(':','.');
+  return gantiAhad(tgl) + ' pukul ' + jam + ' WIB';
+}
+function ikLalu(ms) {
+  const m = Math.floor((Date.now()-ms)/6e4);
+  if (m < 2) return 'baru saja';
+  if (m < 60) return m + ' menit lalu';
+  if (m < 1440) return Math.floor(m/60) + ' jam lalu';
+  return Math.floor(m/1440) + ' hari lalu';
+}
+function ikTampilUpdate() {
+  const u = _catalogLoaded.kajian ? ikInfoUpdate() : {ms:0};
+  const h = document.getElementById('home-updated'), l = document.getElementById('kajian-updated');
+  if (h) {
+    h.style.display = u.ms ? 'flex' : 'none';
+    h.innerHTML = u.ms ? '<i class="ik-upd-t"></i><div><b>Kajian terupdate ' + ikLalu(u.ms) + '</b><span>' + ikWaktuWIB(u.ms) + '</span>' + (u.baru ? '<span>' + u.baru + ' kajian baru dalam 24 jam</span>' : '') + '</div>' : '';
+  }
+  if (l) { l.style.display = u.ms ? '' : 'none'; l.textContent = u.ms ? 'Terupdate ' + ikWaktuWIB(u.ms) : ''; }
+}
+function ikUrutWaktu(a, b) { return ((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')); }
+
 function renderHome() {
   updateLocUI();
+  ikTampilUpdate();
   // Greet
   const greet = document.getElementById('home-greet');
   if (greet) greet.textContent = state.user ? 'Assalamualaikum, ' + (state.user.name||String(state.user.email||'').split('@')[0]||'').split(' ')[0] : 'Assalamualaikum';
-  // Prayer mini cards
-  renderHomePrayerMini();
   // Notif badge
   const unread = state.notifications.filter(n=>!n.read).length;
   const badge = document.getElementById('home-notif-badge');
@@ -3441,19 +3668,21 @@ function renderHome() {
   // Exclude past kajian — per TANGGAL + JAM (kajian hari ini yang jamnya
   // sudah lewat juga disembunyikan).
   const T=today();
-  const vis = DB.kajian.filter(k => k.status !== 'pending' && isUpcomingKajian(k));
-  let list;
+  const vis = DB.kajian.filter(k => ikPublik(k) && k.status !== 'cancelled' && isUpcomingKajian(k)).sort(ikUrutWaktu);
+  let list, judul;
   if (state.location) {
-    list = vis.map(function(k){
-      var m=getMosque(k.mosque_id);
-      var copy={}; for(var _k in k) copy[_k]=k[_k]; copy.dist=m?haversine(state.location.lat,state.location.lng,m.lat,m.lng):Infinity;
-      return copy;
-    }).sort(function(a,b){return a.dist-b.dist;});
-    document.getElementById('nearby-title').textContent = 'Kajian di Sekitarmu';
+    // Sepekan ke depan dari yang terdekat, lalu sisanya menurut tanggal.
+    const batas = addDays(T,7), jauh = function(k) { return k.dist == null ? Infinity : k.dist; };
+    const semua = vis.map(k => Object.assign({}, k, {dist: ikJarak(getMosque(k.mosque_id))}));
+    list = semua.filter(k => (k.date||'') <= batas).sort((a,b) => { const x = jauh(a), y = jauh(b); return x === y ? ikUrutWaktu(a,b) : x - y; })
+      .concat(semua.filter(k => (k.date||'') > batas));
+    judul = 'Kajian di Sekitarmu';
   } else {
-    list = vis.filter(k=>k.date===T||k.date===addDays(T,1));
-    document.getElementById('nearby-title').textContent = 'Kajian Hari Ini';
+    list = vis.filter(k => k.date === T);
+    judul = 'Kajian Hari Ini';
+    if (!list.length && vis.length) { list = vis; judul = 'Kajian Berikutnya'; }
   }
+  document.getElementById('nearby-title').textContent = judul;
   const maxShow = state.user ? 5 : 2;
   list = list.slice(0, maxShow);
   const nearbyEl = document.getElementById('nearby-list');
@@ -3461,20 +3690,21 @@ function renderHome() {
     if (!_catalogLoaded.kajian) {
       nearbyEl.innerHTML = catalogLoadingHTML();
     } else if (list.length>0) {
-      nearbyEl.innerHTML = list.map(k=>kajianCardHTML(k,k.dist!=null&&k.dist!==Infinity?k.dist:null)).join('');
+      nearbyEl.innerHTML = list.map(k=>kajianCardHTML(k,k.dist)).join('');
     } else {
-      nearbyEl.innerHTML = emptyStateHTML('book','Belum ada kajian hari ini','Cek kajian mendatang di halaman Kajian','Jelajahi Kajian',"goScreen('kajian')");
+      nearbyEl.innerHTML = emptyStateHTML('book','Belum ada jadwal kajian','Kajian baru akan muncul di sini','Lihat halaman Kajian',"goScreen('kajian')");
     }
     const gCta = document.getElementById('home-guest-cta');
     if(gCta) gCta.style.display = (!state.user && list.length > 0) ? 'block' : 'none';
   }
   // Upcoming (hidden for guests)
-  const upcoming = vis.filter(k=>k.date>T).slice(0,4);
+  const tampil = list.map(k=>k.id);
+  const upcoming = vis.filter(k=>k.date>T&&tampil.indexOf(k.id)<0).slice(0,4);
   const upSec = document.getElementById('upcoming-section');
   if(upSec) {
     if(state.user && upcoming.length>0) {
       upSec.style.display='block';
-      document.getElementById('upcoming-list').innerHTML = upcoming.map(k=>kajianCardHTML(k)).join('');
+      document.getElementById('upcoming-list').innerHTML = upcoming.map(k=>kajianCardHTML(k,ikJarak(getMosque(k.mosque_id)))).join('');
     } else upSec.style.display='none';
   }
   if (typeof ikQRenderHomeLast === 'function') ikQRenderHomeLast();
@@ -3492,10 +3722,8 @@ function clearHomeSearch() {
   const qi=document.getElementById('home-q'); if(qi) qi.value='';
   clearLocFilter(); clearSearchDate();
   const wr=document.getElementById('home-search-results'); if(wr) wr.style.display='none';
-  const prayerMini=document.getElementById('home-prayer-mini');
   var nbl=document.getElementById('nearby-list'); var nearbyWrap=nbl?nbl.parentElement:null;
   var ups=document.getElementById('upcoming-section'); var upSection=ups?ups.parentElement:null;
-  if(prayerMini) prayerMini.style.display='';
   if(nearbyWrap) nearbyWrap.style.display='';
   if(upSection) upSection.style.display='';
   if(typeof ikSetHomeSections==='function') ikSetHomeSections(true);
@@ -3536,6 +3764,11 @@ function confirmModalDate() {
 // ══════════════════════════════════════════
 // SEARCH AUTOCOMPLETE SUGGESTIONS
 // ══════════════════════════════════════════
+// Semua teks yang bisa dicari dari satu kajian, huruf kecil.
+function ikTeksKajian(k) {
+  const s = getSpeaker(k.speaker_id), m = getMosque(k.mosque_id);
+  return [k.title,k.topic,s&&s.full_name,m&&m.name,m&&m.city,m&&m.district].filter(Boolean).join(' ').toLowerCase();
+}
 function onSearchSuggest(ctx) {
   var inputEl = document.getElementById(ctx==='home'?'home-q':'kajian-q');
   var acEl = document.getElementById(ctx==='home'?'home-q-ac':'kajian-q-ac');
@@ -3543,31 +3776,27 @@ function onSearchSuggest(ctx) {
   var q = inputEl.value.trim().toLowerCase();
   if (q.length < 2) { acEl.classList.remove('open'); return; }
   var results = [];
-  // Match speakers
   DB.speakers.forEach(function(s) {
-    if (s.full_name.toLowerCase().indexOf(q) !== -1) {
-      results.push({type:'speaker', id:s.id, label:s.full_name, sub:'Ustadz/Pembicara'});
-    }
+    if (String(s.full_name||'').toLowerCase().indexOf(q) !== -1) results.push({type:'speaker', id:s.id, label:s.full_name, sub:'Ustadz/Pembicara'});
   });
-  // Match kajian titles
   DB.kajian.forEach(function(k) {
-    if (k.status==='pending'||k.status==='cancelled') return;
-    if (k.title.toLowerCase().indexOf(q) !== -1) {
+    if (!ikPublik(k) || k.status==='cancelled' || !isUpcomingKajian(k)) return;
+    if (ikTeksKajian(k).indexOf(q) !== -1) {
       var spk = getSpeaker(k.speaker_id);
-      results.push({type:'kajian', id:k.id, label:k.title, sub:spk?spk.full_name:'', extra:k.topic});
+      results.push({type:'kajian', id:k.id, label:k.title, sub:[spk&&spk.full_name, k.date?fmtDateShort(k.date):''].filter(Boolean).join(' • ')});
     }
   });
   if (results.length === 0) { acEl.classList.remove('open'); return; }
   // Limit to 6
   var html = results.slice(0,6).map(function(r) {
     if (r.type==='speaker') {
-      return '<div class="ac-item" onclick="selectSearchSuggestion(\''+ctx+'\',\'speaker\',\''+r.id+'\',\''+r.label.replace(/'/g,"\\'")+'\')" style="display:flex;align-items:center;gap:10px">'
+      return '<div class="ac-item" onclick="selectSearchSuggestion(\''+ctx+'\',\'speaker\',\''+r.id+'\',\'\')" style="display:flex;align-items:center;gap:10px">'
         + '<div style="width:32px;height:32px;background:var(--pl);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:16px;height:16px"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>'
-        + '<div><div style="font-weight:600;font-size:14px">'+r.label+'</div><div class="ac-item-sub">'+r.sub+'</div></div></div>';
+        + '<div><div style="font-weight:600;font-size:14px">'+ikEsc(r.label)+'</div><div class="ac-item-sub">'+r.sub+'</div></div></div>';
     } else {
-      return '<div class="ac-item" onclick="selectSearchSuggestion(\''+ctx+'\',\'kajian\',\''+r.id+'\',\''+r.label.replace(/'/g,"\\'")+'\')" style="display:flex;align-items:center;gap:10px">'
+      return '<div class="ac-item" onclick="selectSearchSuggestion(\''+ctx+'\',\'kajian\',\''+r.id+'\',\'\')" style="display:flex;align-items:center;gap:10px">'
         + '<div style="width:32px;height:32px;background:var(--pl);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" style="width:16px;height:16px"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>'
-        + '<div><div style="font-weight:600;font-size:14px">'+r.label+'</div><div class="ac-item-sub">'+(r.sub?(r.sub+' &bull; '):'')+r.extra+'</div></div></div>';
+        + '<div><div style="font-weight:600;font-size:14px">'+ikEsc(r.label)+'</div><div class="ac-item-sub">'+ikEsc(r.sub)+'</div></div></div>';
     }
   }).join('');
   acEl.innerHTML = html;
@@ -3580,7 +3809,8 @@ function selectSearchSuggestion(ctx, type, id, label) {
     openKajian(id);
   } else {
     // Speaker selected - fill input with name and trigger search
-    if (inputEl) inputEl.value = label;
+    var spk = getSpeaker(id);
+    if (inputEl) inputEl.value = (spk && spk.full_name) || label || '';
     if (ctx==='home') { doHomeSearch(); }
     else { renderKajianList(); }
   }
@@ -3600,22 +3830,19 @@ function doHomeSearch() {
   state.searchQ = document.getElementById('home-q').value.trim();
   var locInp=document.getElementById('home-loc-inp'); state.searchLoc = (locInp?locInp.value:'').trim();
   const date = state.searchDate;
-  let results = DB.kajian.filter(k=>k.status!=='pending'&&k.status!=='cancelled');
+  let results = DB.kajian.filter(k=>ikPublik(k)&&k.status!=='cancelled'&&(date?k.date===date:isUpcomingKajian(k))).sort(ikUrutWaktu);
   if(state.searchQ){
     const q=state.searchQ.toLowerCase();
-    results=results.filter(k=>{const spk=getSpeaker(k.speaker_id);return k.title.toLowerCase().includes(q)||(spk&&spk.full_name.toLowerCase().includes(q));});
+    results=results.filter(k=>ikTeksKajian(k).includes(q));
   }
-  if(date) results=results.filter(k=>k.date===date);
-  if(state.searchLoc){const sl=state.searchLoc.toLowerCase();results=results.filter(k=>{const m=getMosque(k.mosque_id);return m&&(m.city.toLowerCase().includes(sl)||m.district.toLowerCase().includes(sl));});}
+  if(state.searchLoc){const sl=state.searchLoc.toLowerCase();results=results.filter(k=>{const m=getMosque(k.mosque_id);return !!m&&[m.city,m.district,m.name].filter(Boolean).join(' ').toLowerCase().includes(sl);});}
   const wrap=document.getElementById('home-search-results');
   const titleEl=document.getElementById('home-results-title');
   if(!wrap) return;
-  const prayerMini=document.getElementById('home-prayer-mini');
   var nbl2=document.getElementById('nearby-list'); var nearbyWrap=nbl2?nbl2.parentElement:null;
   var ups2=document.getElementById('upcoming-section'); var upSection=ups2?ups2.parentElement:null;
   if(!state.searchQ&&!date&&!state.searchLoc){
     wrap.style.display='none';
-    if(prayerMini) prayerMini.style.display='';
     if(nearbyWrap) nearbyWrap.style.display='';
     if(upSection) upSection.style.display='';
     if(typeof ikSetHomeSections==='function') ikSetHomeSections(true);
@@ -3623,7 +3850,6 @@ function doHomeSearch() {
   }
   wrap.style.display='block';
   ikToggleFilters(false);
-  if(prayerMini) prayerMini.style.display='none';
   if(typeof ikSetHomeSections==='function') ikSetHomeSections(false);
   if(nearbyWrap) nearbyWrap.style.display='none';
   if(upSection) upSection.style.display='none';
@@ -3633,7 +3859,7 @@ function doHomeSearch() {
   if(titleEl) titleEl.textContent=results.length?`${results.length} kajian ditemukan`:'Tidak ada kajian ditemukan';
   const listEl=document.getElementById('home-results-list');
   if(listEl){
-    if(results.length) listEl.innerHTML=results.slice(0,8).map(k=>kajianCardHTML(k)).join('');
+    if(results.length) listEl.innerHTML=results.slice(0,50).map(k=>kajianCardHTML(k,ikJarak(getMosque(k.mosque_id)))).join('');
     else listEl.innerHTML=emptyStateHTML('search','Tidak ditemukan','Coba kata kunci atau lokasi lain');
   }
 }
@@ -3642,6 +3868,7 @@ function doHomeSearch() {
 // KAJIAN LIST SCREEN
 // ══════════════════════════════════════════
 function renderKajianList() {
+  ikTampilUpdate();
   // Tombol tambah kajian: hanya admin
   const addBtn = document.getElementById('kajian-add-btn');
   var ur=state.user?state.user.role:'';
@@ -3651,7 +3878,7 @@ function renderKajianList() {
   const isAdmin = state.user&&state.user.role==='admin';
   var topicCount = {};
   DB.kajian.forEach(function(k){
-    if(!k.topic || (k.status==='pending' && !isAdmin)) return;
+    if(!k.topic || !(ikPublik(k) || isAdmin)) return;
     if(!state.kajianDate && k.date && !isUpcomingKajian(k)) return;
     topicCount[k.topic]=(topicCount[k.topic]||0)+1;
   });
@@ -3667,24 +3894,19 @@ function renderKajianList() {
   // Filter
   var kqEl=document.getElementById('kajian-q'); const q = ((kqEl?kqEl.value:'')||state.searchQ||'').toLowerCase().trim();
   let list = DB.kajian.filter(k=>{
-    if(k.status==='pending' && !isAdmin) return false;
+    if(!(ikPublik(k) || isAdmin)) return false;
     // Hanya tampilkan kajian yang belum lewat (kecuali admin memfilter tanggal tertentu)
     if(!state.kajianDate && k.date && !isUpcomingKajian(k)) return false;
     if(q){
-      var spkF=getSpeaker(k.speaker_id), mqF=getMosque(k.mosque_id);
-      var hay=[k.title,k.topic,spkF&&spkF.full_name,mqF&&mqF.name,mqF&&mqF.city,mqF&&mqF.district].filter(Boolean).join(' ').toLowerCase();
-      if(!hay.includes(q)) return false;
+      if(!ikTeksKajian(k).includes(q)) return false;
     }
     if(state.kajianDate && k.date!==state.kajianDate) return false;
     if(state.kajianTopic && k.topic!==state.kajianTopic) return false;
     if(state.kajianWhen && !ikMatchWhen(k,state.kajianWhen)) return false;
     return true;
-  }).map(k=>{
-    const m=getMosque(k.mosque_id);
-    var copy2={}; for(var _k2 in k) copy2[_k2]=k[_k2]; copy2.dist=state.location&&m?haversine(state.location.lat,state.location.lng,m.lat,m.lng):null; return copy2;
-  }).sort((a,b)=>{
+  }).map(k=>Object.assign({},k,{dist:ikJarak(getMosque(k.mosque_id))})).sort((a,b)=>{
     // Terdekat lebih dulu berdasarkan tanggal, lalu jarak; jam sebagai penentu akhir.
-    if(a.date!==b.date) return a.date.localeCompare(b.date);
+    if(a.date!==b.date) return (a.date||'').localeCompare(b.date||'');
     if((a.time||'')!==(b.time||'')) return (a.time||'').localeCompare(b.time||'');
     return (a.dist!=null?a.dist:Infinity)-(b.dist!=null?b.dist:Infinity);
   });
@@ -3713,7 +3935,7 @@ function renderDetail(id) {
   document.getElementById('detail-title').textContent = k.title;
   document.getElementById('detail-meta').innerHTML = `
     ${spk?`<div style="display:flex;gap:6px;color:rgba(255,255,255,.85);font-size:13px;align-items:center">${iconSVG('book','rgba(255,255,255,.85)',13)}<span>${spk.full_name}</span></div>`:''}
-    <div style="display:flex;gap:6px;color:rgba(255,255,255,.85);font-size:13px;align-items:center">${iconSVG('calendar','rgba(255,255,255,.85)',13)}<span>${fmtDateShort(k.date)}, ${k.time}</span></div>`;
+    <div style="display:flex;gap:6px;color:rgba(255,255,255,.85);font-size:13px;align-items:center">${iconSVG('calendar','rgba(255,255,255,.85)',13)}<span>${fmtDateShort(k.date)}${k.time?', '+k.time:''}</span></div>`;
   // Alert
   const alertEl = document.getElementById('detail-alert');
   if(k.status==='postponed') alertEl.innerHTML = `<div class="alert-banner alert-o"><svg viewBox="0 0 24 24" fill="none" stroke="#BF360C" stroke-width="2" style="width:16px;height:16px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p style="font-size:13px;color:#BF360C;font-weight:600">Kajian ini sedang ditunda. Pantau terus untuk informasi terbaru.</p></div>`;
@@ -3734,13 +3956,13 @@ function renderDetail(id) {
     if(delBtn) delBtn.style.display='flex';
   }
   // Info
-  const distToMq = state.location&&msq?haversine(state.location.lat,state.location.lng,msq.lat,msq.lng):null;
+  const distToMq = ikJarak(msq);
   const rows = [
     {icon:'calendar',label:'Tanggal',val:fmtDateLong(k.date)},
-    {icon:'clock',label:'Waktu',val:k.time+' WIB'},
+    {icon:'clock',label:'Waktu',val:k.time?k.time+' WIB':'Belum ditentukan'},
     k.recurrence==='weekly'&&{icon:'calendar',label:'Jadwal Rutin',val:'Setiap '+ikDayName(k.date)+(k.recurrence_until?' sampai '+fmtDateLong(k.recurrence_until):'')},
     spk&&{icon:'book',label:'Pembicara',val:`<a href="javascript:void(0)" onclick="openSpeaker('${spk.id}')" style="color:var(--acc);font-weight:700;text-decoration:none">${spk.full_name} ›</a>`+(spk.verified?' <span class="v-check">✓ Terverifikasi</span>':'')},
-    msq&&{icon:'pin',label:'Lokasi',val:`<a href="javascript:void(0)" onclick="openMosque('${msq.id}')" style="color:var(--acc);font-weight:700;text-decoration:none">${msq.name} ›</a><br><span style="color:var(--muted);font-size:12px">${msq.address}${distToMq?'<br>'+fmtDist(distToMq)+' dari posisi Anda':''}</span>`},
+    msq&&{icon:'pin',label:'Lokasi',val:`<a href="javascript:void(0)" onclick="openMosque('${msq.id}')" style="color:var(--acc);font-weight:700;text-decoration:none">${msq.name} ›</a><br><span style="color:var(--muted);font-size:12px">${msq.address||[msq.district,msq.city].filter(Boolean).join(', ')}${distToMq!=null?'<br>'+fmtDist(distToMq)+' dari posisi Anda':''}</span>`},
   ].filter(Boolean);
   document.getElementById('detail-info').innerHTML = rows.map(r=>`
     <div style="display:flex;gap:12px;margin-bottom:14px">
@@ -3780,7 +4002,7 @@ function renderAttendButton(k, distToMq) {
   if(attended) {
     wrap.innerHTML=`<div style="background:var(--pl);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.5" style="width:20px;height:20px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><p style="font-weight:700;color:var(--acc)">Anda Tercatat Hadir</p></div>`;
   } else {
-    const distInfo = distToMq?`<p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">Anda berada ${fmtDist(distToMq)} dari masjid ${distToMq<=100?'✓':'(min. 100m)'}</p>`:'';
+    const distInfo = distToMq!=null?`<p style="text-align:center;font-size:12px;color:var(--muted);margin-top:8px">Anda berada ${fmtDist(distToMq)} dari masjid ${distToMq<=100?'✓':'(min. 100m)'}</p>`:'';
     wrap.innerHTML=`<button class="btn btn-p" onclick="confirmAttend('${k.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>Konfirmasi Kehadiran</button>${distInfo}`;
   }
 }
@@ -4565,10 +4787,11 @@ function confirmAttend(id) {
   if(!k) return;
   const msq = getMosque(k.mosque_id);
   if(!state.location){showToast('Aktifkan lokasi untuk konfirmasi kehadiran','w');return;}
-  if(!msq) return;
+  if(!msq){showToast('Data masjid kajian ini belum tersedia','w');return;}
+  if(!ikAdaJam(k.time)){showToast('Jam kajian belum ditentukan','w');return;}
 
   // Check time window: only allow 2 hours before to 2 hours after kajian start
-  const kajianDateTime = new Date(k.date + 'T' + k.time + ':00');
+  const kajianDateTime = new Date(k.date + 'T' + ikJamKajian(k) + ':00+07:00');
   const now = new Date();
   const diffMs = now - kajianDateTime; // positive = after start
   const twoHoursMs = 2 * 60 * 60 * 1000;
@@ -4583,7 +4806,8 @@ function confirmAttend(id) {
     return;
   }
 
-  const dist = haversine(state.location.lat,state.location.lng,msq.lat,msq.lng);
+  const dist = ikJarak(msq);
+  if(dist==null){showToast('Koordinat masjid ini belum tersedia, jadi kehadiran belum bisa dicatat','w');return;}
   if(dist>100) {
     document.getElementById('att-err-msg').innerHTML = `Anda harus berada dalam radius <strong>100 meter</strong> dari lokasi kajian. Jarak Anda saat ini: <strong>${fmtDist(dist)}</strong>.`;
     openModal('modal-att');
@@ -4612,47 +4836,91 @@ function toggleReminderById(id) {
 // ══════════════════════════════════════════
 // PRAYER SCREEN
 // ══════════════════════════════════════════
+var _ikPr = {mode:'hari', ym:'', menit:-1};
+function ikLokasiKosongHTML(ket) {
+  const gagal = !!state.locationError;
+  return `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" style="width:32px;height:32px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p style="font-weight:700;font-size:17px">${gagal?'Lokasi tidak tersedia':'Lokasi diperlukan'}</p><p style="font-size:14px;color:var(--muted);line-height:1.5">${gagal?ikEsc(state.locationError):ket}</p><button class="btn btn-p btn-sm" onclick="getLocation()">Aktifkan Lokasi</button></div>`;
+}
+function ikPrayerMode(m) { _ikPr.mode = m; if (m === 'bulan') _ikPr.ym = today().slice(0,7); renderPrayer(); }
+function ikPrayerBulan(n) {
+  const a = _ikPr.ym.split('-').map(Number), d = new Date(a[0], a[1]-1+n, 1, 12);
+  _ikPr.ym = d.getFullYear() + '-' + ik2(d.getMonth()+1); renderPrayer();
+}
+function ikTandaiSholat(n) {
+  const a = ikGetDone(), i = a.indexOf(n);
+  if (i > -1) a.splice(i,1); else a.push(n);
+  ikSetDone(a); ikTick(); renderPrayer();
+}
+// Pergantian menit saat layar Sholat terbuka: perbarui penanda "Sekarang".
+function ikPrayerDetak() {
+  const m = new Date().getMinutes();
+  if (m === _ikPr.menit) return;
+  const awal = _ikPr.menit < 0; _ikPr.menit = m;
+  if (!awal) ikTampilUpdate();
+  if (!awal && _ikPr.mode === 'hari' && screenHistory[screenHistory.length-1] === 'prayer') renderPrayer();
+}
+function ikSumberJadwal(p) {
+  if (p.src === 'kemenag') return 'Jadwal resmi Kemenag RI untuk ' + ikEsc(p.kota.replace(/^KOTA /,'Kota ').replace(/^KAB\.? /,'Kabupaten ').replace(/([A-Z])([A-Z]+)/g, function(_,a,b){ return a+b.toLowerCase(); }));
+  if (p.luar) return 'Hitungan Aladhan untuk lokasi Anda. Cocokkan dengan masjid setempat.';
+  return 'Perkiraan dari koordinat Anda (metode Kemenag, sudah ditambah menit pengaman). Jadwal resmi kota belum bisa dimuat.';
+}
+function ikSekarangIdx(r) {
+  const n = new Date(), nm = n.getHours()*60+n.getMinutes(), t = r.map(ikMin);
+  if (nm < t[1]) return 7;
+  if (nm < t[2]) return 1;
+  if (nm < t[4]) return -1;
+  for (let i=7;i>=4;i--) if (nm >= t[i]) return i;
+  return -1;
+}
 function renderPrayer() {
-  const NAMES = ['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
-  const KEYS  = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  const locEl = document.getElementById('prayer-loc');
-  const dateEl = document.getElementById('prayer-date');
-  if(dateEl) dateEl.textContent = fmtDateLong(today());
+  const locEl = document.getElementById('prayer-loc'), dateEl = document.getElementById('prayer-date');
   const content = document.getElementById('prayer-content');
-  if(!content) return;
-  if(!state.location && !state.locationError) {
-    if(locEl) locEl.textContent = 'Memuat lokasi...';
-    content.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" style="width:32px;height:32px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p style="font-weight:700;font-size:17px">Lokasi diperlukan</p><p style="font-size:14px;color:var(--muted)">Aktifkan lokasi untuk melihat waktu sholat yang akurat</p><button class="btn btn-p btn-sm" onclick="getLocation()">Aktifkan Lokasi</button></div>`;
-    return;
-  }
-  if(state.locationError) {
-    if(locEl) locEl.textContent = 'Lokasi tidak tersedia';
-    content.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" style="width:32px;height:32px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><p style="font-weight:700">Lokasi tidak tersedia</p><button class="btn btn-p btn-sm" onclick="getLocation()">Aktifkan Lokasi</button></div>`;
-    return;
-  }
-  if(locEl) locEl.textContent = `${state.location.district}, ${state.location.city}`;
-  content.innerHTML = `<div style="display:flex;justify-content:center;padding:40px"><div class="spin spin-g"></div></div>`;
-  const ts = Math.floor(Date.now()/1000);
-  fetch(`https://api.aladhan.com/v1/timings/${ts}?latitude=${state.location.lat}&longitude=${state.location.lng}&method=20`)
-    .then(r=>r.json()).then(d=>{
-      if(!(d.data&&d.data.timings)) throw new Error();
-      const times = d.data.timings;
-      const now = new Date(), nm = now.getHours()*60+now.getMinutes();
-      let cur = -1;
-      KEYS.forEach((k,i)=>{ const[h,m]=times[k].split(':').map(Number); if(nm>=h*60+m)cur=i; });
-      content.innerHTML = `<div class="card" style="overflow:hidden;margin-bottom:12px">
-        ${NAMES.map((n,i)=>`<div class="prayer-row ${cur===i?'prayer-active':'prayer-inactive'}">
-          <div style="display:flex;align-items:center;gap:10px">
-            ${cur===i?'<div style="width:8px;height:8px;background:#fff;border-radius:50%"></div>':''}
-            <span style="font-weight:${cur===i?800:600};font-size:16px">${n}</span>
-            ${cur===i?'<span style="font-size:11px;font-weight:700;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:20px">Sekarang</span>':''}
-          </div>
-          <span style="font-weight:700;font-size:18px">${(times[KEYS[i]]||'').substring(0,5)}</span>
-        </div>`).join('')}
-      </div>
-      <p style="text-align:center;font-size:12px;color:var(--muted);padding-bottom:16px">Data dari Aladhan API · Metode Kemenag RI</p>`;
-    }).catch(()=>{ content.innerHTML=`<div class="card" style="padding:20px;text-align:center"><p style="color:var(--danger);font-size:14px">Gagal memuat waktu sholat</p><button class="btn btn-o btn-sm" onclick="renderPrayer()" style="margin-top:12px">Coba Lagi</button></div>`; });
+  const T = today();
+  if (dateEl) dateEl.textContent = fmtDateLong(T) + ' · ' + fmtHijri(T);
+  if (!content) return;
   injectNavs();
+  if (!state.location) {
+    if (locEl) locEl.textContent = state.locationError ? 'Lokasi tidak tersedia' : 'Lokasi belum aktif';
+    content.innerHTML = ikLokasiKosongHTML('Aktifkan lokasi untuk melihat waktu sholat di tempat Anda');
+    return;
+  }
+  if (locEl) locEl.textContent = ikNamaLokasi();
+  const bulan = _ikPr.mode === 'bulan', ym = bulan ? _ikPr.ym : T.slice(0,7), kunci = ikJwKunci(ym);
+  const tabs = `<div class="tabs" style="margin-bottom:12px"><button class="tab ${bulan?'':'active'}" onclick="ikPrayerMode('hari')">Hari ini</button><button class="tab ${bulan?'active':''}" onclick="ikPrayerMode('bulan')">Satu bulan</button></div>`;
+  if (!_ikJwMem[kunci]) content.innerHTML = tabs + '<div style="display:flex;justify-content:center;padding:40px"><div class="spin spin-g"></div></div>';
+  const usang = function() { return ikJwKunci(ym) !== kunci || (_ikPr.mode === 'bulan') !== bulan || (bulan && _ikPr.ym !== ym); };
+  return ikJadwal(ym).then(function(p) {
+    if (usang()) return;
+    const r = p.rows[T];
+    if (!bulan && !r) throw new Error('Hari ini tidak ada di jadwal');
+    content.innerHTML = tabs + (bulan ? ikPrayerBulanHTML(p, ym, T) : ikPrayerHariHTML(r))
+      + `<p style="text-align:center;font-size:12px;color:var(--muted);line-height:1.6;padding:0 8px 16px">${ikSumberJadwal(p)}</p>`;
+  }).catch(function() {
+    if (usang()) return;
+    content.innerHTML = tabs + `<div class="card" style="padding:20px;text-align:center"><p style="color:var(--danger);font-size:14px">Gagal memuat waktu sholat. Periksa koneksi internet.</p><button class="btn btn-o btn-sm" onclick="renderPrayer()" style="margin-top:12px">Coba Lagi</button></div>`;
+  });
+}
+function ikPrayerHariHTML(r) {
+  const n = new Date(), nm = n.getHours()*60+n.getMinutes(), cur = ikSekarangIdx(r), done = ikGetDone();
+  const wajib = done.filter(function(x) { return IK_PRAY.indexOf(x) > -1; }).length;
+  return `<div class="card" style="overflow:hidden;margin-bottom:12px">` + IK_JW_NAMA.map(function(nm2, i) {
+    const on = cur === i, pray = IK_PRAY.indexOf(nm2) > -1, ok = pray && done.indexOf(nm2) > -1, bisa = pray && ikMin(r[i]) <= nm;
+    const cek = !pray ? '' : `<button class="pr-cek ${ok?'ok':''}" ${bisa?'':'disabled'} aria-pressed="${ok}" aria-label="${ok?'Batalkan tanda':'Tandai sudah'} sholat ${nm2}" onclick="ikTandaiSholat('${nm2}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></button>`;
+    return `<div class="prayer-row ${on?'prayer-active':'prayer-inactive'} ${pray?'':'pr-kecil'}">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-weight:${on?800:pray?600:500};font-size:${pray?16:14}px">${nm2}</span>${on?'<span style="font-size:11px;font-weight:700;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:20px">Sekarang</span>':''}</div>
+      <div style="display:flex;align-items:center;gap:12px"><span style="font-weight:700;font-size:${pray?18:15}px">${r[i]}</span>${cek||'<span class="pr-cek-kosong"></span>'}</div>
+    </div>`;
+  }).join('') + `</div><p style="text-align:center;font-size:13px;color:var(--sub);font-weight:600;margin-bottom:8px">${wajib} dari 5 sholat wajib ditandai hari ini</p>`;
+}
+function ikPrayerBulanHTML(p, ym, T) {
+  const kol = [0,1,2,4,5,6,7], judul = new Date(ym+'-01T12:00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  const panah = function(n, d, l) { return `<button class="hdr-back" onclick="ikPrayerBulan(${n})" aria-label="${l}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="${d}"/></svg></button>`; };
+  return `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">${panah(-1,'15 18 9 12 15 6','Bulan sebelumnya')}<p style="font-weight:800;font-size:16px">${judul}</p>${panah(1,'9 18 15 12 9 6','Bulan berikutnya')}</div>
+    <div class="card" style="overflow-x:auto;margin-bottom:12px"><table class="pr-tabel"><thead><tr><th>Tgl</th>${kol.map(function(i){ return '<th>'+IK_JW_NAMA[i]+'</th>'; }).join('')}</tr></thead><tbody>`
+    + Object.keys(p.rows).sort().map(function(t) {
+      const jumat = new Date(t+'T12:00:00').getDay() === 5;
+      return `<tr class="${t===T?'kini':''}"><td style="font-weight:800${jumat?';color:var(--acc)':''}">${+t.slice(8)}</td>${kol.map(function(i){ return '<td>'+p.rows[t][i]+'</td>'; }).join('')}</tr>`;
+    }).join('') + '</tbody></table></div>';
 }
 
 // ══════════════════════════════════════════
@@ -4662,17 +4930,12 @@ function renderQibla() {
   const locEl = document.getElementById('qibla-loc');
   const content = document.getElementById('qibla-content');
   if(!content) return;
-  if(!state.location&&!state.locationError) {
-    if(locEl)locEl.textContent='Memuat lokasi...';
-    content.innerHTML=`<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" style="width:32px;height:32px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p style="font-weight:700">Lokasi diperlukan</p><button class="btn btn-p btn-sm" onclick="getLocation()">Aktifkan Lokasi</button></div>`;
+  if(!state.location) {
+    if(locEl) locEl.textContent = state.locationError ? 'Lokasi tidak tersedia' : 'Lokasi belum aktif';
+    content.innerHTML = ikLokasiKosongHTML('Aktifkan lokasi untuk menghitung arah kiblat');
     return;
   }
-  if(state.locationError){
-    if(locEl)locEl.textContent='Lokasi tidak tersedia';
-    content.innerHTML=`<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="1.5" style="width:32px;height:32px"><circle cx="12" cy="12" r="10"/></svg></div><p style="font-weight:700">Lokasi tidak tersedia</p><button class="btn btn-p btn-sm" onclick="getLocation()">Aktifkan Lokasi</button></div>`;
-    return;
-  }
-  if(locEl) locEl.textContent = `${state.location.district}, ${state.location.city}`;
+  if(locEl) locEl.textContent = ikNamaLokasi();
   const bearing = qiblaBearing(state.location.lat, state.location.lng);
   content.innerHTML = `
     <div id="qibla-calib" style="background:#FFF8E1;border-radius:12px;padding:10px 14px;margin-bottom:20px;display:flex;gap:8px;align-items:center">
@@ -4680,7 +4943,7 @@ function renderQibla() {
       <p style="font-size:13px;color:#BF360C;font-weight:600">Kalibrasi: gerakkan perangkat membentuk angka 8</p>
     </div>
     <div id="compass-wrap" style="position:relative;width:260px;height:260px;margin:0 auto">
-      <svg id="compass-base" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%">
+      <svg id="compass-base" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%;transition:transform .25s ease-out;transform-origin:50% 50%">
         <circle cx="130" cy="130" r="120" fill="var(--pl)" stroke="var(--border)" stroke-width="2"/>
         <circle cx="130" cy="130" r="4" fill="var(--acc)"/>
         <text x="130" y="28" text-anchor="middle" dominant-baseline="middle" fill="#C62828" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">U</text>
@@ -4689,52 +4952,88 @@ function renderQibla() {
         <text x="28" y="130" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">B</text>
         ${Array.from({length:36},(_,i)=>{ const a=i*10*Math.PI/180,r1=78,r2=i%9===0?66:73; return `<line x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" stroke="var(--border)" stroke-width="${i%9===0?2:1}"/>`; }).join('')}
       </svg>
-      <svg id="compass-needle" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%;transition:transform .4s ease;transform-origin:50% 50%">
+      <svg id="compass-needle" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%;transition:transform .25s ease-out;transform-origin:50% 50%;transform:rotate(${bearing}deg)">
         <polygon points="130,32 122,130 130,144 138,130" fill="var(--acc)" opacity=".95"/>
         <polygon points="130,228 122,130 130,144 138,130" fill="var(--pm)" opacity=".65"/>
         <circle cx="130" cy="130" r="9" fill="var(--acc)"/>
-        <text x="130" y="57" text-anchor="middle" fill="#fff" font-size="9" font-weight="700" font-family="Plus Jakarta Sans">KA'BAH</text>
+        <rect x="118" y="14" width="24" height="24" rx="2.5" fill="#1B1B1B"/><rect x="118" y="20" width="24" height="4" fill="#D4A72C"/>
       </svg>
     </div>
     <div style="text-align:center;margin-top:22px">
-      <p id="qibla-bearing-text" style="font-size:18px;font-weight:800;color:var(--acc)">Kiblat: ${Math.round(bearing)}°</p>
-      <p id="qibla-hdg-text" style="font-size:13px;color:var(--muted);margin-top:4px">Gerakkan perangkat untuk membaca arah</p>
+      <p id="qibla-bearing-text" style="font-size:18px;font-weight:800;color:var(--acc)">Kiblat: ${Math.round(bearing)}° dari utara</p>
+      <p id="qibla-hdg-text" style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Pegang ponsel mendatar, lalu putar badan perlahan</p>
+      <button id="qibla-izin" class="btn btn-p btn-sm" style="display:none;margin:14px auto 0" onclick="ikKompasIzin()">Nyalakan kompas</button>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px">Jarak ke Ka'bah sekitar ${Math.round(haversine(state.location.lat,state.location.lng,21.4225,39.8262)/1000).toLocaleString('id-ID')} km. Jauhkan ponsel dari besi dan magnet.</p>
     </div>`;
   startQiblaCompass(bearing);
 }
 
+// Rata-rata sudut: 359° dan 1° rata-ratanya 0°, bukan 180°.
+function ikRataSudut(a) {
+  let x=0, y=0;
+  a.forEach(function(d) { x += Math.cos(d*Math.PI/180); y += Math.sin(d*Math.PI/180); });
+  return (Math.atan2(y,x)*180/Math.PI+360)%360;
+}
+// Arah kompas dari satu bacaan sensor. alpha relatif (bukan terhadap utara) tidak dipakai.
+function ikArahPerangkat(e) {
+  if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) return e.webkitCompassHeading;
+  if (typeof e.alpha === 'number' && (e.absolute === true || e.type === 'deviceorientationabsolute')) return (360-e.alpha)%360;
+  return null;
+}
+var _ikKompas = null;
+function ikKompasStop() {
+  if (!_ikKompas) return;
+  window.removeEventListener('deviceorientationabsolute', _ikKompas.fn, true);
+  window.removeEventListener('deviceorientation', _ikKompas.fn, true);
+  clearTimeout(_ikKompas.t); _ikKompas = null;
+}
 function startQiblaCompass(bearing) {
-  if(state.qiblaOrientHandler) {
-    window.removeEventListener('deviceorientationabsolute',state.qiblaOrientHandler,true);
-    window.removeEventListener('deviceorientation',state.qiblaOrientHandler,true);
+  ikKompasStop();
+  const k = _ikKompas = {baca:[], putar:null, pas:false, t:null, fn:null};
+  k.fn = function(e) {
+    const h = ikArahPerangkat(e);
+    if (h === null) return;
+    k.baca = k.baca.slice(-5).concat([h]);
+    const avg = ikRataSudut(k.baca);
+    // Ikuti jalan terpendek agar jarum tidak berputar balik saat melewati utara.
+    k.putar = k.putar === null ? avg : k.putar + ((avg - k.putar) % 360 + 540) % 360 - 180;
+    const base = document.getElementById('compass-base'), needle = document.getElementById('compass-needle');
+    if (base) base.style.transform = 'rotate(' + (-k.putar) + 'deg)';
+    if (needle) needle.style.transform = 'rotate(' + (bearing - k.putar) + 'deg)';
+    const beda = Math.abs(((bearing - avg) % 360 + 540) % 360 - 180), pas = beda <= 5;
+    const hdg = document.getElementById('qibla-hdg-text');
+    if (hdg) { hdg.textContent = pas ? 'Anda sudah menghadap kiblat' : 'Arah perangkat: ' + Math.round(avg) % 360 + '°'; hdg.style.color = pas ? '#2E7D32' : 'var(--muted)'; hdg.style.fontWeight = pas ? '800' : '400'; }
+    if (pas && !k.pas && navigator.vibrate) { try { navigator.vibrate(60); } catch (er) {} }
+    k.pas = pas;
+    const calib = document.getElementById('qibla-calib');
+    if (calib && k.baca.length >= 5) calib.style.display = 'none';
+  };
+  const DO = window.DeviceOrientationEvent;
+  if (DO && typeof DO.requestPermission === 'function') {
+    // iPhone hanya memberi izin sensor lewat ketukan tombol.
+    const b = document.getElementById('qibla-izin'); if (b) b.style.display = '';
+    const h = document.getElementById('qibla-hdg-text'); if (h) h.textContent = 'Ketuk tombol di bawah untuk memakai kompas ponsel';
+    return;
   }
-  let lastHeadings=[], calibrated=false;
-  const handler = e => {
-    var wch=e.webkitCompassHeading; const alpha = (wch!=null)?wch:(e.alpha?(360-e.alpha):null);
-    if(alpha===null) return;
-    lastHeadings=lastHeadings.slice(-4).concat([alpha]);
-    const avg=lastHeadings.reduce((a,b)=>a+b,0)/lastHeadings.length;
-    const rot = bearing-avg;
-    const needle = document.getElementById('compass-needle');
-    if(needle) needle.style.transform=`rotate(${rot}deg)`;
-    const hdgEl = document.getElementById('qibla-hdg-text');
-    if(hdgEl) hdgEl.textContent=`Arah perangkat: ${Math.round(avg)}°`;
-    if(lastHeadings.length>=5&&!calibrated) {
-      calibrated=true;
-      const calib=document.getElementById('qibla-calib');
-      if(calib)calib.style.display='none';
-    }
-  };
-  state.qiblaOrientHandler = handler;
-  const req = async () => {
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function') {
-      try{ const p=await DeviceOrientationEvent.requestPermission(); if(p!=='granted'){showToast('Izin orientasi ditolak','e');return;} }
-      catch(e){ showToast('Gagal meminta izin sensor','e'); return; }
-    }
-    window.addEventListener('deviceorientationabsolute',handler,true);
-    window.addEventListener('deviceorientation',handler,true);
-  };
-  req();
+  ikKompasDengar();
+}
+function ikKompasDengar() {
+  const k = _ikKompas; if (!k) return;
+  window.addEventListener('deviceorientationabsolute', k.fn, true);
+  window.addEventListener('deviceorientation', k.fn, true);
+  k.t = setTimeout(function() {
+    if (k.baca.length) return;
+    const h = document.getElementById('qibla-hdg-text');
+    if (h) h.textContent = 'Kompas tidak terbaca di perangkat ini. Pakai kompas lain dan ikuti angka derajat di atas.';
+    const c = document.getElementById('qibla-calib'); if (c) c.style.display = 'none';
+  }, 4000);
+}
+function ikKompasIzin() {
+  window.DeviceOrientationEvent.requestPermission().then(function(p) {
+    if (p !== 'granted') { showToast('Izin kompas ditolak','e'); return; }
+    const b = document.getElementById('qibla-izin'); if (b) b.style.display = 'none';
+    ikKompasDengar();
+  }).catch(function() { showToast('Gagal meminta izin kompas','e'); });
 }
 
 // ══════════════════════════════════════════
@@ -4758,13 +5057,13 @@ function renderReminders() {
     : emptyStateHTML('bell','Belum ada pengingat','Aktifkan pengingat dari halaman detail kajian','Cari Kajian',"goScreen('kajian')");
 }
 function renderAttendance() {
-  var sorted = state.attendances.slice().sort(function(a,b){return b.timestamp.localeCompare(a.timestamp);});
+  var sorted = state.attendances.slice().sort(function(a,b){return String(b.timestamp||'').localeCompare(String(a.timestamp||''));});
   const el = document.getElementById('attendance-list');
   el.innerHTML = sorted.length>0
     ? sorted.map(a=>{
         const k=DB.kajian.find(x=>x.id===a.kajian_id);
         const spk=k&&getSpeaker(k.speaker_id);
-        if(!k)return'';
+        if(!k) return `<div class="kcard" style="cursor:default"><p style="font-weight:700;font-size:14px;color:var(--muted)">Kajian ini sudah dihapus</p><p style="font-size:11px;color:var(--muted);margin-top:4px">Hadir: ${new Date(a.timestamp).toLocaleString('id-ID')}</p></div>`;
         return `<div class="kcard" onclick="openKajian('${k.id}')">
           <div style="display:flex;gap:12px;align-items:flex-start">
             <div style="width:36px;height:36px;background:var(--pl);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2.5" style="width:18px;height:18px"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
@@ -4830,6 +5129,8 @@ function ikKajianBadges(k, onHero) {
   var st = onHero ? 'background:rgba(255,255,255,.2);color:#fff' : 'background:#FFF3E0;color:#E65100';
   var out = '';
   if (k.recurrence === 'weekly') out += '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;' + (onHero ? st : 'background:#E3F2FD;color:#1565C0') + '">↻ Rutin ' + ikDayName(k.date) + '</span>';
+  if (k.status === 'approved' && ikSudahMulai(k)) out += '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;' + (onHero ? st : 'background:#E8F5E9;color:#2E7D32') + '">Sudah mulai</span>';
+  else if (k.status === 'approved' && ikKajianBaru(k)) out += '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;' + (onHero ? st : 'background:#E8F5E9;color:#2E7D32') + '">Baru</span>';
   if (ikIsOnline(k)) out += '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;' + st + '">● Live/Online</span>';
   return out;
 }
@@ -4889,9 +5190,9 @@ function ikSetWeeklyFields(on, until) {
 
 function ikKajianSplit(filterFn) {
   var isAdmin = state.user && state.user.role === 'admin';
-  var all = DB.kajian.filter(function(k) { return filterFn(k) && (k.status !== 'pending' || isAdmin); });
-  var up = all.filter(isUpcomingKajian).sort(function(a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
-  var past = all.filter(function(k) { return !isUpcomingKajian(k); }).sort(function(a, b) { return (b.date + b.time).localeCompare(a.date + a.time); });
+  var all = DB.kajian.filter(function(k) { return filterFn(k) && (ikPublik(k) || isAdmin); });
+  var up = all.filter(isUpcomingKajian).sort(function(a, b) { return ikUrutWaktu(a, b); });
+  var past = all.filter(function(k) { return !isUpcomingKajian(k); }).sort(function(a, b) { return ikUrutWaktu(b, a); });
   return {up: up, past: past};
 }
 function ikProfileListHTML(split, emptyMsg) {
@@ -4981,7 +5282,7 @@ function ikHandleExtraLinks() {
     return;
   }
   var h = (window.location.hash || '').replace(/^#\/?/, '');
-  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1};
+  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1, ibadah: 1, dzikir: 1, doa: 1, tasbih: 1, hijri: 1, zakat: 1};
   if (allowed[h]) goScreen(h);
 }
 
@@ -5860,17 +6161,20 @@ function confirmAddMosque() {
   const latInp=document.getElementById('new-mq-lat'),lngInp=document.getElementById('new-mq-lng');
   const userLat=latInp&&latInp.value.trim()?parseFloat(latInp.value):null;
   const userLng=lngInp&&lngInp.value.trim()?parseFloat(lngInp.value):null;
-  const hasCoords=userLat&&userLng&&!isNaN(userLat)&&!isNaN(userLng);
+  const hasCoords=userLat!==null&&userLng!==null&&isFinite(userLat)&&isFinite(userLng)&&Math.abs(userLat)<=90&&Math.abs(userLng)<=180;
   const msq={id:'m'+Date.now(),name:name,city:city,district:dist,address:addr||(name+', '+city),
-    lat:hasCoords?userLat:(-6.2+Math.random()*.2),
-    lng:hasCoords?userLng:(106.8+Math.random()*.2),
+    // Tanpa koordinat, biarkan kosong: titik karangan membuat jarak dan peta menyesatkan.
+    lat:hasCoords?userLat:null,
+    lng:hasCoords?userLng:null,
     coordsPrecise:hasCoords,
     normalized_name:name.toLowerCase(),verified:state.user&&state.user.role==='admin',created_by:(state.user&&state.user.id)||'u1',created_ms:Date.now()};
   DB.mosques.push(msq);
   selectMosque(msq.id,msq.name);
   closeModal('modal-mq');
-  showToast('Masjid baru ditambahkan!'+(hasCoords?' (koordinat akurat)':''),'s');
-  fsSet('mosques',msq.id,msq);
+  ikSaveStrict('mosques',msq.id,msq).then(function(ok){
+    if(ok) showToast('Masjid baru ditambahkan!'+(hasCoords?'':' Isi koordinatnya agar jarak dan peta tampil.'),'s');
+    else { DB.mosques=DB.mosques.filter(function(x){return x.id!==msq.id;}); if(state.selectedMosqueId===msq.id) state.selectedMosqueId=''; }
+  });
   if(!(state.user&&state.user.role==='admin')) notifyAdmin('Masjid baru "'+name+'" di '+city+' ditambahkan oleh '+((state.user&&state.user.name)||'pengguna')+'. Perlu verifikasi.');
 }
 function doSubmit() {
@@ -5910,8 +6214,11 @@ function doSubmit() {
         });
         goBack(); return;
       }
-      fsSet('kajian',k.id,k);      if(state.user&&state.user.role==='admin'){state.notifications.unshift({id:ikNewNotifId(),message:'Kajian "'+title+'" berhasil dipublikasikan!',read:false,timestamp:new Date().toISOString()});notifySubscribers(k);showToast('Kajian berhasil dipublikasikan!','s');}
-      else { showToast('Kajian dikirim untuk review admin.','s'); notifyAdmin('Kajian baru "'+title+'" disubmit oleh '+((state.user&&state.user.name)||'pengguna')+'. Menunggu review.'); }
+      ikSaveStrict('kajian',k.id,k).then(function(ok){
+        if(!ok){ DB.kajian=DB.kajian.filter(function(x){return x.id!==k.id;}); debounceRefresh(); return; }
+        state.notifications.unshift({id:ikNewNotifId(),message:'Kajian "'+title+'" berhasil dipublikasikan!',read:false,timestamp:new Date().toISOString()});
+        notifySubscribers(k); showToast('Kajian berhasil dipublikasikan!','s'); debounceRefresh();
+      });
     }
     goBack();
   },600);
@@ -6341,40 +6648,49 @@ async function adminSaveMq(id,form){
     if(btn)btn.disabled=false;
   }
 }
-function adminApprove(id){
+/* Ubah satu data admin: "berhasil" hanya tampil bila server menerima.
+   Bila ditolak atau gagal, nilai lama dikembalikan. */
+async function ikUbahAdmin(koleksi, rec, ubah, pesan, jenis){
+  const lama={};
+  Object.keys(ubah).forEach(function(f){ lama[f]=rec[f]; });
+  suppressSnapshotFor(3000);
+  Object.assign(rec,ubah);
+  const ok=await ikSaveStrict(koleksi,rec.id,rec);
+  if(ok) showToast(pesan,jenis||'s');
+  else Object.keys(lama).forEach(function(f){ if(lama[f]===undefined) delete rec[f]; else rec[f]=lama[f]; });
+  renderAdmin();
+  return ok;
+}
+async function adminApprove(id){
   const k=DB.kajian.find(x=>x.id===id);
   if(!k) return;
-  suppressSnapshotFor(3000);
-  k.status='approved';
-  fsSet('kajian',k.id,k);
+  if(!await ikUbahAdmin('kajian',k,{status:'approved',rejected:false,approved_ms:Date.now()},'Kajian disetujui!')) return;
   notifySubscribers(k);
   notifyContributor(k,'approved');
   fcmPushToContributor(k,'approved'); // FCM push ke pengirim
-  showToast('Kajian disetujui!','s');
-  renderAdmin();
 }
-function adminReject(id){
+async function adminReject(id){
   const k=DB.kajian.find(x=>x.id===id);
   if(!k) return;
-  suppressSnapshotFor(3000);
-  k.status='cancelled';
-  fsSet('kajian',k.id,k);
+  // rejected:true membedakan kiriman yang ditolak dari kajian terbit yang dibatalkan.
+  if(!await ikUbahAdmin('kajian',k,{status:'cancelled',rejected:true},'Kajian ditolak','i')) return;
   notifyContributor(k,'rejected');
   fcmPushToContributor(k,'rejected'); // FCM push ke pengirim
-  showToast('Kajian ditolak','e');
-  renderAdmin();
 }
 function adminSetStatus(id,s){
   const k=DB.kajian.find(x=>x.id===id);
-  if(k){suppressSnapshotFor(3000);k.status=s;fsSet('kajian',k.id,k);showToast('Status diperbarui','s');renderAdmin();}
+  if(!k) return;
+  const ubah={status:s,rejected:false};
+  if(s==='approved'&&k.status==='pending') ubah.approved_ms=Date.now();
+  return ikUbahAdmin('kajian',k,ubah,'Status diperbarui');
 }
 function adminVerifySpk(id){
   const s=DB.speakers.find(x=>x.id===id);
-  if(s){suppressSnapshotFor(3000);s.verified=true;fsSet('speakers',s.id,s);showToast('Pembicara diverifikasi!','s');renderAdmin();}
+  if(s) return ikUbahAdmin('speakers',s,{verified:true},'Pembicara diverifikasi!');
 }
 function adminVerifyMq(id){
   const m=DB.mosques.find(x=>x.id===id);
-  if(m){suppressSnapshotFor(3000);m.verified=true;fsSet('mosques',m.id,m);showToast('Masjid diverifikasi!','s');renderAdmin();}
+  if(m) return ikUbahAdmin('mosques',m,{verified:true},'Masjid diverifikasi!');
 }
 
 
@@ -6399,31 +6715,26 @@ async function executeDelete() {
   // doesn't restore the deleted item back into DB before server confirms
   suppressSnapshotFor(3000);
 
-  if(type==='kajian'){
-    const i=DB.kajian.findIndex(x=>x.id===id);
-    if(i>-1){DB.kajian.splice(i,1); await fsDel('kajian',id); showToast('Kajian dihapus','s');}
-  }
-  if(type==='speaker'){
-    const i=DB.speakers.findIndex(x=>x.id===id);
-    if(i>-1){DB.speakers.splice(i,1); await fsDel('speakers',id); showToast('Pembicara dihapus','s');}
-  }
-  if(type==='mosque'){
-    const i=DB.mosques.findIndex(x=>x.id===id);
-    if(i>-1){DB.mosques.splice(i,1); await fsDel('mosques',id); showToast('Masjid dihapus','s');}
-  }
+  const daftar={kajian:['kajian','Kajian dihapus'],speaker:['speakers','Pembicara dihapus'],mosque:['mosques','Masjid dihapus'],user:['users','Pengguna dihapus']}[type];
+  if(!daftar) return;
   if(type==='user'){
     const u = DB.users.find(x=>x.id===id);
     if(state.user && state.user.id===id){showToast('Tidak bisa menghapus akun sendiri','e');closeModal('modal-del');return;}
     if(u && u.role==='admin'){showToast('Tidak bisa menghapus admin','e');closeModal('modal-del');return;}
-    const i=DB.users.findIndex(x=>x.id===id);
-    if(i>-1){
-      DB.users.splice(i,1);
-      await fsDel('users',id);
-      await fsDel('profiles',id);
-      if(db) db.collection('userData').doc(id).delete().catch(e=>console.warn('delete userData error:',e));
-      showToast('Pengguna dihapus','s');
-    }
   }
+  const btn=document.getElementById('del-confirm-btn');
+  if(btn) btn.disabled=true;
+  const ok=await fsDel(daftar[0],id);
+  if(btn) btn.disabled=false;
+  if(!ok){ showToast('Gagal menghapus. Periksa koneksi atau izin akun, lalu coba lagi.','e'); return; }
+  suppressSnapshotFor(3000);
+  const i=DB[daftar[0]].findIndex(x=>x.id===id);
+  if(i>-1) DB[daftar[0]].splice(i,1);
+  if(type==='user'){
+    await fsDel('profiles',id);
+    if(db) db.collection('userData').doc(id).delete().catch(e=>console.warn('delete userData error:',e));
+  }
+  showToast(daftar[1],'s');
   closeModal('modal-del');
   // Re-enable snapshot listener AFTER we've already rendered with updated local DB
   // Render immediately with the correct local state
@@ -6441,11 +6752,12 @@ async function adminSetRole(uid, r) {
   if (state.user && state.user.id === uid) state.user.role = r;
   suppressSnapshotFor(3000);
   try {
-    await fsSet('users', uid, { role: r });
+    if (!await fsSet('users', uid, { role: r })) throw new Error('role tidak tersimpan');
     showToast(`Role diperbarui ke ${r}`, 's');
   } catch (e) {
     console.error(e);
     u.role = oldRole;
+    if (state.user && state.user.id === uid) state.user.role = oldRole;
     showToast('Gagal menyimpan role', 'e');
   }
   renderAdmin();
@@ -6454,28 +6766,6 @@ async function adminSetRole(uid, r) {
 // ══════════════════════════════════════════
 // DONATION
 // ══════════════════════════════════════════
-function downloadQR() {
-  const svg = document.getElementById('qr-svg');
-  if(!svg){showToast('Gagal mengunduh QR','e');return;}
-  const data = new XMLSerializer().serializeToString(svg);
-  const canvas=document.createElement('canvas');canvas.width=400;canvas.height=440;
-  const ctx=canvas.getContext('2d');
-  ctx.fillStyle='#fff';ctx.fillRect(0,0,400,440);
-  const img=new Image();
-  const blob=new Blob([data],{type:'image/svg+xml;charset=utf-8'});
-  const url=URL.createObjectURL(blob);
-  img.onload=()=>{
-    const scale=360/230;
-    ctx.drawImage(img,20,20,360,360);
-    ctx.fillStyle='#1A6A9F';ctx.font='bold 14px sans-serif';ctx.textAlign='center';
-    ctx.fillText('Info Kajian — QRIS Donasi',200,410);
-    const a=document.createElement('a');a.download='qris-infokajian.png';a.href=canvas.toDataURL('image/png');a.click();
-    URL.revokeObjectURL(url);
-    showToast('QR Code berhasil diunduh!','s');
-  };
-  img.src=url;
-}
-
 // ══════════════════════════════════════════
 // PROFILE
 // ══════════════════════════════════════════
@@ -6497,7 +6787,7 @@ function renderProfile() {
       <button class="btn btn-p" onclick="goScreen('login')">Masuk dengan Google</button>
     </div>`;
     adminBtnEl.innerHTML='';
-    menuEl.innerHTML=`<div class="divider"></div><div class="menu-list">${[['Waktu Sholat','prayer'],['Arah Kiblat','qibla'],['Donasi','donation']].map(([l,s])=>`<button class="menu-item" onclick="goScreen('${s}')"><span class="menu-label">${l}</span>${iconSVG('chevron','var(--muted)',16)}</button>`).join('')}</div>`;
+    menuEl.innerHTML=`<div class="divider"></div><div class="menu-list">${[['Waktu Sholat','prayer'],['Arah Kiblat','qibla'],['Dzikir, Doa, dan Lainnya','ibadah'],['Donasi','donation']].map(([l,s])=>`<button class="menu-item" onclick="goScreen('${s}')"><span class="menu-label">${l}</span>${iconSVG('chevron','var(--muted)',16)}</button>`).join('')}</div>`;
     injectNavs();return;
   }
   const u=state.user,roles={user:'Pengguna',admin:'Admin'};
@@ -6565,6 +6855,10 @@ function renderProfile() {
       <div class="menu-icon" style="background:linear-gradient(135deg,#E3F2FD,#90CAF9)"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="10" fill="#1565C0"/><polyline points="12 7 12 12 15 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
       <span class="menu-label">Waktu Sholat</span>${iconSVG('chevron','var(--muted)',16)}
     </button>
+    <button class="menu-item" onclick="goScreen('ibadah')">
+      <div class="menu-icon" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7)"><svg viewBox="0 0 24 24" fill="#2E7D32" style="width:18px;height:18px"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
+      <span class="menu-label">Dzikir, Doa, dan Lainnya</span>${iconSVG('chevron','var(--muted)',16)}
+    </button>
     <button class="menu-item" onclick="goScreen('qibla')">
       <div class="menu-icon" style="background:linear-gradient(135deg,#E8F2F9,#9CC7E4)"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="10" fill="#1A6A9F"/><polygon points="12,5 13.5,11 12,10 10.5,11" fill="#FFD700"/><polygon points="12,19 10.5,13 12,14 13.5,13" fill="rgba(255,255,255,0.45)"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div>
       <span class="menu-label">Arah Kiblat</span>${iconSVG('chevron','var(--muted)',16)}
@@ -6576,7 +6870,7 @@ function renderProfile() {
       <span class="menu-label" style="color:var(--danger)">Keluar</span>
     </button>
   </div>
-  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.1.0 · Made with ❤️ for the Ummah</p>`;
+  <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;padding-bottom:8px">Info Kajian v1.16.0 · Made with ❤️ for the Ummah</p>`;
   injectNavs();
 }
 
@@ -6823,7 +7117,7 @@ function doLogout() {
   state.bookmarks=[]; state.reminders=[]; state.attendances=[];
   state.notes=[]; state.currentNoteId=null; _ntGuestLoaded=false;
   _userDataLoaded=false;
-  state.notifications=[{message:'Selamat datang di Info Kajian!',read:false,timestamp:new Date().toISOString()}];
+  state.notifications=[{message:'Selamat datang di Info Kajian!',read:true,timestamp:new Date().toISOString()}];
   state.subscriptions={speakers:[],mosques:[],contributors:[]};
   showToast('Berhasil keluar','s'); goScreen('home'); renderHome(); renderProfile();
 }
@@ -7079,16 +7373,19 @@ async function fcmPushToSubscribers(kajian) {
 // ══════════════════════════════════════════
 // ICAL / GCAL EXPORT
 // ══════════════════════════════════════════
+// Jam kajian yang pasti berbentuk JJ:MM (data lama ada yang '9:00' atau kosong).
+function ikJamKajian(k) { const m = /^(\d{1,2}):(\d{2})/.exec((k&&k.time)||''); return m && +m[1] < 24 && +m[2] < 60 ? m[1].padStart(2,'0') + ':' + m[2] : '08:00'; }
+function ikAlamat(m) { return m ? [m.name, m.address||[m.district,m.city].filter(Boolean).join(', ')].filter(Boolean).join(', ') : ''; }
 function escapeICS(str) { return (str||'').replace(/[\\;,]/g, c=>'\\'+c).replace(/\n/g,'\\n'); }
 
 function buildICSEvent(k) {
   const spk = getSpeaker(k.speaker_id), msq = getMosque(k.mosque_id);
-  const start = new Date(k.date+'T'+(k.time||'08:00')+':00+07:00');
+  const start = new Date(k.date+'T'+ikJamKajian(k)+':00+07:00');
   const asICS = date=>date.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
   const dtStart = asICS(start);
   const dtEnd = asICS(new Date(start.getTime()+90*60*1000));
   const summary = escapeICS(k.title);
-  const location = escapeICS(msq?(msq.name+', '+msq.address):'');
+  const location = escapeICS(ikAlamat(msq));
   const desc = escapeICS([spk?'Pembicara: '+spk.full_name:'', msq?'Lokasi: '+msq.name:'', k.description||'', 'https://www.infokajian.app/?kajian='+k.id].filter(Boolean).join('\n'));
   const uid = 'infokajian-'+k.id+'@infokajian.app';
   return [
@@ -7154,16 +7451,15 @@ function addToGCal(id) {
   const k = DB.kajian.find(x=>x.id===id);
   if(!k) return;
   const spk = getSpeaker(k.speaker_id), msq = getMosque(k.mosque_id);
-  const dt = k.date.replace(/-/g,'') + 'T' + (k.time||'08:00').replace(':','') + '00';
-  const [h,m] = (k.time||'08:00').split(':').map(Number);
-  const end = new Date(2000,0,1,h,m+90);
-  const dtE = k.date.replace(/-/g,'') + 'T' + String(end.getHours()).padStart(2,'0') + String(end.getMinutes()).padStart(2,'0') + '00';
+  const jam = ikJamKajian(k), sel = ikTimeMin(jam) + 90;
+  const dt = k.date.replace(/-/g,'') + 'T' + jam.replace(':','') + '00';
+  const dtE = (sel >= 1440 ? addDays(k.date,1) : k.date).replace(/-/g,'') + 'T' + String(Math.floor(sel/60)%24).padStart(2,'0') + String(sel%60).padStart(2,'0') + '00';
   const params = new URLSearchParams({
     action:'TEMPLATE',
     text: k.title,
     dates: dt+'/'+dtE,
-    details: [spk?'Pembicara: '+spk.full_name:'', msq?'Lokasi: '+msq.name+', '+msq.address:'', k.description||''].filter(Boolean).join('\n'),
-    location: msq?(msq.name+', '+msq.address):'',
+    details: [spk?'Pembicara: '+spk.full_name:'', msq?'Lokasi: '+ikAlamat(msq):'', k.description||''].filter(Boolean).join('\n'),
+    location: ikAlamat(msq),
     ctz:'Asia/Jakarta'
   });
   if(k.recurrence==='weekly') params.set('recur','RRULE:FREQ=WEEKLY'+(k.recurrence_until?';UNTIL='+k.recurrence_until.replace(/-/g,'')+'T165959Z':''));
@@ -7172,14 +7468,14 @@ function addToGCal(id) {
 
 // Export bulk semua kajian (untuk GitHub Actions feed)
 function exportAllICS() {
-  const approved = DB.kajian.filter(k=>k.status==='approved');
+  const approved = DB.kajian.filter(k=>k.status==='approved'&&k.date);
   if(!approved.length){ showToast('Tidak ada kajian untuk diekspor','w'); return; }
   const spkMap = {}, msqMap = {};
   DB.speakers.forEach(s=>spkMap[s.id]=s);
   DB.mosques.forEach(m=>msqMap[m.id]=m);
   const events = approved.map(k=>{
     // DTSTART dalam UTC (Z). Format lama "TZID=...:...+0700" tidak valid RFC 5545.
-    const st=new Date(k.date+'T'+(k.time||'08:00')+':00+07:00');
+    const st=new Date(k.date+'T'+ikJamKajian(k)+':00+07:00');
     const asICS=d=>d.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
     const dtStart=asICS(st), dtEnd=asICS(new Date(st.getTime()+90*60*1000));
     const spk=spkMap[k.speaker_id], msq=msqMap[k.mosque_id];
@@ -7191,7 +7487,7 @@ function exportAllICS() {
       'DTEND:'+dtEnd,
       ikICSRRule(k),
       'SUMMARY:'+escapeICS(k.title),
-      msq?'LOCATION:'+escapeICS(msq.name+', '+msq.address):'',
+      msq?'LOCATION:'+escapeICS(ikAlamat(msq)):'',
       'DESCRIPTION:'+escapeICS([spk?'Pembicara: '+spk.full_name:'',msq?'Masjid: '+msq.name:'',k.description||''].filter(Boolean).join('\n')),
       'STATUS:CONFIRMED',
       'END:VEVENT'
@@ -7203,7 +7499,7 @@ function exportAllICS() {
   a.style.display='none'; a.href=dataUri; a.download='info-kajian-semua.ics';
   document.body.appendChild(a); a.click();
   setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 300);
-  showToast('Exported '+approved.length+' kajian ✓','s');
+  showToast(approved.length+' kajian diekspor ✓','s');
 }
 
 // ══════════════════════════════════════════════════════════════════════

@@ -2,6 +2,32 @@
 
 ---
 
+## v1.16.0 — Keterangan kajian terupdate, menu ibadah, dan audit fungsi
+> Diperbarui dari v1.15.0 (Desember 2026)
+
+**Keterangan terupdate**
+- Beranda menampilkan "Kajian terupdate … lalu" beserta hari, tanggal, dan jam WIB tepat di atas daftar kajian, plus jumlah kajian baru dalam 24 jam. Halaman Kajian juga menampilkannya.
+- Dihitung dari cap waktu asli: kajian dibuat, disetujui admin, atau diubah. Kiriman yang masih menunggu atau ditolak tidak dihitung. Penghapusan tidak tercatat.
+- Tanda "Baru" untuk kajian 24 jam terakhir dan "Sudah mulai" untuk yang sedang berjalan.
+
+**Menu baru**
+- Dzikir pagi, petang, dan setelah sholat (penghitung per bacaan), kumpulan doa, tasbih, kalender hijriah dengan puasa sunnah dan catatan utang puasa, kalkulator zakat, serta halaman Semua Menu.
+- Jadwal sholat satu bulan dan tanda sholat lima waktu.
+- Data dzikir dan doa: fitrahive/dua-dhikr (MIT); daftar doa lengkap dari equran.id.
+
+**Perbaikan dari audit**
+- Jadwal sholat memakai jadwal resmi Kemenag per kota. Sebelumnya hitungan tanpa pengaman membuat Maghrib tampil 3–4 menit lebih awal. Cadangan Aladhan kini diberi ihtiyat.
+- Kompas kiblat: rata-rata arah benar saat melewati utara; sensor yang tidak mengacu ke utara diabaikan.
+- Tombol kembali HP mundur satu layar, tidak langsung menutup aplikasi.
+- Kajian yang baru mulai tetap tampil 2 jam; "di sekitarmu" mengurutkan sepekan ke depan dari yang terdekat.
+- Pencarian mencakup ustadz, masjid, dan kota, tanpa kiriman yang belum disetujui.
+- Admin: pesan berhasil hanya muncul bila server menerima; gagal simpan atau hapus mengembalikan data.
+- Ekspor kalender aman untuk kajian tanpa jam; masjid baru tidak lagi diberi koordinat acak.
+- Gambar menyerupai QR di halaman Donasi dihapus.
+- Banner pasang aplikasi pindah ke atas menu bawah dan hanya di beranda, tidak lagi menutupi tombol kembali.
+
+---
+
 ## v1.15.0 — Lukisan gouache untuk seluruh 114 surat
 > Diperbarui dari v1.14.0 (Desember 2026)
 

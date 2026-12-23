@@ -29,7 +29,7 @@ const ctx={document,DB,state,STATUS,saved,toasts,
   showToast:(m,k)=>toasts.push({m,k}),renderAdmin(){},setAdminTab(){},adminSetStatus(){},adminVerifyMq(){},adminVerifySpk(){},
   confirmDelete(){},openModal(){},closeModal(){},iconSVG:()=>'',console};
 vm.createContext(ctx);
-vm.runInContext(html.slice(html.indexOf('function setAdminTab(tab,btn)'),html.indexOf('function adminApprove')),ctx);
+vm.runInContext(html.slice(html.indexOf('function setAdminTab(tab,btn)'),html.indexOf('async function adminApprove')),ctx);
 vm.runInContext(`function runTab(t){state.adminTab=t;setAdminTab(t,null);return document.getElementById('admin-content').innerHTML;} this.runTab=runTab;`,ctx);
 
 // 1) Pencarian kajian
