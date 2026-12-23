@@ -2,6 +2,22 @@
 
 ---
 
+## v1.18.0 — Analitik gaya insight dan aktivitas terbaru
+> Diperbarui dari v1.17.1 (Desember 2026)
+
+**Untuk admin**
+- Tab Analitik dirombak: langsung termuat, tombol 7/30 hari, grafik pengunjung yang bisa disentuh, donat perangkat dan tamu/login, kajian dan halaman favorit, jam ramai, dan perbandingan dengan rentang sebelumnya. Tabel lengkap dan Ekspor CSV ada di "Data lengkap".
+- "Aktivitas terbaru" dalam kalimat biasa, mis. "Asep mengaktifkan pengingat untuk Fiqih Sholat". Nama hanya untuk tindakan tertentu dari pengguna login; kunjungan biasa tetap tanpa nama.
+- Data pengelola tidak dihitung: akun admin, akun yang ditandai "Ini aku", dan perangkat yang dipakai membuka panel. Bisa dikembalikan.
+
+**Untuk pengguna**
+- Keterangan pencatatan di Profil menyebut tindakan apa saja yang terlihat bersama nama akun.
+
+**Teknis**
+- Koleksi baru `aktivitas` (dibuat pemilik akun, satu catatan per akun, tindakan, dan sasaran; dibaca admin) dan `adminSettings` (admin saja).
+
+---
+
 ## v1.17.1 — Persentase notifikasi dibuka
 > Diperbarui dari v1.17.0 (Desember 2026)
 

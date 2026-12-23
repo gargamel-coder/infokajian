@@ -1975,13 +1975,26 @@ function showBanner() {
 // melihat pesan error mentah.
 // Sekarang: cukup catat ke console, dan pakai pelindung agar handler ini
 // tidak pernah memicu dirinya sendiri.
-var IK_VERSI = '1.17.1';
+var IK_VERSI = '1.18.0';
+// Penyimpanan masih kosong saat pertama dibuka layar penuh = aplikasi baru saja dipasang (iPhone).
+var _ikAwal = {kosong:false, notif:''};
+try { _ikAwal.kosong = localStorage.length === 0; } catch (e) {}
+try { _ikAwal.notif = 'Notification' in window ? Notification.permission : ''; } catch (e) {}
 /* Statistik pemakaian: catat nama fitur saja, jangan pernah isi Jurnal atau posisi.
    Sebelum pencatat selesai dimuat, kejadian antre di _ikCatatQ. */
 function ikCatat(kind, target, sekali) {
   try {
     if (window.IKAnalytics) { if (sekali) IKAnalytics.sekali(kind, target); else IKAnalytics.track(kind, target); return; }
     var q = window._ikCatatQ = window._ikCatatQ || []; if (q.length < 30) q.push([kind, target, sekali ? 1 : 0]);
+  } catch (e) {}
+}
+/* Tindakan pemilik akun yang tampil bernama di Admin > Analitik. Daftarnya diterangkan di
+   ikInfoStatistik(); kalau menambah jenis baru, perbarui juga keterangan itu. */
+function ikAktivitas(k, id, baru) {
+  try {
+    if (!state.user) return;
+    if (window.IKAnalytics) { if (IKAnalytics.aktivitas) IKAnalytics.aktivitas(k, id, baru); return; }
+    var q = window._ikCatatQ = window._ikCatatQ || []; if (q.length < 30) q.push(['akt?', k, id, baru]);
   } catch (e) {}
 }
 // Tipe diisi service worker hanya untuk push dari server, supaya bisa dibandingkan dengan jumlah terkirim.
@@ -4778,7 +4791,7 @@ function ikBagikanPoster(){
 function shareKajian() {
   const id = state.currentKajianId;
   if (!id) return;
-  ikCatat('fitur','bagikan');
+  ikCatat('fitur','bagikan'); ikAktivitas('bagikan', id);
   const k = DB.kajian.find(x => x.id === id);
   if (!k) return;
   const spk = getSpeaker(k.speaker_id), msq = getMosque(k.mosque_id);
@@ -4865,7 +4878,7 @@ function confirmAttend(id) {
   } else {
     state.attendances.push({kajian_id:id,timestamp:new Date().toISOString()});
     fsSaveUserData();
-    ikCatat('fitur','hadir');
+    ikCatat('fitur','hadir'); ikAktivitas('hadir', id);
     showToast('Kehadiran tercatat! ✓','s');
     renderDetail(id);
     const _statAtt = document.getElementById('stat-att');
@@ -4879,7 +4892,7 @@ function confirmAttend(id) {
 function toggleReminderById(id) {
   const i = state.reminders.indexOf(id);
   if(i>-1) { state.reminders.splice(i,1); showToast('Pengingat dinonaktifkan','i'); }
-  else { state.reminders.push(id); ikCatat('fitur','ingatkan'); showToast('Pengingat diaktifkan! ✓','s'); }
+  else { state.reminders.push(id); ikCatat('fitur','ingatkan'); ikAktivitas('ingatkan', id); showToast('Pengingat diaktifkan! ✓','s'); }
   fsSaveUserData();
   const _statRem = document.getElementById('stat-rem');
   if (_statRem) _statRem.textContent = state.reminders.length;
@@ -6345,7 +6358,7 @@ function toggleSub(type, id) {
   const arr = state.subscriptions[type];
   const i = arr.indexOf(id);
   if (i > -1) { arr.splice(i, 1); showToast('Berhenti mengikuti','i'); }
-  else { arr.push(id); showToast('Berhasil mengikuti! ✓','s'); try{ if(window.IKAnalytics)IKAnalytics.track('follow',(type==='speakers'?'s-':type==='mosques'?'m-':'u-')+String(id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50)); }catch(e){} }
+  else { arr.push(id); showToast('Berhasil mengikuti! ✓','s'); try{ if(window.IKAnalytics)IKAnalytics.track('follow',(type==='speakers'?'s-':type==='mosques'?'m-':'u-')+String(id).replace(/[^a-zA-Z0-9_-]/g,'').slice(0,50)); }catch(e){} ikAktivitas('follow',(type==='speakers'?'s-':type==='mosques'?'m-':'u-')+id); }
   if (state.user && fbReady) fsSaveUserData();
   renderSubscriptions();
 }
@@ -6515,6 +6528,7 @@ function openAnalyticsPanel(host) {
   ikMuatPanelAdmin().then(function(){
     if(state.adminTab!=='analytics')return;
     IKAnalyticsAdmin.render(host,{admin:!!(state.user && state.user.role==='admin')});
+    return IKAnalyticsAdmin.load();
   }).catch(function(){if(state.adminTab==='analytics')host.textContent='Analitik gagal dimuat. Buka ulang tab untuk mencoba lagi.';});
 }
 function ikBukaMasukan(host) {
@@ -6525,7 +6539,7 @@ function ikBukaMasukan(host) {
     return IKAnalyticsAdmin.renderMasukan(host,{admin:!!(state.user && state.user.role==='admin'),masih:function(){return state.adminTab==='feedback';}});
   }).catch(function(){if(state.adminTab==='feedback')host.textContent='Masukan gagal dimuat. Buka ulang tab untuk mencoba lagi.';});
 }
-// ── Statistik pemakaian (tamu & pengguna, tanpa identitas; admin tidak dicatat) ──
+// ── Statistik pemakaian (kunjungan tanpa identitas, tindakan akun tertentu bernama; admin tidak dicatat) ──
 function ikLoadAnalyticsTracker(){
   if(window.__ikTrackerLoad)return window.__ikTrackerLoad;
   function load(file,key){
@@ -6542,13 +6556,20 @@ function ikLoadAnalyticsTracker(){
   return window.__ikTrackerLoad;
 }
 function ikStartAnalytics(){
-  if(state.user&&state.user.role==='admin'){try{localStorage.setItem('ik_an_admin','1');}catch(e){}return;}
+  if(state.user&&(state.user.role==='admin'||state.user.tanpa_statistik===true)){try{localStorage.setItem('ik_an_admin','1');}catch(e){}return;}
   // Tidak berebut jaringan dengan tampilan awal.
   function jalan(){setTimeout(function(){
     if(state.user&&state.user.role==='admin')return;
-    ikLoadAnalyticsTracker().then(function(){window.IKAnalytics.start();}).catch(function(){});
+    ikLoadAnalyticsTracker().then(function(){window.IKAnalytics.start();ikAktivitasCek();}).catch(function(){});
   },1500);}
   if(document.readyState==='complete')jalan();else window.addEventListener('load',jalan,{once:true});
+}
+// Pasang aplikasi dan izin notifikasi sering terjadi sebelum login, jadi dicek lagi setelah akunnya diketahui.
+function ikAktivitasCek() {
+  if (!state.user) return;
+  function baru(k) { try { return Date.now() - (+localStorage.getItem(k) || 0) < 2 * 86400000; } catch (e) { return false; } }
+  if (ikFunnelStandalone() || baru('ik_pasang_baru')) ikAktivitas('install', ikFunnelDevice(), baru('ik_pasang_baru'));
+  try { if ('Notification' in window && Notification.permission === 'granted') ikAktivitas('notif', ikFunnelDevice(), baru('ik_notif_baru')); } catch (e) {}
 }
 function ikAnalyticsContext(){
   return {user:state.user,db:window.db,versi:IK_VERSI,screen:screenHistory.length?screenHistory[screenHistory.length-1]:'home',
@@ -6580,9 +6601,11 @@ function ikFunnelStandalone() {
   } catch (e) {}
   // Android/desktop: event appinstalled. iPhone tidak punya event ini, jadi
   // pembukaan pertama dalam mode layar penuh (standalone) dihitung terpasang.
-  window.addEventListener('appinstalled', function() { ikCatat('install', ikFunnelDevice(), true); });
+  function tandaBaru(k) { try { localStorage.setItem(k, String(Date.now())); } catch (e) {} }
+  window.addEventListener('appinstalled', function() { tandaBaru('ik_pasang_baru'); ikCatat('install', ikFunnelDevice(), true); ikAktivitasCek(); });
+  if (ikFunnelStandalone() && _ikAwal.kosong) tandaBaru('ik_pasang_baru');
   if (ikFunnelStandalone()) ikCatat('install', ikFunnelDevice(), true);
-  function notifCheck() { try { if ('Notification' in window && Notification.permission === 'granted') ikCatat('notif', ikFunnelDevice() + (ikFunnelStandalone() ? '-app' : '-web'), true); } catch (e) {} }
+  function notifCheck() { try { if ('Notification' in window && Notification.permission === 'granted') ikCatat('notif', ikFunnelDevice() + (ikFunnelStandalone() ? '-app' : '-web'), true); if (Notification.permission === 'granted' && _ikAwal.notif && _ikAwal.notif !== 'granted') { _ikAwal.notif = 'granted'; tandaBaru('ik_notif_baru'); ikAktivitasCek(); } } catch (e) {} }
   notifCheck();
   document.addEventListener('visibilitychange', function() { if (!document.hidden) notifCheck(); });
   window.ikFunnelNotifCheck = notifCheck;
@@ -6872,7 +6895,7 @@ async function adminSetRole(uid, r) {
 // ══════════════════════════════════════════
 // PROFILE
 // ══════════════════════════════════════════
-function ikInfoStatistik() { return '<p style="text-align:center;font-size:11px;color:var(--muted);line-height:1.6;padding:0 8px 8px">Kami mencatat halaman dan tombol yang dipakai, pencarian yang tidak ada hasilnya, serta error, memakai kode acak per perangkat, tanpa nama, email, atau posisimu. Isi Jurnal tidak pernah ikut dicatat.</p>'; }
+function ikInfoStatistik() { return '<p style="text-align:center;font-size:11px;color:var(--muted);line-height:1.6;padding:0 8px 8px">Kami mencatat halaman dan tombol yang dipakai, pencarian yang tidak ada hasilnya, serta error, memakai kode acak per perangkat, tanpa nama, email, atau posisimu.<br>Kalau kamu login, pengelola bisa melihat nama akunmu saat kamu mendaftar, memasang aplikasi, menyalakan notifikasi atau pengingat kajian, mengikuti ustadz/masjid, mencatat hadir, serta membagikan atau menyimpan kajian ke kalender.<br>Isi Jurnal dan bacaan Al-Quran atau dzikirmu tidak pernah ditampilkan dengan nama.</p>'; }
 function renderProfile() {
   const heroEl=document.getElementById('profile-hero');
   const adminBtnEl=document.getElementById('profile-admin-btn');
@@ -7517,7 +7540,7 @@ function buildICSEvent(k) {
 function exportToICal(id) {
   const k = DB.kajian.find(x=>x.id===id);
   if(!k){ showToast('Kajian tidak ditemukan','e'); return; }
-  ikCatat('fitur','kalender');
+  ikCatat('fitur','kalender'); ikAktivitas('kalender', id);
   const ics = buildICSEvent(k);
   const filename = 'kajian-' + (k.title||k.id).replace(/[^a-zA-Z0-9]/g,'-').substring(0,30) + '.ics';
   try {
@@ -7561,7 +7584,7 @@ function showICSSaveModal(ics, filename) {
 function addToGCal(id) {
   const k = DB.kajian.find(x=>x.id===id);
   if(!k) return;
-  ikCatat('fitur','kalender');
+  ikCatat('fitur','kalender'); ikAktivitas('kalender', id);
   const spk = getSpeaker(k.speaker_id), msq = getMosque(k.mosque_id);
   const jam = ikJamKajian(k), sel = ikTimeMin(jam) + 90;
   const dt = k.date.replace(/-/g,'') + 'T' + jam.replace(':','') + '00';
