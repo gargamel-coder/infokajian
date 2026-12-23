@@ -68,6 +68,8 @@ uji('Link kajian yang dibagikan: tercatat, dan statistik saja tidak memicu pinda
   await t.addInitScript(()=>{window.IK_AN_PAKSA=true;});for(let i=0;i<2;i++){await t.goto('https://www.infokajian.app/kajian/k1?src=wa');await t.waitForFunction(()=>window.IKAnalytics);await t.waitForTimeout(150);assert.match(t.url(),/\/kajian\/k1/);await t.evaluate(()=>IKAnalytics.flush());}
   assert.ok(kirim.length>=2);assert.match(kirim[0].ev.stringValue,/pageview:halaman-kajian=1/);assert.match(kirim[0].ev.stringValue,/kajian:k1=1/);assert.equal(kirim[0].src.stringValue,'wa');});
 
-(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});let gagal=0;const antre=K.slice();
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,
+    // Kiriman keepalive saat halaman ditutup lolos dari p.route, jadi server aslinya diputus di tingkat browser.
+    args:['--host-resolver-rules=MAP firestore.googleapis.com 127.0.0.1:9']});let gagal=0;const antre=K.slice();
   await Promise.all([0,1,2].map(async()=>{let x;while((x=antre.shift())){try{await x[1](b);console.log('PASS',x[0]);}catch(e){gagal++;console.log('FAIL',x[0],String(e.message||e).slice(0,900));}}}));
   await b.close();console.log(K.length-gagal+'/'+K.length+' lulus');process.exit(gagal?1:0);})();
