@@ -139,7 +139,14 @@
  }
  function sensor(s,n){return String(s||'').replace(/[^\s@]+@[^\s@]+/g,'[email]').replace(/https?:\/\/[^\s)'"]+/g,function(u){return u.replace(/[?#].*$/,'').replace(/^https?:\/\/[^/]+/,'');}).replace(/\d{6,}/g,'#').replace(/[\x00-\x1f]+/g,' ').trim().slice(0,n);}
  function layar(){return target(context().screen||(root.location&&root.location.pathname==='/pasang'?'pasang':'home')).slice(0,40)||'home';}
+ // Skrip titipan browser dalam aplikasi (Facebook, Instagram) dan ekstensi ikut melempar error di halaman ini.
+ // Hanya berkas dari situs ini dan pustaka yang dimuatnya yang dianggap error aplikasi.
+ function berkasKita(s){
+  var host=String(root.location&&root.location.host||'').toLowerCase();
+  return (String(s||'').match(/https?:\/\/[^\/\s):]+(:\d+)?/gi)||[]).some(function(u){u=u.replace(/^https?:\/\//i,'').toLowerCase();return u===host||/^(www\.)?infokajian\.app$|^www\.gstatic\.com$|^unpkg\.com$/.test(u);});
+ }
  function error(pesan,berkas,baris,kolom){
+  if(berkas&&!berkasKita(berkas))return false;
   var m=sensor(pesan,200),at=sensor(berkas,80).split('/').pop();
   if(!m||/^Script error|ResizeObserver loop|AbortError|NotAllowedError|^(Uncaught )?\(in promise\)$/i.test(m)||/extension:\/\//i.test(String(berkas||'')))return false;
   if(!siap()||errN>=3||errSesi[m])return false;
@@ -188,6 +195,7 @@
   root.addEventListener('unhandledrejection',function(ev){
    var r=ev&&ev.reason,m=r&&(r.message||r.code)||r;
    if(typeof m!=='string'||/fetch|network|load failed|offline|abort|timeout/i.test(m))return;
+   if(r&&r.stack&&!berkasKita(r.stack))return;
    error('Promise: '+m,(/(https?:\/\/[^\s)]+)/.exec(r&&r.stack||'')||[])[1]||'');
   });
  }
