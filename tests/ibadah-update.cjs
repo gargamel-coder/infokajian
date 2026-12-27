@@ -1,4 +1,4 @@
-// Uji v1.16.0: keterangan kajian terupdate, jadwal sholat resmi, kompas, tombol kembali, simpan admin, menu ibadah.
+// Uji v1.16.0: keterangan kajian terupdate, jadwal sholat resmi, tombol kembali, simpan admin, menu ibadah.
 // Semua jaringan luar dipalsukan; tidak menulis ke server. Jalankan: CHROMIUM_PATH=/path/chrome node tests/ibadah-update.cjs
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');const assert=require('node:assert/strict');
 const R=process.env.REPO||path.join(__dirname,'..');
@@ -46,9 +46,11 @@ uji('Jadwal sholat: cadangan memakai ihtiyat; kota salah ditolak; data rusak tid
   modeKmg='mati';modeAla='ok';let p=await siap(b,bdg);assert.deepEqual(await p.evaluate(async()=>{await ikFetchTimes();return IK_TIMES}),['04:09','05:25','11:52','15:18','18:12','19:23']);
   modeKmg='ok';salahKota=true;p=await siap(b,bdg);assert.equal(await p.evaluate(async()=>{await ikFetchTimes();return Object.values(_ikJwMem)[0].src}),'aladhan');salahKota=false;
   modeKmg='mati';modeAla='rusak';p=await siap(b,bdg);assert.equal(await p.evaluate(async()=>{await ikFetchTimes();return ikTimesReady()}),false);modeKmg=modeAla='ok';});
-uji('Kompas: rata-rata melewati utara dan sensor relatif diabaikan',async b=>{const p=await siap(b);
-  const r=await p.evaluate(()=>[ikRataSudut([359,1]),ikArahPerangkat({alpha:90,absolute:false,type:'deviceorientation'}),ikArahPerangkat({alpha:90,absolute:true}),ikArahPerangkat({webkitCompassHeading:12})]);
-  assert.ok(Math.min(r[0],360-r[0])<.01);assert.deepEqual(r.slice(1),[null,270,12]);});
+uji('Kiblat dihapus dari semua menu; Masjid Terdekat urut dari titik pengguna',async b=>{const p=await siap(b);
+  const r=await p.evaluate(()=>{const ada=[];for(const s of ['home','ibadah','profile','prayer']){goScreen(s);if(/kiblat/i.test(document.getElementById('scr-'+s).innerText))ada.push(s);}
+    DB.mosques=[{id:'a',name:'Jauh',lat:-6.12,lng:106.89},{id:'b',name:'Tanpa titik',lat:null,lng:null},{id:'c',name:'Dekat',lat:-6.275,lng:106.741}];state.location={lat:-6.2747,lng:106.7408,city:'Tangerang Selatan',district:'Pondok Aren'};goScreen('mosques');
+    return {ada,layar:!!document.getElementById('scr-qibla'),pintasan:document.querySelectorAll('.ik-short-i').length,urut:[...document.querySelectorAll('.ik-mqcard-n')].map(e=>e.innerText)};});
+  assert.deepEqual(r,{ada:[],layar:false,pintasan:10,urut:['Dekat','Jauh','Tanpa titik']});});
 uji('Tombol kembali HP: mundur satu layar, menutup modal dulu',async b=>{const p=await siap(b);
   await p.evaluate(()=>{goScreen('ibadah');goScreen('dzikir');});await p.waitForTimeout(300);
   const layar=()=>p.evaluate(()=>document.querySelector('.screen.active').id);
