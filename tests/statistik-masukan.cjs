@@ -43,6 +43,18 @@ uji('Dibuka dari push: jenisnya tercatat, muat ulang tidak dihitung lagi, notifi
   p._kirim.length=0;await p.reload();await p.waitForFunction(()=>typeof renderHome==='function');await p.evaluate(async()=>{await ikLoadAnalyticsTracker();IKAnalytics.start();await IKAnalytics.flush();});e=ev(p);assert.ok(!e.some(x=>/push-|buka-notif/.test(x)),e.join());assert.deepEqual(p._err,[]);
   const l=await app(b,{url:'/?kajian=k1&dari=notif&tipe=jahat'});await l.evaluate(()=>IKAnalytics.flush());e=ev(l);assert.ok(e.includes('fitur:buka-notif=1')&&!e.some(x=>/push-/.test(x)),e.join());});
 uji('Error aplikasi terkirim sekali',async b=>{const p=await app(b);await p.evaluate(()=>{for(let i=0;i<3;i++)setTimeout(()=>{ujiTidakAda();},0);});await p.waitForTimeout(500);const e=p._kirim.filter(x=>x.k==='appErrors');assert.equal(e.length,1);assert.match(e[0].o.msg,/ujiTidakAda/);assert.equal(e[0].o.ver,/IK_VERSI = '([\d.]+)'/.exec(HTML)[1]);});
+uji('Error dari skrip titipan browser dan ekstensi tidak dicatat, error aplikasi tetap dicatat',async b=>{const p=await app(b);
+  const kirim=async()=>{await p.waitForTimeout(400);return p._kirim.filter(x=>x.k==='appErrors').map(x=>x.o.msg);};
+  await p.evaluate(()=>{
+    window.onerror('Uncaught Error: Error invoking postMessage: Java object is gone','navigation_performance_logger_android',1,11722);
+    window.onerror('Uncaught Error: titipan','chrome-extension://abc/isi.js',1,1);
+    const e=new TypeError("Cannot read properties of undefined (reading 'M_ID')");e.stack=e.name+': '+e.message+'\n    at <anonymous>:1:20';Promise.reject(e);
+    const x=new TypeError('ekstensi');x.stack='TypeError: ekstensi\n    at f (chrome-extension://abc/isi.js:1:1)';Promise.reject(x);
+  });assert.deepEqual(await kirim(),[]);
+  // Skrip halaman sendiri: lewat window.onerror, janji dengan jejak, dan janji tanpa jejak.
+  await p.evaluate(()=>{const s=document.createElement('script');s.textContent="setTimeout(function(){ujiAsliSatu();},0);Promise.reject({message:'ujiTanpaJejak'});";document.body.appendChild(s);
+    const e=new TypeError('ujiAsliDua');e.stack='TypeError: ujiAsliDua\n    at renderHome (https://www.infokajian.app/:3000:5)';Promise.reject(e);});
+  const m=(await kirim()).join('|');for(const k of ['ujiAsliSatu','ujiAsliDua','ujiTanpaJejak'])assert.ok(m.includes(k),m);});
 uji('Admin: Analitik terbaca dan tab Masukan aman dari teks jahat, status tersimpan',async b=>{const p=await app(b);
   await p.evaluate(()=>{const n=Date.now(),h=Math.floor((n+252e5)/864e5),V=(v,ev,x)=>Object.assign({v,s:'s'+v,t:n-6e4,fd:h,dev:'android',br:'chrome',pwa:false,login:false,src:'',ev,q:''},x);
     window._ubah=[];const isi={appVisits:[V('a','pageview:home=4,pageview:halaman-kajian=1,kajian:k1=2,fitur:bagikan=1,cari:kosong=1,vital:lcp-baik=1,login:minta-notes=1',{q:'parenting <img src=x onerror=window._xss=1>',src:'ig-bio'}),V('b','pasang:buka=1,pasang:klik=1,install:ios=1',{dev:'ios'}),V('c','fitur:push-reminder=3,fitur:buka-notif=3')],analyticsEvents:[],pushStats:[{t:n-6e4,type:'reminder',kajianId:'k1',sent:4,failed:1}],

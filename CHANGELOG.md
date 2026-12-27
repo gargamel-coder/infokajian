@@ -2,6 +2,14 @@
 
 ---
 
+## v1.19.1 — Catatan error hanya dari aplikasi sendiri
+> Diperbarui dari v1.19.0 (Desember 2026)
+
+**Untuk admin**
+- Tab Masukan tidak lagi mencatat error dari skrip titipan browser dalam aplikasi (Facebook, Instagram) atau ekstensi browser. Error dari Info Kajian sendiri tetap tercatat.
+
+---
+
 ## v1.19.0 — Notifikasi adzan dan pilihan suara
 > Diperbarui dari v1.18.0 (Desember 2026)
 
