@@ -2,6 +2,19 @@
 
 ---
 
+## v1.20.0 — Menu Kiblat dihapus, titik masjid dibetulkan
+> Diperbarui dari v1.19.1 (Desember 2026)
+
+**Untuk pengguna**
+- Menu Arah Kiblat dihapus dari Beranda, Profil, dan Semua Menu. Tempatnya di Beranda diisi pintasan Adzan.
+- Masjid Terdekat: titik peta 48 masjid dibetulkan, jadi urutan dan jaraknya sesuai lokasi Anda.
+
+**Teknis**
+- Layar `qibla`, kompas, dan `qiblaBearing` dihapus. Label `qibla` di analitik admin dipertahankan untuk data lama.
+- Koordinat dibetulkan di koleksi `mosques` (data, bukan kode), dicocokkan dengan nama dan alamat di Google Maps.
+
+---
+
 ## v1.19.1 — Catatan error hanya dari aplikasi sendiri
 > Diperbarui dari v1.19.0 (Desember 2026)
 

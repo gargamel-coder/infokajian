@@ -25,7 +25,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/icons/splash/splash-1242x2208.png">
 <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/icons/splash/splash-750x1334.png">
 <title>Info Kajian · Jadwal Kajian Islam di Sekitarmu</title>
-<meta name="description" content="Cari jadwal kajian Islam di masjid sekitarmu, ikuti ustadz favorit, dan dapat pengingat sebelum kajian dimulai. Gratis, lengkap dengan jadwal salat, arah kiblat, dan Al-Qur'an."/>
+<meta name="description" content="Cari jadwal kajian Islam di masjid sekitarmu, ikuti ustadz favorit, dan dapat pengingat sebelum kajian dimulai. Gratis, lengkap dengan jadwal salat dan Al-Qur'an."/>
 <link rel="canonical" href="https://www.infokajian.app/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Info Kajian"/>
@@ -39,7 +39,7 @@
 <meta property="og:image:alt" content="Info Kajian: jadwal kajian Islam di sekitarmu"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://www.infokajian.app/img/og/info-kajian-og.jpg"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Info Kajian","url":"https://www.infokajian.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","inLanguage":"id","description":"Jadwal kajian Islam di sekitarmu, pengingat kajian, jadwal salat, arah kiblat, dan Al-Qur'an.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"sameAs":["https://www.instagram.com/infokajian.app/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Info Kajian","url":"https://www.infokajian.app/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, Web","inLanguage":"id","description":"Jadwal kajian Islam di sekitarmu, pengingat kajian, jadwal salat dan Al-Qur'an.","offers":{"@type":"Offer","price":"0","priceCurrency":"IDR"},"sameAs":["https://www.instagram.com/infokajian.app/"]}</script>
 <script>
 /* Font poster ditanam sebagai base64 (bukan Google Fonts) supaya unduh poster
    tidak bergantung jaringan dan hasilnya identik di semua perangkat.
@@ -109,7 +109,7 @@ if (location.protocol === 'file:') {
 <!-- Ilustrasi kepala surat Al-Qur'an (SVG dari kode, tanpa makhluk bernyawa) -->
 <script defer src="/quran-ilustrasi.js"></script>
 <!-- Dzikir, doa, kalender hijriah, Semua Menu -->
-<script defer src="/ibadah.js?v=1190" onerror="window._ikIbadahGagal=true"></script>
+<script defer src="/ibadah.js?v=1200" onerror="window._ikIbadahGagal=true"></script>
 <!-- Notifikasi adzan dan pilihan suara -->
 <script defer src="/adzan.js?v=1190" onerror="window._ikAdzanGagal=true"></script>
 <style>
@@ -471,10 +471,6 @@ input[type="date"],input[type="time"]{-webkit-appearance:none;-moz-appearance:no
 /* ADMIN STAT */
 .admin-stat{background:rgba(255,255,255,.15);border-radius:12px;padding:10px 8px;text-align:center}
 
-/* COMPASS */
-#compass-wrap{position:relative;width:260px;height:260px;margin:0 auto}
-#compass-base,#compass-needle{position:absolute;inset:0;width:100%;height:100%}
-#compass-needle{transition:transform .4s ease;transform-origin:50% 50%}
 
 /* ALERT BANNER */
 .alert-banner{border-radius:12px;padding:12px 14px;display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
@@ -1476,18 +1472,6 @@ function showBanner() {
     <div id="bnav3"></div>
   </div>
 
-  <!-- ════ SCREEN: QIBLA ════ -->
-  <div id="scr-qibla" class="screen">
-    <div style="background:var(--p);padding:calc(14px + var(--atas)) 56px 24px;text-align:center;position:relative">
-      <button class="btn-balik" onclick="goBack()" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <p style="font-size:13px;color:rgba(255,255,255,.8)">Arah Kiblat</p>
-      <p id="qibla-loc" style="font-size:20px;font-weight:800;color:var(--onp);margin-top:4px">Memuat lokasi...</p>
-    </div>
-    <div class="screen-content" style="padding:24px 20px">
-      <div id="qibla-content"></div>
-    </div>
-  </div>
-
   <!-- ════ SCREEN: MASJID TERDEKAT ════ -->
   <div id="scr-mosques" class="screen">
     <div class="hdr">
@@ -1984,7 +1968,7 @@ function showBanner() {
 // melihat pesan error mentah.
 // Sekarang: cukup catat ke console, dan pakai pelindung agar handler ini
 // tidak pernah memicu dirinya sendiri.
-var IK_VERSI = '1.19.1';
+var IK_VERSI = '1.20.0';
 // Penyimpanan masih kosong saat pertama dibuka layar penuh = aplikasi baru saja dipasang (iPhone).
 var _ikAwal = {kosong:false, notif:''};
 try { _ikAwal.kosong = localStorage.length === 0; } catch (e) {}
@@ -2603,7 +2587,6 @@ let state = {
   searchLoc: '',
   editKajianId: null,
   adminTab: 'kajian',
-  qiblaHeading: null,
   notifPermission: (typeof Notification !== 'undefined' && Notification.permission) || 'default',
   subscriptions: { speakers: [], mosques: [], contributors: [] },
   notes: [],
@@ -2625,10 +2608,6 @@ function ikJarak(m) {
   const d = haversine(state.location.lat, state.location.lng, +m.lat, +m.lng);
   return isFinite(d) ? d : null;
 }
-var qiblaBearing = function(lat,lng) {
-  var p1=lat*Math.PI/180, p2=21.4225*Math.PI/180, dl=(39.8262-lng)*Math.PI/180;
-  return (Math.atan2(Math.sin(dl)*Math.cos(p2),Math.cos(p1)*Math.sin(p2)-Math.sin(p1)*Math.cos(p2)*Math.cos(dl))*180/Math.PI+360)%360;
-};
 const gantiAhad = s => s.replace(/Minggu/g,'Ahad');
 const fmtDateLong = s => gantiAhad(new Date(s+'T12:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
 const fmtDateShort = s => new Date(s+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
@@ -2798,11 +2777,9 @@ function onScreenEnter(name) {
   // Simpan posisi baca Qur'an dulu, supaya kartu "Terakhir dibaca" yang digambar di layar tujuan sudah terbaru.
   if (name!=='quran-read' && typeof ikQStopAudio==='function') { ikQFlushLast(); ikQStopAudio(); ikQSheetClose(); ikSetorStop(true); }
   ikWakeSync(name);
-  if (name!=='qibla') ikKompasStop();
   if (name==='home') renderHome();
   if (name==='kajian') renderKajianList();
   if (name==='prayer') renderPrayer();
-  if (name==='qibla') renderQibla();
   if (name==='mosques') renderMosques();
   if (name==='profile') renderProfile();
   if (name==='reminders') renderReminders();
@@ -3132,7 +3109,7 @@ function getLocation(silent) {
 function ikLokasiSelesai() {
   updateLocUI(); renderHome();
   var cur = screenHistory[screenHistory.length-1];
-  if (['prayer','qibla','mosques','kajian','adzan'].indexOf(cur) > -1) onScreenEnter(cur);
+  if (['prayer','mosques','kajian','adzan'].indexOf(cur) > -1) onScreenEnter(cur);
 }
 function ikNamaLokasi() {
   var l = state.location; if (!l) return '';
@@ -3530,7 +3507,6 @@ function ikRenderShortcut(){
   const el=document.getElementById('ik-short'); if(!el) return;
   // Dua baris ikon bulat. Peringkat & Badge tetap ada di menu Profil.
   const items=[
-    {l:'Kiblat',     s:'qibla',       p:'<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>'},
     {l:'Masjid',     s:'mosques',     p:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>'},
     {l:'Jurnal',     s:'notes',       p:'<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>'},
     {l:'Pengingat',  s:'reminders',   p:'<circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.5"/><path d="M5 3 2.5 5.5"/><path d="M19 3l2.5 2.5"/>'},
@@ -3538,6 +3514,7 @@ function ikRenderShortcut(){
     {l:'Kehadiran',  s:'attendance',  p:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18"/><path d="M8 2.5v4"/><path d="M16 2.5v4"/><path d="m9 14.5 2 2 4-4"/>'},
     {l:'Dzikir',     s:'dzikir',      p:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3 7 7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/>'},
     {l:'Doa',        s:'doa',         p:'<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'},
+    {l:'Adzan',      s:'adzan',       p:'<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'},
     {l:'Hijriah',    s:'hijri',       p:'<path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a6.8 6.8 0 0 0 9.5 9.5z"/>'},
     {l:'Semua',      s:'ibadah',      p:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>'},
   ];
@@ -5005,119 +4982,6 @@ function ikPrayerBulanHTML(p, ym, T) {
 }
 
 // ══════════════════════════════════════════
-// QIBLA SCREEN
-// ══════════════════════════════════════════
-function renderQibla() {
-  const locEl = document.getElementById('qibla-loc');
-  const content = document.getElementById('qibla-content');
-  if(!content) return;
-  if(!state.location) {
-    if(locEl) locEl.textContent = state.locationError ? 'Lokasi tidak tersedia' : 'Lokasi belum aktif';
-    content.innerHTML = ikLokasiKosongHTML('Aktifkan lokasi untuk menghitung arah kiblat');
-    return;
-  }
-  if(locEl) locEl.textContent = ikNamaLokasi();
-  const bearing = qiblaBearing(state.location.lat, state.location.lng);
-  content.innerHTML = `
-    <div id="qibla-calib" style="background:#FFF8E1;border-radius:12px;padding:10px 14px;margin-bottom:20px;display:flex;gap:8px;align-items:center">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#BF360C" stroke-width="2" style="width:16px;height:16px;flex-shrink:0"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.13"/></svg>
-      <p style="font-size:13px;color:#BF360C;font-weight:600">Kalibrasi: gerakkan perangkat membentuk angka 8</p>
-    </div>
-    <div id="compass-wrap" style="position:relative;width:260px;height:260px;margin:0 auto">
-      <svg id="compass-base" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%;transition:transform .25s ease-out;transform-origin:50% 50%">
-        <circle cx="130" cy="130" r="120" fill="var(--pl)" stroke="var(--border)" stroke-width="2"/>
-        <circle cx="130" cy="130" r="4" fill="var(--acc)"/>
-        <text x="130" y="28" text-anchor="middle" dominant-baseline="middle" fill="#C62828" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">U</text>
-        <text x="232" y="130" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">T</text>
-        <text x="130" y="232" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">S</text>
-        <text x="28" y="130" text-anchor="middle" dominant-baseline="middle" fill="var(--muted)" font-size="14" font-weight="700" font-family="Plus Jakarta Sans">B</text>
-        ${Array.from({length:36},(_,i)=>{ const a=i*10*Math.PI/180,r1=78,r2=i%9===0?66:73; return `<line x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" stroke="var(--border)" stroke-width="${i%9===0?2:1}"/>`; }).join('')}
-      </svg>
-      <svg id="compass-needle" viewBox="0 0 260 260" style="position:absolute;inset:0;width:100%;height:100%;transition:transform .25s ease-out;transform-origin:50% 50%;transform:rotate(${bearing}deg)">
-        <polygon points="130,32 122,130 130,144 138,130" fill="var(--acc)" opacity=".95"/>
-        <polygon points="130,228 122,130 130,144 138,130" fill="var(--pm)" opacity=".65"/>
-        <circle cx="130" cy="130" r="9" fill="var(--acc)"/>
-        <rect x="118" y="14" width="24" height="24" rx="2.5" fill="#1B1B1B"/><rect x="118" y="20" width="24" height="4" fill="#D4A72C"/>
-      </svg>
-    </div>
-    <div style="text-align:center;margin-top:22px">
-      <p id="qibla-bearing-text" style="font-size:18px;font-weight:800;color:var(--acc)">Kiblat: ${Math.round(bearing)}° dari utara</p>
-      <p id="qibla-hdg-text" style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5">Pegang ponsel mendatar, lalu putar badan perlahan</p>
-      <button id="qibla-izin" class="btn btn-p btn-sm" style="display:none;margin:14px auto 0" onclick="ikKompasIzin()">Nyalakan kompas</button>
-      <p style="font-size:12px;color:var(--muted);margin-top:14px">Jarak ke Ka'bah sekitar ${Math.round(haversine(state.location.lat,state.location.lng,21.4225,39.8262)/1000).toLocaleString('id-ID')} km. Jauhkan ponsel dari besi dan magnet.</p>
-    </div>`;
-  startQiblaCompass(bearing);
-}
-
-// Rata-rata sudut: 359° dan 1° rata-ratanya 0°, bukan 180°.
-function ikRataSudut(a) {
-  let x=0, y=0;
-  a.forEach(function(d) { x += Math.cos(d*Math.PI/180); y += Math.sin(d*Math.PI/180); });
-  return (Math.atan2(y,x)*180/Math.PI+360)%360;
-}
-// Arah kompas dari satu bacaan sensor. alpha relatif (bukan terhadap utara) tidak dipakai.
-function ikArahPerangkat(e) {
-  if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) return e.webkitCompassHeading;
-  if (typeof e.alpha === 'number' && (e.absolute === true || e.type === 'deviceorientationabsolute')) return (360-e.alpha)%360;
-  return null;
-}
-var _ikKompas = null;
-function ikKompasStop() {
-  if (!_ikKompas) return;
-  window.removeEventListener('deviceorientationabsolute', _ikKompas.fn, true);
-  window.removeEventListener('deviceorientation', _ikKompas.fn, true);
-  clearTimeout(_ikKompas.t); _ikKompas = null;
-}
-function startQiblaCompass(bearing) {
-  ikKompasStop();
-  const k = _ikKompas = {baca:[], putar:null, pas:false, t:null, fn:null};
-  k.fn = function(e) {
-    const h = ikArahPerangkat(e);
-    if (h === null) return;
-    k.baca = k.baca.slice(-5).concat([h]);
-    const avg = ikRataSudut(k.baca);
-    // Ikuti jalan terpendek agar jarum tidak berputar balik saat melewati utara.
-    k.putar = k.putar === null ? avg : k.putar + ((avg - k.putar) % 360 + 540) % 360 - 180;
-    const base = document.getElementById('compass-base'), needle = document.getElementById('compass-needle');
-    if (base) base.style.transform = 'rotate(' + (-k.putar) + 'deg)';
-    if (needle) needle.style.transform = 'rotate(' + (bearing - k.putar) + 'deg)';
-    const beda = Math.abs(((bearing - avg) % 360 + 540) % 360 - 180), pas = beda <= 5;
-    const hdg = document.getElementById('qibla-hdg-text');
-    if (hdg) { hdg.textContent = pas ? 'Anda sudah menghadap kiblat' : 'Arah perangkat: ' + Math.round(avg) % 360 + '°'; hdg.style.color = pas ? '#2E7D32' : 'var(--muted)'; hdg.style.fontWeight = pas ? '800' : '400'; }
-    if (pas && !k.pas && navigator.vibrate) { try { navigator.vibrate(60); } catch (er) {} }
-    k.pas = pas;
-    const calib = document.getElementById('qibla-calib');
-    if (calib && k.baca.length >= 5) calib.style.display = 'none';
-  };
-  const DO = window.DeviceOrientationEvent;
-  if (DO && typeof DO.requestPermission === 'function') {
-    // iPhone hanya memberi izin sensor lewat ketukan tombol.
-    const b = document.getElementById('qibla-izin'); if (b) b.style.display = '';
-    const h = document.getElementById('qibla-hdg-text'); if (h) h.textContent = 'Ketuk tombol di bawah untuk memakai kompas ponsel';
-    return;
-  }
-  ikKompasDengar();
-}
-function ikKompasDengar() {
-  const k = _ikKompas; if (!k) return;
-  window.addEventListener('deviceorientationabsolute', k.fn, true);
-  window.addEventListener('deviceorientation', k.fn, true);
-  k.t = setTimeout(function() {
-    if (k.baca.length) return;
-    const h = document.getElementById('qibla-hdg-text');
-    if (h) h.textContent = 'Kompas tidak terbaca di perangkat ini. Pakai kompas lain dan ikuti angka derajat di atas.';
-    const c = document.getElementById('qibla-calib'); if (c) c.style.display = 'none';
-  }, 4000);
-}
-function ikKompasIzin() {
-  window.DeviceOrientationEvent.requestPermission().then(function(p) {
-    if (p !== 'granted') { showToast('Izin kompas ditolak','e'); return; }
-    const b = document.getElementById('qibla-izin'); if (b) b.style.display = 'none';
-    ikKompasDengar();
-  }).catch(function() { showToast('Gagal meminta izin kompas','e'); });
-}
-
-// ══════════════════════════════════════════
 // REMINDERS / ATTENDANCE
 // ══════════════════════════════════════════
 function renderReminders() {
@@ -5363,7 +5227,7 @@ function ikHandleExtraLinks() {
     return;
   }
   var h = (window.location.hash || '').replace(/^#\/?/, '');
-  var allowed = {kajian: 1, prayer: 1, quran: 1, qibla: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1, ibadah: 1, dzikir: 1, doa: 1, hijri: 1};
+  var allowed = {kajian: 1, prayer: 1, quran: 1, mosques: 1, leaderboard: 1, donation: 1, notes: 1, ibadah: 1, dzikir: 1, doa: 1, hijri: 1};
   if (allowed[h]) goScreen(h);
 }
 
@@ -6931,7 +6795,7 @@ function renderProfile() {
       <button class="btn btn-p" onclick="goScreen('login')">Masuk dengan Google</button>
     </div>`;
     adminBtnEl.innerHTML='';
-    menuEl.innerHTML=`<div class="divider"></div><div class="menu-list">${[['Waktu Sholat','prayer'],['Arah Kiblat','qibla'],['Dzikir, Doa, dan Lainnya','ibadah'],['Donasi','donation']].map(([l,s])=>`<button class="menu-item" onclick="goScreen('${s}')"><span class="menu-label">${l}</span>${iconSVG('chevron','var(--muted)',16)}</button>`).join('')}<button class="menu-item" onclick="ikBukaSaran()"><span class="menu-label">Saran / Lapor Masalah</span>${iconSVG('chevron','var(--muted)',16)}</button></div>${ikInfoStatistik()}`;
+    menuEl.innerHTML=`<div class="divider"></div><div class="menu-list">${[['Waktu Sholat','prayer'],['Dzikir, Doa, dan Lainnya','ibadah'],['Donasi','donation']].map(([l,s])=>`<button class="menu-item" onclick="goScreen('${s}')"><span class="menu-label">${l}</span>${iconSVG('chevron','var(--muted)',16)}</button>`).join('')}<button class="menu-item" onclick="ikBukaSaran()"><span class="menu-label">Saran / Lapor Masalah</span>${iconSVG('chevron','var(--muted)',16)}</button></div>${ikInfoStatistik()}`;
     injectNavs();return;
   }
   const u=state.user,roles={user:'Pengguna',admin:'Admin'};
@@ -7002,10 +6866,6 @@ function renderProfile() {
     <button class="menu-item" onclick="goScreen('ibadah')">
       <div class="menu-icon" style="background:linear-gradient(135deg,#E8F5E9,#A5D6A7)"><svg viewBox="0 0 24 24" fill="#2E7D32" style="width:18px;height:18px"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
       <span class="menu-label">Dzikir, Doa, dan Lainnya</span>${iconSVG('chevron','var(--muted)',16)}
-    </button>
-    <button class="menu-item" onclick="goScreen('qibla')">
-      <div class="menu-icon" style="background:linear-gradient(135deg,#E8F2F9,#9CC7E4)"><svg viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="10" fill="#1A6A9F"/><polygon points="12,5 13.5,11 12,10 10.5,11" fill="#FFD700"/><polygon points="12,19 10.5,13 12,14 13.5,13" fill="rgba(255,255,255,0.45)"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div>
-      <span class="menu-label">Arah Kiblat</span>${iconSVG('chevron','var(--muted)',16)}
     </button>
   </div>
   <div class="menu-list">
